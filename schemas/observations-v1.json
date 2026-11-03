@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500
+    },
+    "people_visible": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "machinery": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "count_visible": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "operating": {
+            "enum": [
+              "observed",
+              "possible",
+              "not_determinable"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "count_visible",
+          "operating",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "certainty": {
+            "enum": [
+              "observed",
+              "possible",
+              "not_determinable"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "certainty",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ppe": {
+      "type": "object",
+      "properties": {
+        "helmet": {
+          "enum": [
+            "observed",
+            "possible",
+            "not_determinable"
+          ]
+        },
+        "vest": {
+          "enum": [
+            "observed",
+            "possible",
+            "not_determinable"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "helmet",
+        "vest",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "visible_weather": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "apparent_stage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "activity_status": {
+      "enum": [
+        "actividad_observada",
+        "sin_actividad_visible",
+        "indeterminada",
+        "sin_evidencia_utilizable"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "uncertain_observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "description",
+    "people_visible",
+    "machinery",
+    "activities",
+    "ppe",
+    "visible_weather",
+    "apparent_stage",
+    "activity_status",
+    "limitations",
+    "uncertain_observations"
+  ],
+  "additionalProperties": false
+}

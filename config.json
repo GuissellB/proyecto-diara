@@ -1,0 +1,36 @@
+{
+  "proyecto_id": "limoncito",
+  "nombre": "Escuela de Limoncito",
+  "drive_folder_id": "",
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "days_per_month": 3,
+  "photos_per_day": 4,
+  "camera": "CAM_01",
+  "timezone": null,
+  "quality": {
+    "dark_mean": 35,
+    "blur_variance": 60,
+    "min_width": 640
+  },
+  "cache_max_mb": 256,
+  "rotation_by_camera": {
+    "CAM_01": 180
+  },
+  "visualization": {
+    "representative_policy": "middle",
+    "overrides": {}
+  },
+  "model": {
+    "adapter": "gemini_api",
+    "name": "gemini-3.5-flash-lite",
+    "version": "gemini-3.5-flash-lite",
+    "agreed": false,
+    "external_send_authorized": true,
+    "free_only": true
+  },
+  "prompt_version": "visual-v7-sample-descriptive"
+}

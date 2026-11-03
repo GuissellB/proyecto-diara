@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "const": "simulated"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "sent": {
+      "const": false
+    }
+  },
+  "required": [
+    "mode",
+    "text",
+    "sent"
+  ],
+  "additionalProperties": false
+}

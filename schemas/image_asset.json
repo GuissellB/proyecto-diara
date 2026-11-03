@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "imagen_id": {
+      "type": "string"
+    },
+    "drive_file_id": {
+      "type": "string"
+    },
+    "drive_parent_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "source_uri": {
+      "type": "string"
+    },
+    "source_metadata": {
+      "type": "object"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "camera_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference_datetime": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "folder_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "captured_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capture_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timezone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "selected": {
+      "type": "boolean"
+    },
+    "selection_reason": {
+      "type": "string"
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "approved",
+            "review",
+            "rejected"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "mean_luminance": {
+              "type": "number"
+            },
+            "laplacian_variance": {
+              "type": "number"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "mean_luminance",
+            "laplacian_variance",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "exif_datetime_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "error_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "flags"
+      ],
+      "additionalProperties": false
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duplicate_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "privacy_status": {
+      "enum": [
+        "not_reviewed",
+        "local_reviewed"
+      ]
+    },
+    "derivative": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}\\.jpg$"
+            },
+            "transform_version": {
+              "type": "string"
+            },
+            "source_version": {
+              "type": "string"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "file",
+            "transform_version",
+            "source_version",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "quality_version": {
+      "type": "string"
+    },
+    "evaluated_at": {
+      "type": "string"
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string"
+        },
+        "source_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "reviewed_at",
+        "source_version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "imagen_id",
+    "drive_file_id",
+    "source_version",
+    "reference_date",
+    "quality",
+    "selected"
+  ],
+  "additionalProperties": false
+}

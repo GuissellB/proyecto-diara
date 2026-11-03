@@ -1,0 +1,7 @@
+Pillow>=10,<13
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<5
+jsonschema>=4.22,<5
+google-api-python-client>=2.120,<3
+google-auth-oauthlib>=1.2,<2
+google-auth-httplib2>=0.2,<1

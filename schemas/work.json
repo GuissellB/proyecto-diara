@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "proyecto_id": {
+      "const": "limoncito"
+    },
+    "modo": {
+      "const": "real"
+    },
+    "generado_en": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "months": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "source_fingerprint"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "inventoried": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "evaluated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "approved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "selected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "analyzed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "omitted": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "inventoried",
+              "evaluated",
+              "approved",
+              "selected",
+              "analyzed",
+              "omitted"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "date",
+          "status",
+          "counts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "latest_analyzed_day": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "partial": {
+      "const": true
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "analysis_pending"
+      ]
+    },
+    "inventory_complete": {
+      "type": "boolean"
+    },
+    "source_folder": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "proyecto_id",
+    "modo",
+    "generado_en",
+    "nombre",
+    "months",
+    "days",
+    "latest_analyzed_day",
+    "partial",
+    "status",
+    "inventory_complete",
+    "source_folder"
+  ],
+  "additionalProperties": false
+}

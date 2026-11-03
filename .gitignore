@@ -1,0 +1,10 @@
+.venv/
+.secrets/
+.env
+.env.*
+__pycache__/
+*.pyc
+runs/*
+!runs/README.md
+data/*
+!data/demo/

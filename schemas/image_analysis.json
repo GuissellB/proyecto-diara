@@ -1,0 +1,2181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1",
+        "1.2"
+      ]
+    },
+    "proyecto_id": {
+      "const": "limoncito"
+    },
+    "modo": {
+      "const": "real"
+    },
+    "generado_en": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "imagen_id": {
+      "type": "string"
+    },
+    "source_version": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "cache_key": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "adapter": {
+          "enum": [
+            "ollama_local",
+            "gemini_api"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "adapter"
+      ],
+      "additionalProperties": false
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "input_transform": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}\\.jpg$"
+        },
+        "transform_version": {
+          "type": "string"
+        },
+        "source_version": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "file",
+        "transform_version",
+        "source_version",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "human_review": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "observations": {
+      "oneOf": [
+        {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
+            },
+            "people_visible": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "machinery": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "count_visible": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "operating": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "count_visible",
+                  "operating",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "certainty",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "ppe": {
+              "type": "object",
+              "properties": {
+                "helmet": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ]
+                },
+                "vest": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ]
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "helmet",
+                "vest",
+                "limitations"
+              ],
+              "additionalProperties": false
+            },
+            "visible_weather": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "apparent_stage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "activity_status": {
+              "enum": [
+                "actividad_observada",
+                "sin_actividad_visible",
+                "indeterminada",
+                "sin_evidencia_utilizable"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "uncertain_observations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "description",
+            "people_visible",
+            "machinery",
+            "activities",
+            "ppe",
+            "visible_weather",
+            "apparent_stage",
+            "activity_status",
+            "limitations",
+            "uncertain_observations"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 450
+            },
+            "people_visible": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "machinery": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "count_visible": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "operating": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "type",
+                  "count_visible",
+                  "operating",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 4
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "maxLength": 180
+                  },
+                  "activity_type": {
+                    "enum": [
+                      "presence_only",
+                      "visible_action",
+                      "unconfirmed_indication"
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "activity_type"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 4
+            },
+            "ppe": {
+              "type": "object",
+              "properties": {
+                "helmet": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ]
+                },
+                "vest": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ]
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "helmet",
+                "vest",
+                "limitations"
+              ],
+              "additionalProperties": false
+            },
+            "visible_weather": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80
+            },
+            "apparent_stage": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 120
+            },
+            "activity_status": {
+              "enum": [
+                "actividad_observada",
+                "sin_actividad_visible",
+                "indeterminada",
+                "sin_evidencia_utilizable"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "uncertain_observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "maxItems": 3
+            },
+            "observations_schema_version": {
+              "const": "1.1"
+            },
+            "construction_elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "column",
+                      "beam",
+                      "slab",
+                      "wall",
+                      "masonry",
+                      "reinforcement",
+                      "formwork",
+                      "scaffolding",
+                      "roof_structure",
+                      "stairs",
+                      "foundation",
+                      "other"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  "visible_location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "minItems": 0,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "category",
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "visible_location",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 6
+            },
+            "visible_materials": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "concrete",
+                      "reinforcing_steel",
+                      "blocks",
+                      "bricks",
+                      "timber",
+                      "metal_profiles",
+                      "aggregate",
+                      "other"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  "visible_location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "minItems": 0,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "category",
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "visible_location",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 4
+            },
+            "apparent_processes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "formwork_preparation",
+                      "reinforcement_preparation",
+                      "concrete_placement",
+                      "earthwork",
+                      "masonry_work",
+                      "roof_work",
+                      "other"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  },
+                  "visible_location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "minItems": 1,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "category",
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "visible_location",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "description",
+            "people_visible",
+            "machinery",
+            "activities",
+            "ppe",
+            "visible_weather",
+            "apparent_stage",
+            "activity_status",
+            "limitations",
+            "uncertain_observations",
+            "observations_schema_version",
+            "construction_elements",
+            "visible_materials",
+            "apparent_processes"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "activity_status": {
+                    "const": "actividad_observada"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "activities": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "activity_type": {
+                          "const": "visible_action"
+                        },
+                        "certainty": {
+                          "const": "observed"
+                        }
+                      },
+                      "required": [
+                        "activity_type",
+                        "certainty"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 650
+            },
+            "people_visible": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "machinery": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "count_visible": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "operating": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "count_visible",
+                  "operating",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 4
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "activity_type": {
+                    "enum": [
+                      "presence_only",
+                      "visible_action",
+                      "unconfirmed_indication"
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "activity_type"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 4
+            },
+            "ppe": {
+              "type": "object",
+              "properties": {
+                "helmet": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ]
+                },
+                "vest": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ]
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "helmet",
+                "vest",
+                "limitations"
+              ],
+              "additionalProperties": false
+            },
+            "visible_weather": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80
+            },
+            "apparent_stage": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 120
+            },
+            "activity_status": {
+              "enum": [
+                "actividad_observada",
+                "sin_actividad_visible",
+                "indeterminada",
+                "sin_evidencia_utilizable"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "uncertain_observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "maxItems": 3
+            },
+            "observations_schema_version": {
+              "const": "1.2"
+            },
+            "construction_elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "column",
+                      "beam",
+                      "slab",
+                      "wall",
+                      "masonry",
+                      "reinforcement",
+                      "formwork",
+                      "scaffolding",
+                      "roof_structure",
+                      "stairs",
+                      "foundation",
+                      "other"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "visible_location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "minItems": 0,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "category",
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "visible_location",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 6
+            },
+            "visible_materials": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "concrete",
+                      "reinforcing_steel",
+                      "blocks",
+                      "bricks",
+                      "timber",
+                      "metal_profiles",
+                      "aggregate",
+                      "other"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "visible_location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "minItems": 0,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "category",
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "visible_location",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 4
+            },
+            "apparent_processes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "formwork_preparation",
+                      "reinforcement_preparation",
+                      "concrete_placement",
+                      "earthwork",
+                      "masonry_work",
+                      "roof_work",
+                      "other"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 90
+                  },
+                  "certainty": {
+                    "enum": [
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "visible_location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "minItems": 1,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "category",
+                  "label",
+                  "certainty",
+                  "evidence",
+                  "visible_location",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "description",
+            "people_visible",
+            "machinery",
+            "activities",
+            "ppe",
+            "visible_weather",
+            "apparent_stage",
+            "activity_status",
+            "limitations",
+            "uncertain_observations",
+            "observations_schema_version",
+            "construction_elements",
+            "visible_materials",
+            "apparent_processes"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "activity_status": {
+                    "const": "actividad_observada"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "activities": {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "activity_type": {
+                          "const": "visible_action"
+                        },
+                        "certainty": {
+                          "const": "observed"
+                        }
+                      },
+                      "required": [
+                        "activity_type",
+                        "certainty"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "proyecto_id",
+    "modo",
+    "generado_en",
+    "imagen_id",
+    "source_version",
+    "sha256",
+    "cache_key",
+    "model",
+    "prompt_version",
+    "input_transform",
+    "human_review",
+    "observations"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 450
+              },
+              "people_visible": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "machinery": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "count_visible": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "operating": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 180
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "count_visible",
+                    "operating",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 4
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "maxLength": 180
+                    },
+                    "activity_type": {
+                      "enum": [
+                        "presence_only",
+                        "visible_action",
+                        "unconfirmed_indication"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "activity_type"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 4
+              },
+              "ppe": {
+                "type": "object",
+                "properties": {
+                  "helmet": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "vest": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "helmet",
+                  "vest",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "visible_weather": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 80
+              },
+              "apparent_stage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 120
+              },
+              "activity_status": {
+                "enum": [
+                  "actividad_observada",
+                  "sin_actividad_visible",
+                  "indeterminada",
+                  "sin_evidencia_utilizable"
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "uncertain_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "maxItems": 3
+              },
+              "observations_schema_version": {
+                "const": "1.1"
+              },
+              "construction_elements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "column",
+                        "beam",
+                        "slab",
+                        "wall",
+                        "masonry",
+                        "reinforcement",
+                        "formwork",
+                        "scaffolding",
+                        "roof_structure",
+                        "stairs",
+                        "foundation",
+                        "other"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180
+                    },
+                    "visible_location": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 80
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "visible_location",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 6
+              },
+              "visible_materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "concrete",
+                        "reinforcing_steel",
+                        "blocks",
+                        "bricks",
+                        "timber",
+                        "metal_profiles",
+                        "aggregate",
+                        "other"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180
+                    },
+                    "visible_location": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 80
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "visible_location",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 4
+              },
+              "apparent_processes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "formwork_preparation",
+                        "reinforcement_preparation",
+                        "concrete_placement",
+                        "earthwork",
+                        "masonry_work",
+                        "roof_work",
+                        "other"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180
+                    },
+                    "visible_location": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 80
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "minItems": 1,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "visible_location",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "description",
+              "people_visible",
+              "machinery",
+              "activities",
+              "ppe",
+              "visible_weather",
+              "apparent_stage",
+              "activity_status",
+              "limitations",
+              "uncertain_observations",
+              "observations_schema_version",
+              "construction_elements",
+              "visible_materials",
+              "apparent_processes"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "activity_status": {
+                      "const": "actividad_observada"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "activities": {
+                      "contains": {
+                        "type": "object",
+                        "properties": {
+                          "activity_type": {
+                            "const": "visible_action"
+                          },
+                          "certainty": {
+                            "const": "observed"
+                          }
+                        },
+                        "required": [
+                          "activity_type",
+                          "certainty"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 650
+              },
+              "people_visible": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "machinery": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "count_visible": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "operating": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "count_visible",
+                    "operating",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 4
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      }
+                    },
+                    "activity_type": {
+                      "enum": [
+                        "presence_only",
+                        "visible_action",
+                        "unconfirmed_indication"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "activity_type"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 4
+              },
+              "ppe": {
+                "type": "object",
+                "properties": {
+                  "helmet": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "vest": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "helmet",
+                  "vest",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "visible_weather": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 80
+              },
+              "apparent_stage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 120
+              },
+              "activity_status": {
+                "enum": [
+                  "actividad_observada",
+                  "sin_actividad_visible",
+                  "indeterminada",
+                  "sin_evidencia_utilizable"
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "minItems": 1,
+                "maxItems": 3
+              },
+              "uncertain_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "maxItems": 3
+              },
+              "observations_schema_version": {
+                "const": "1.2"
+              },
+              "construction_elements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "column",
+                        "beam",
+                        "slab",
+                        "wall",
+                        "masonry",
+                        "reinforcement",
+                        "formwork",
+                        "scaffolding",
+                        "roof_structure",
+                        "stairs",
+                        "foundation",
+                        "other"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      }
+                    },
+                    "visible_location": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 80
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "visible_location",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 6
+              },
+              "visible_materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "concrete",
+                        "reinforcing_steel",
+                        "blocks",
+                        "bricks",
+                        "timber",
+                        "metal_profiles",
+                        "aggregate",
+                        "other"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      }
+                    },
+                    "visible_location": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 80
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "visible_location",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 4
+              },
+              "apparent_processes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "formwork_preparation",
+                        "reinforcement_preparation",
+                        "concrete_placement",
+                        "earthwork",
+                        "masonry_work",
+                        "roof_work",
+                        "other"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 90
+                    },
+                    "certainty": {
+                      "enum": [
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      }
+                    },
+                    "visible_location": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 80
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "minItems": 1,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "label",
+                    "certainty",
+                    "evidence",
+                    "visible_location",
+                    "limitations"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "description",
+              "people_visible",
+              "machinery",
+              "activities",
+              "ppe",
+              "visible_weather",
+              "apparent_stage",
+              "activity_status",
+              "limitations",
+              "uncertain_observations",
+              "observations_schema_version",
+              "construction_elements",
+              "visible_materials",
+              "apparent_processes"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "activity_status": {
+                      "const": "actividad_observada"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "activities": {
+                      "contains": {
+                        "type": "object",
+                        "properties": {
+                          "activity_type": {
+                            "const": "visible_action"
+                          },
+                          "certainty": {
+                            "const": "observed"
+                          }
+                        },
+                        "required": [
+                          "activity_type",
+                          "certainty"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1500
+              },
+              "people_visible": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "machinery": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "count_visible": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "operating": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "count_visible",
+                    "operating",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "certainty": {
+                      "enum": [
+                        "observed",
+                        "possible",
+                        "not_determinable"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "certainty",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "ppe": {
+                "type": "object",
+                "properties": {
+                  "helmet": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "vest": {
+                    "enum": [
+                      "observed",
+                      "possible",
+                      "not_determinable"
+                    ]
+                  },
+                  "limitations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "helmet",
+                  "vest",
+                  "limitations"
+                ],
+                "additionalProperties": false
+              },
+              "visible_weather": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "apparent_stage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "activity_status": {
+                "enum": [
+                  "actividad_observada",
+                  "sin_actividad_visible",
+                  "indeterminada",
+                  "sin_evidencia_utilizable"
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "uncertain_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "description",
+              "people_visible",
+              "machinery",
+              "activities",
+              "ppe",
+              "visible_weather",
+              "apparent_stage",
+              "activity_status",
+              "limitations",
+              "uncertain_observations"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}
