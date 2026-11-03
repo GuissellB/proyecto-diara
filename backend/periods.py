@@ -1,6 +1,6 @@
 """Consulta de intervalos desde un snapshot local; no ejecuta IA ni lee Drive."""
 from datetime import date
-from .aggregate import narrative
+from pipeline.aggregate import narrative
 
 def range_result(snapshot,start,end):
     try:

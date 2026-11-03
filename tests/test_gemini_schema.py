@@ -1,5 +1,5 @@
 import unittest
-from diara.gemini_schema import transport_schema
+from pipeline.gemini_schema import transport_schema
 
 class Tests(unittest.TestCase):
     def test_nested_limits_stay_local_and_evidence_count_is_transported(self):

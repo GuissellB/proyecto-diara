@@ -15,8 +15,8 @@ Hay un adaptador **opcional local** para Ollama en `127.0.0.1:11434`. No se inst
 1. Confirmar que el modelo elegido soporta imágenes y salida estructurada, y que corre localmente. Registrar el nombre exacto y digest real desde `http://127.0.0.1:11434/api/tags`. El adaptador comprueba nombre/digest instalado y rechaza nombres cloud.
 2. En config.json establecer `model.adapter=ollama_local`, nombre, versión y `agreed=true`. Esto es configuración operativa después del acuerdo, no una elección automática de proveedor.
 3. Aprobar calidad y privacidad de la foto desde la revisión local.
-4. Ejecutar `python -m diara analyze --limit 1`. La entrada es el derivado, y se registra su transformación; no se presenta como análisis de resolución original.
-5. Revisar el JSON y contrastarlo con la foto. `python -m diara review-analysis IMAGEN_ID approved --reason "Observaciones contrastadas con la fotografía"`.
+4. Ejecutar `python -m pipeline analyze --limit 1`. La entrada es el derivado, y se registra su transformación; no se presenta como análisis de resolución original.
+5. Revisar el JSON y contrastarlo con la foto. `python -m pipeline review-analysis IMAGEN_ID approved --reason "Observaciones contrastadas con la fotografía"`.
 6. Ejecutar aggregate. Ampliar el lote solo tras revisar las primeras inferencias.
 
 Validación JSON Schema estricta. Errores quedan como pending en analysis/errors, sin completar hechos. Caché depende de hash/fuente, revisión de calidad, privacidad, transformación, modelo, prompt y versiones. Personas se agregan como rango por captura, nunca suma de individuos únicos. No se inventan scores de confianza.

@@ -2,7 +2,7 @@ import csv
 import re
 from datetime import date, datetime
 from collections import defaultdict
-from .storage import DATA, envelope, read, write, digest
+from backend.storage import DATA, envelope, read, write, digest
 
 def dates(name, path):
     flags = []
@@ -66,7 +66,7 @@ def inventory(drive, cfg):
                 if previous and previous['source_version'] == version:
                     row = {**previous, **dt, 'source_metadata': meta, 'path': rel}
                     row['date_flags'] = sorted(set(dt['date_flags'] + previous.get('date_flags', [])))
-                from .storage import validate
+                from backend.storage import validate
                 validate('image_asset', row)
                 images.append(row)
     visit(cfg['drive_folder_id'], '')

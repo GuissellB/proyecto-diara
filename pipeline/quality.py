@@ -5,8 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageOps
 import numpy as np
-from .storage import DATA, ROOT, digest, envelope, now, read, write
-from .inventory import source_version, export_csv
+from backend.storage import DATA, ROOT, digest, envelope, now, read, write
+from pipeline.inventory import source_version, export_csv
 
 TRANSFORM_VERSION = 'orientation-fit1600-v1'
 
@@ -143,7 +143,7 @@ def quality(drive, manifest, cfg):
             image.save(path, 'JPEG', quality=85)
             row['derivative'] = {'file': key, 'transform_version': version, 'source_version': row['source_version'], 'width':image.width,'height':image.height}
             row['quality'] = report
-            from .storage import validate
+            from backend.storage import validate
             validate('image_asset', row)
             row['quality_version'] = digest([row['source_version'],cfg['quality'],version])
             row['evaluated_at'] = now()

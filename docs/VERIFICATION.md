@@ -2,7 +2,7 @@
 
 ## Ejecutado
 
-- Entorno Python 3.12 aislado en .venv. Dependencias instaladas desde PyPI, sin caché global. Versiones exactas en requirements-lock.txt.
+- Entorno Python 3.12 aislado en .venv. Dependencias instaladas desde PyPI, sin caché global. Versiones exactas en requirements.txt.
 - 11 pruebas unittest: fecha inválida/discrepancia de nombre/carpeta/EXIF, inventario incompleto, exclusión de imagénes_tratadas, corrupción/oscuridad, duplicados exactos, caché sin segunda descarga, cambio de fuente, muestreo de tres meses, modelo deshabilitado, esquema null/0 y rechazo de avance físico, agregación parcial/invalidation/revisión, día rechazado y datos vacíos. Fixtures sintéticas aisladas en temporales; no cargadas en el proyecto real.
 - Sintaxis de ambos JavaScript comprobada con Node por stdin. Compilación de módulos Python.
 - HTTP 200 para página, revisión y API local. Estado real actual: analysis_pending, cero fotos inventariadas, cero meses.

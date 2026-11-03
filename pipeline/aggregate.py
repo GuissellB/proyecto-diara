@@ -1,7 +1,7 @@
 import calendar
 from collections import defaultdict
-from .storage import DATA, digest, envelope, read, save_valid, write
-from .analysis import current_analysis
+from backend.storage import DATA, digest, envelope, read, save_valid, write
+from pipeline.analysis import current_analysis
 
 LIMITS = ['Muestra parcial: no describe exhaustivamente la obra.', 'Las fotos no determinan avance físico ni cumplimiento.', 'Un día sin imágenes no demuestra inactividad.']
 CONSTRUCTION_GROUPS=('construction_elements','visible_materials','apparent_processes')

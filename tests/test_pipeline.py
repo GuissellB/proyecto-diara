@@ -6,11 +6,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from PIL import Image
-from diara.inventory import dates, source_version, sample, inventory
-from diara.storage import config, read, write, validate, envelope
-from diara.quality import inspect_bytes, quality, review
-from diara.analysis import analyze, analysis_key
-from diara.aggregate import build
+from pipeline.inventory import dates, source_version, sample, inventory
+from backend.storage import config, read, write, validate, envelope
+from pipeline.quality import inspect_bytes, quality, review
+from pipeline.analysis import analyze, analysis_key
+from pipeline.aggregate import build
 
 class FixtureDrive:
     def __init__(self):
@@ -27,7 +27,7 @@ class FixtureDrive:
 class Tests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.data=Path(self.tmp.name)
-        self.patches=[patch('diara.'+m+'.DATA',self.data) for m in ['inventory','quality','analysis','aggregate']]
+        self.patches=[patch('pipeline.'+m+'.DATA',self.data) for m in ['inventory','quality','analysis','aggregate']]
         for p in self.patches:p.start()
         self.cfg=config();self.cfg['drive_folder_id']='root'
         self.cfg['model']={'adapter':'disabled','name':None,'version':None,'agreed':False,'external_send_authorized':False}
@@ -92,7 +92,7 @@ class Tests(unittest.TestCase):
     def test_empty_data(self):
         project=build({'images':[],'inventory_complete':False},self.cfg);self.assertEqual(project['months'],[]);self.assertEqual(project['status'],'analysis_pending')
     def test_cached_rotation_keeps_hash_and_is_idempotent(self):
-        from diara.quality import rotate_cached
+        from pipeline.quality import rotate_cached
         self.cfg['rotation_by_camera']={}
         drive,manifest=self.fixture()
         im=Image.new('RGB',(800,600),'red');im.paste('blue',(0,300,800,600));buf=io.BytesIO();im.save(buf,'JPEG');drive.bytes=buf.getvalue()

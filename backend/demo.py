@@ -1,7 +1,7 @@
 from http.server import ThreadingHTTPServer
 from urllib.parse import urlsplit
-from diara.server import Handler
-from diara.storage import ROOT, read
+from backend.server import Handler
+from backend.storage import ROOT, read
 import json
 
 DEMO = ROOT / 'data' / 'demo'

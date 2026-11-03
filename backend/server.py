@@ -3,9 +3,9 @@ import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import RLock
 from urllib.parse import urlparse,parse_qs
-from .storage import DATA, ROOT, config, read, digest
-from .aggregate import build
-from .analysis import current_analysis
+from backend.storage import DATA, ROOT, config, read, digest
+from pipeline.aggregate import build
+from pipeline.analysis import current_analysis
 
 SNAPSHOT_LOCK=RLock()
 
@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/snapshot':
                 return self.send_bytes(json.dumps(snapshot(preview=parse_qs(urlparse(self.path).query).get('preview')==['1']),ensure_ascii=False).encode(), 'application/json; charset=utf-8')
             if path=='/api/range':
-                from .periods import range_result
+                from backend.periods import range_result
                 query=parse_qs(urlparse(self.path).query)
                 try:
                     result=range_result(snapshot(preview=query.get('preview')==['1']),query.get('from',[''])[0],query.get('to',[''])[0])

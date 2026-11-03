@@ -15,9 +15,8 @@ No requiere instalar paquetes, iniciar sesión en Drive ni llamar a Gemini. Si e
 | Carpeta | Qué contiene |
 |---|---|
 | frontend/ | HTML, CSS y JavaScript del mockup y de la revisión. Para verlo, inicia la demo en la raíz; abrir index.html directamente no carga los datos. |
-| backend/ | Servidor de la demo. Responde a la interfaz con fotos y resultados ya preparados. |
-| pipeline/ | Entrada para medir calidad y ensayar reglas de selección sobre la muestra. Se ejecuta aparte; navegar por la web no procesa fotos ni llama al modelo. |
-| diara/ | Paquete Python existente: servidor del piloto, Drive, inventario, calidad, agregación y análisis. Se conserva para que el equipo pueda integrar sus piezas sin reescribirlas de entrada. |
+| backend/ | Servidor de la demo y servidor del piloto. Entrega fotos y resultados a la interfaz. Contiene también las funciones comunes para leer y guardar datos. |
+| pipeline/ | Inventario de Drive, calidad, selección, análisis con Gemini y resúmenes. Incluye la evaluación de la muestra. Se ejecuta aparte; navegar por la web no procesa fotos ni llama al modelo. |
 | prompts/ | Prompts históricos por versión, como punto de partida para las pruebas. |
 | schemas/ | Contratos JSON del piloto. El ejemplo que consume el frontend está en data/demo/snapshot.json. |
 | data/demo/ | Muestra local de 36 imágenes derivadas y respuestas precargadas. Usa identificadores locales. |
@@ -26,6 +25,14 @@ No requiere instalar paquetes, iniciar sesión en Drive ni llamar a Gemini. Si e
 | runs/ | Resultados de ejecutar reglas sobre una muestra: métricas, decisiones y evidencia. Sirven para evaluar si la regla es útil. |
 
 Backend y pipeline tienen responsabilidades diferentes, pero siguen en un mismo proyecto Python. No requieren desplegar dos servicios.
+
+## Dependencias y comandos
+
+`requirements.txt` es la única lista de bibliotecas y fija las versiones para reproducir el entorno. Solo se necesita instalarla para trabajar en el piloto o ejecutar sus pruebas; la demo no requiere paquetes adicionales.
+
+- Demo: `python -m backend.demo` o `INICIAR_DEMO.cmd`.
+- Servidor del piloto: `python -m pipeline serve`.
+- Comandos de inventario, calidad y análisis: `python -m pipeline --help`.
 
 ## Evaluar una muestra
 

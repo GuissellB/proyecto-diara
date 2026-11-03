@@ -1,8 +1,8 @@
 """Fixtures sintéticas para validar incertidumbre y trazabilidad, sin llamadas de IA."""
 import copy
 import unittest
-from diara.storage import validate
-from diara.aggregate import summarize,narrative,monthly_construction
+from backend.storage import validate
+from pipeline.aggregate import summarize,narrative,monthly_construction
 
 def observation():
     return {'observations_schema_version':'1.1','description':'Fixture de prueba.','people_visible':1,'machinery':[],

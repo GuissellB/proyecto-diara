@@ -7,8 +7,8 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 from scripts.check_secrets import findings
-from diara.server import Handler
-from diara.storage import write
+from backend.server import Handler
+from backend.storage import write
 
 class SecurityTests(unittest.TestCase):
     def test_preflight_detects_credentials_without_requiring_real_keys(self):
@@ -23,7 +23,7 @@ class SecurityTests(unittest.TestCase):
             root=Path(folder)
             write(root/'.secrets/token.json',{'TEST_ONLY':'PRIVATE_TEST_MARKER'})
             write(root/'data/manifest.json',{'images':[{'imagen_id':'escape','derivative':{'file':'../../.secrets/token.json'}}]})
-            with patch('diara.server.ROOT',root),patch('diara.server.DATA',root/'data'):
+            with patch('backend.server.ROOT',root),patch('backend.server.DATA',root/'data'):
                 server=HTTPServer(('127.0.0.1',0),Handler)
                 worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
                 try:

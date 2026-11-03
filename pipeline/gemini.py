@@ -7,7 +7,7 @@ import time
 import urllib.request
 from datetime import datetime,timezone
 from urllib.error import HTTPError
-from .storage import ROOT,DATA,read,write,envelope,digest
+from backend.storage import ROOT,DATA,read,write,envelope,digest
 
 class GeminiError(RuntimeError):
     def __init__(self,status,quota_ids=(),safe_message=''):

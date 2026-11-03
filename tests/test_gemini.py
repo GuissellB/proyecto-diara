@@ -7,8 +7,8 @@ from datetime import datetime,timezone
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
-from diara.gemini import check_authorization,infer,GeminiError
-from diara.storage import write
+from pipeline.gemini import check_authorization,infer,GeminiError
+from backend.storage import write
 
 class Tests(unittest.TestCase):
     def setUp(self):
@@ -20,7 +20,7 @@ class Tests(unittest.TestCase):
             'prompt_version':'TEST',
             'confirmed_at':datetime.now(timezone.utc).isoformat(),'key_fingerprint':hashlib.sha256(self.key.encode()).hexdigest()}
         write(self.data/'gemini-authorization.json',self.auth)
-        self.patches=[patch('diara.gemini.ROOT',self.root),patch('diara.gemini.DATA',self.data)]
+        self.patches=[patch('pipeline.gemini.ROOT',self.root),patch('pipeline.gemini.DATA',self.data)]
         for p in self.patches:p.start()
         self.image=self.root/'test.jpg';self.image.write_bytes(b'TEST_IMAGE_NOT_REAL')
     def tearDown(self):
@@ -36,7 +36,7 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'instrucciones cambiaron'):check_authorization(self.row,self.cfg)
     def test_quota_stops_without_retry(self):
         err=HTTPError('https://example.test',429,'quota',{},io.BytesIO(json.dumps({'error':{'details':[{'violations':[{'quotaId':'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]}]}}).encode()))
-        with patch('diara.gemini.urllib.request.urlopen',side_effect=err) as call:
+        with patch('pipeline.gemini.urllib.request.urlopen',side_effect=err) as call:
             with self.assertRaises(GeminiError):infer(self.row,self.cfg,self.image,'TEST',{})
             with self.assertRaises(RuntimeError):infer(self.row,self.cfg,self.image,'TEST',{})
             self.assertEqual(call.call_count,1)
@@ -47,7 +47,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(request.get_header('X-goog-api-key'),self.key)
             payload=json.loads(request.data);self.assertEqual(payload['generationConfig']['thinkingConfig']['thinkingBudget'],0)
             return io.BytesIO(json.dumps(result).encode())
-        with patch('diara.gemini.urllib.request.urlopen',side_effect=reply) as call:
+        with patch('pipeline.gemini.urllib.request.urlopen',side_effect=reply) as call:
             self.assertEqual(infer(self.row,self.cfg,self.image,'TEST',{})[0],{'test':True})
             infer(self.row,self.cfg,self.image,'TEST',{})
             self.assertEqual(call.call_count,1)
@@ -60,7 +60,7 @@ class Tests(unittest.TestCase):
             payload=json.loads(request.data)
             self.assertEqual(payload['generationConfig']['thinkingConfig'],{'thinkingLevel':'minimal'})
             return io.BytesIO(json.dumps(result).encode())
-        with patch('diara.gemini.urllib.request.urlopen',side_effect=reply):
+        with patch('pipeline.gemini.urllib.request.urlopen',side_effect=reply):
             self.assertEqual(infer(self.row,self.cfg,self.image,'TEST',{})[1],'gemini-3.5-flash-lite')
     def test_explicit_transport_uses_response_schema_and_cache_identity(self):
         result={'candidates':[{'finishReason':'STOP','content':{'parts':[{'text':'{"test": true}'}]}}]}
@@ -70,7 +70,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(generation['responseSchema'],transport)
             self.assertNotIn('responseJsonSchema',generation)
             return io.BytesIO(json.dumps(result).encode())
-        with patch('diara.gemini.urllib.request.urlopen',side_effect=reply) as call:
+        with patch('pipeline.gemini.urllib.request.urlopen',side_effect=reply) as call:
             infer(self.row,self.cfg,self.image,'TEST',{},transport=transport)
             infer(self.row,self.cfg,self.image,'TEST',{},transport=transport)
             self.assertEqual(call.call_count,1)

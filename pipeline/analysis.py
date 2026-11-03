@@ -2,7 +2,7 @@
 import base64
 import json
 import urllib.request
-from .storage import DATA, ROOT, digest, envelope, read, write, save_valid
+from backend.storage import DATA, ROOT, digest, envelope, read, write, save_valid
 
 LEGACY_PROMPT = '''Analiza una sola fotografía de una obra. Devuelve exclusivamente JSON según el esquema adjunto, observations_schema_version=1.1, en español sencillo.
 Respuesta compacta: description máximo 450 caracteres, label 90, evidence 180 y visible_location 80. Cada evidencia debe ser una sola frase concreta; no incluyas razonamientos, autocorrecciones ni instrucciones en los valores. Máximo 4 máquinas, 4 actividades, 6 elementos constructivos, 4 materiales y 3 procesos; selecciona los más relevantes sin duplicados. Máximo 3 limitaciones y 3 observaciones inciertas, cada una de 160 caracteres. Coloca limitaciones comunes una sola vez en limitations general; usa limitations por elemento solo para dudas específicas y listas vacías cuando corresponda. No repitas el inventario en description: resume el encuadre y etapa con su incertidumbre. Si falta espacio, omite observaciones secundarias, conserva todos los campos obligatorios y cierra el JSON. No afirmes operación en description si operating es not_determinable; todos los campos deben ser coherentes.
@@ -66,7 +66,7 @@ def analyze(manifest, cfg, limit=1):
             with urllib.request.urlopen(request, timeout=180) as response:
                 result = json.load(response)
             observations = json.loads(result['response'])
-            from .storage import validate
+            from backend.storage import validate
             validate('observations', observations)
             output = envelope(schema_version=observations.get('observations_schema_version','1.0'),imagen_id=row['imagen_id'],source_version=row['source_version'],sha256=row['sha256'],
                 cache_key=analysis_key(row,cfg),model={'name':model['name'],'version':model['version'],'adapter':model['adapter']},
@@ -80,8 +80,8 @@ def analyze(manifest, cfg, limit=1):
 def analyze_gemini(manifest,cfg,limit):
     if limit!=1:
         raise RuntimeError('La prueba de Gemini se limita a una foto. No ejecutar lote sin ampliar el acuerdo.')
-    from .gemini import infer,GeminiError
-    from .storage import validate
+    from pipeline.gemini import infer,GeminiError
+    from backend.storage import validate
     authorization=read(DATA/'gemini-authorization.json',{})
     eligible=[r for r in manifest['images'] if r['imagen_id'] in authorization.get('allowed_image_ids',[]) and r['selected'] and r['quality']['status']=='approved' and not r.get('duplicate_of') and r['privacy_status']=='local_reviewed']
     if not eligible:
@@ -92,7 +92,7 @@ def analyze_gemini(manifest,cfg,limit):
         return 0
     try:
         image=DATA/'cache'/row['derivative']['file']
-        from .gemini_schema import transport_schema
+        from pipeline.gemini_schema import transport_schema
         schema=read(ROOT/'schemas/observations.json')
         observations,version=infer(row,cfg,image,PROMPT,schema,transport=transport_schema(schema))
         validate('observations',observations)

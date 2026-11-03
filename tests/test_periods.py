@@ -1,5 +1,5 @@
 import unittest
-from diara.periods import range_result
+from backend.periods import range_result
 
 def day(value,ids):
     return {'date':value,'counts':{'analyzed':len(ids),'selected':4},'status':'analyzed' if ids else 'analysis_pending',

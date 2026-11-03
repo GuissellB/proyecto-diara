@@ -1,6 +1,6 @@
 """Solo files.get y files.list. Nunca modifica permisos ni originales."""
 import io
-from .storage import ROOT
+from backend.storage import ROOT
 
 SCOPES = ['https://www.googleapis.com/auth/drive.readonly']
 FIELDS = 'id,name,mimeType,parents,size,modifiedTime,version,md5Checksum'

@@ -1,6 +1,6 @@
 import argparse
 import sys
-from .storage import DATA, config, read
+from backend.storage import DATA, config, read
 
 def main():
     parser=argparse.ArgumentParser(description='dIAra: piloto local real, originales de solo lectura')
@@ -15,39 +15,39 @@ def main():
     args=parser.parse_args(); cfg=config()
     manifest=read(DATA/'manifest.json',{'images':[],'inventory_complete':False})
     if args.command=='auth':
-        from .drive import Drive
+        from pipeline.drive import Drive
         Drive(authenticate=True,open_browser=not args.no_browser); print('OAuth de lectura guardado localmente.')
     elif args.command=='inventory':
-        from .drive import Drive
-        from .inventory import inventory
+        from pipeline.drive import Drive
+        from pipeline.inventory import inventory
         value=inventory(Drive(),cfg); print(f"Inventario: {len(value['images'])} fotos; {len(value['errors'])} errores de acceso.")
         if value['errors']: return 2
     elif args.command=='sample':
-        from .inventory import sample
+        from pipeline.inventory import sample
         if not manifest.get('inventory_complete'): raise RuntimeError('Completa primero el inventario.')
         value=sample(manifest,cfg); print('Candidatas:',sum(r['selected'] for r in value['images']))
     elif args.command=='quality':
-        from .drive import Drive
-        from .quality import quality
+        from pipeline.drive import Drive
+        from pipeline.quality import quality
         quality(Drive(),manifest,cfg); print('Calidad evaluada; requiere revisión en /review.')
     elif args.command=='orient-cache':
-        from .quality import rotate_cached
+        from pipeline.quality import rotate_cached
         print('Derivados con orientación corregida:',rotate_cached(manifest,cfg))
     elif args.command=='review':
-        from .quality import review
+        from pipeline.quality import review
         review(manifest,args.image_id,args.status,args.reason,args.privacy); print('Revisión guardada, originales intactos.')
     elif args.command=='analyze':
-        from .analysis import analyze
+        from pipeline.analysis import analyze
         if args.limit<1: raise ValueError('limit debe ser positivo')
         print('Inferencias realizadas:',analyze(manifest,cfg,args.limit))
     elif args.command=='review-analysis':
-        from .analysis import review_analysis
+        from pipeline.analysis import review_analysis
         review_analysis(args.image_id,args.status,args.reason); print('Revisión de inferencia guardada.')
     elif args.command=='aggregate':
-        from .aggregate import build
+        from pipeline.aggregate import build
         print('Estado:',build(manifest,cfg)['status'])
     elif args.command=='serve':
-        from .server import serve
+        from backend.server import serve
         serve(args.port,args.open_browser)
     elif args.command=='status':
         print('Drive:', 'token local presente' if (__import__('pathlib').Path(__file__).resolve().parents[1]/'.secrets/token.json').exists() else 'autenticación pendiente')
