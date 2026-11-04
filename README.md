@@ -39,11 +39,32 @@ Si no tienes el lanzador `py`, usa `python -m venv .venv` después de comprobar 
 
 ## Ejecutar el pipeline con Drive y Gemini
 
-Sigue [la guía de Drive](docs/DRIVE.md) y [la guía de Gemini](docs/MODEL.md) para configurar los accesos locales. Desde la raíz:
+Configura estos accesos solo si vas a ejecutar el flujo real. La demo y las pruebas no los necesitan.
+
+### Google Drive
+
+1. Confirma que tu cuenta tiene acceso de lectura a la carpeta de fotografías y coloca su ID en `drive_folder_id` en `config.json`.
+2. Crea la carpeta `.secrets` en la raíz. Descarga el JSON del cliente OAuth de escritorio siguiendo la [guía de Drive](docs/DRIVE.md) y guárdalo como `.secrets/credentials.json`.
+3. Desde la raíz, ejecuta:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pipeline auth
+   ```
+
+   Al autorizar el acceso de lectura en el navegador se genera `.secrets/token.json`. No necesitas crear ese archivo a mano.
+
+### Gemini
+
+Guarda tu clave de API en `.secrets/gemini_api_key.txt`. El adaptador también requiere un modelo acordado en `config.json` y un registro local `data/gemini-authorization.json` que corresponda a tu clave, al modelo, a la versión del prompt y a las imágenes autorizadas. El registro requiere una confirmación reciente del nivel gratuito; el código no consulta la facturación por sí solo. Consulta las [notas del piloto con Gemini](docs/GEMINI_FREE.md) antes de ejecutar `analyze`. Una clave sola no activa el análisis.
+
+Mantén las credenciales y el registro de autorización en tu equipo. Git excluye `.secrets/` y los datos locales fuera de la muestra de demo. Revisa también que no subas cambios de configuración propios de tu cuenta.
+
+### Comandos
 
 ```powershell
 .\.venv\Scripts\python.exe -m pipeline --help
 ```
+
 
 El flujo comprende inventario (`inventory`), muestreo (`sample`), calidad (`quality`), revisión, análisis (`analyze`) y resúmenes (`aggregate`). Para iniciar el servidor del piloto, usa `.\.venv\Scripts\python.exe -m pipeline serve`.
 
