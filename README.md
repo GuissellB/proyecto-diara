@@ -1,6 +1,6 @@
-# dIAra | Base de trabajo del Grupo 1
+# dIAra | Rediseño y piloto local
 
-Propuesta de rediseño de la interfaz de dIAra y base para explorar la automatización. La demo interna usa una muestra de fotografías de la Escuela de Limoncito con análisis precargados. Los análisis de muestra no son resultados oficiales.
+dIAra es una plataforma de seguimiento ciudadano de proyectos de obra pública que cuentan con cámaras. Este repositorio reúne una propuesta de rediseño para consultar fotografías y resúmenes por día o mes y comparar dos momentos de una obra. También incluye el pipeline local de inventario, muestreo, revisión de calidad y análisis con Gemini. La demo utiliza una muestra de fotografías de la Escuela de Limoncito con análisis precargados. Las observaciones de la muestra no son resultados oficiales ni acreditan avance físico.
 
 ## Abrir la demo
 
@@ -38,15 +38,11 @@ Backend y pipeline tienen responsabilidades diferentes, pero siguen en un mismo 
 
 Instala las dependencias con `python -m pip install -r requirements.txt`. Sigue [la guía de Drive](docs/DRIVE.md) y [la guía de Gemini](docs/MODEL.md) para configurar el acceso local. El flujo se ejecuta desde la raíz con `python -m pipeline`: inventario (`inventory`), muestra (`sample`), calidad (`quality`), revisión, análisis (`analyze`) y resúmenes (`aggregate`). Consulta `python -m pipeline --help` para ver los comandos y sus opciones. La demo precargada se puede abrir independientemente de este flujo.
 
-Para ejecutar las pruebas existentes: `python -m unittest discover -s tests`.
+## Ejecutar las pruebas
 
-## Cómo trabajamos en dos parejas
+Con las dependencias instaladas, ejecuta `python -m unittest discover -s tests` desde la raíz. Las pruebas usan datos de prueba y no requieren acceso a Drive ni a Gemini.
 
-- **Prompt e interfaz:** una persona lidera prompts y pruebas de respuesta; la otra, frontend, diseño y flujo de revisión. Pueden avanzar con la muestra sin depender del servicio definitivo.
-- **Arquitectura y datos:** una persona lidera backend, despliegue y hosting; la otra, catálogo de proyectos, preparación y disponibilidad de datos y configuración del pipeline.
-- **Acuerdo común:** antes de cambiar un campo, revisen juntos los esquemas y snapshot.json. Mantengan el vínculo foto–análisis y distingan estados de selección, análisis y revisión. La interfaz muestra las decisiones; el backend y los datos las conservan.
-
-## Puntos de partida para la siguiente etapa
+## Contexto del piloto
 
 Según las respuestas de la CGR, la cámara envía fotos a Drive mediante Apps Script; proyecto y cámara se vinculan por carpeta y nombre. La frecuencia varía por proyecto y hoy se analiza una muestra sin criterio estándar. Los resultados se guardan como JSON aparte y se incorporan manualmente. El catálogo del piloto puede relacionar proyecto, cámara y carpeta, con coordenadas cuando se confirmen. Registrar por separado el estado de monitoreo y el de la obra: retirar una cámara no significa que la obra haya terminado. Las observaciones visuales no acreditan avance físico. La automatización, los umbrales y la estimación de costos son decisiones de la siguiente etapa.
 
