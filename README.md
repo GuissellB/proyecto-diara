@@ -26,21 +26,37 @@ No requiere instalar paquetes, iniciar sesión en Drive ni llamar a Gemini. Si e
 
 Backend y pipeline tienen responsabilidades diferentes, pero siguen en un mismo proyecto Python. No requieren desplegar dos servicios.
 
-## Dependencias y comandos
+## Preparar el entorno para el pipeline y las pruebas
 
-`requirements.txt` es la única lista de bibliotecas y fija las versiones para reproducir el entorno. Solo se necesita instalarla para trabajar en el piloto o ejecutar sus pruebas; la demo no requiere paquetes adicionales.
+La demo precargada solo requiere Python. Para trabajar con Drive y Gemini o ejecutar las pruebas, crea un entorno virtual local. Después de clonar el repositorio, abre su carpeta en VS Code y ejecuta desde la raíz, en PowerShell:
 
-- Demo: `python -m backend.demo` o `INICIAR_DEMO.cmd`.
-- Servidor del piloto: `python -m pipeline serve`.
-- Comandos de inventario, calidad y análisis: `python -m pipeline --help`.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-## Flujo existente con Drive y Gemini
+Si no tienes el lanzador `py`, usa `python -m venv .venv` después de comprobar con `python --version` que estás usando Python 3.12. Cada integrante crea su propio entorno una vez. Los comandos siguientes usan su ejecutable directamente, así que no hace falta activarlo. La carpeta `.venv` queda fuera de Git.
 
-Instala las dependencias con `python -m pip install -r requirements.txt`. Sigue [la guía de Drive](docs/DRIVE.md) y [la guía de Gemini](docs/MODEL.md) para configurar el acceso local. El flujo se ejecuta desde la raíz con `python -m pipeline`: inventario (`inventory`), muestra (`sample`), calidad (`quality`), revisión, análisis (`analyze`) y resúmenes (`aggregate`). Consulta `python -m pipeline --help` para ver los comandos y sus opciones. La demo precargada se puede abrir independientemente de este flujo.
+## Ejecutar el pipeline con Drive y Gemini
+
+Sigue [la guía de Drive](docs/DRIVE.md) y [la guía de Gemini](docs/MODEL.md) para configurar los accesos locales. Desde la raíz:
+
+```powershell
+.\.venv\Scripts\python.exe -m pipeline --help
+```
+
+El flujo comprende inventario (`inventory`), muestreo (`sample`), calidad (`quality`), revisión, análisis (`analyze`) y resúmenes (`aggregate`). Para iniciar el servidor del piloto, usa `.\.venv\Scripts\python.exe -m pipeline serve`.
 
 ## Ejecutar las pruebas
 
-Con las dependencias instaladas, ejecuta `python -m unittest discover -s tests` desde la raíz. Las pruebas usan datos de prueba y no requieren acceso a Drive ni a Gemini.
+Desde la raíz, con las dependencias instaladas:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+Las pruebas usan datos de prueba y no requieren acceso a Drive ni a Gemini.
+
 
 ## Contexto del piloto
 
