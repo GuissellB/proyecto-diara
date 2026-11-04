@@ -16,13 +16,13 @@ No requiere instalar paquetes, iniciar sesión en Drive ni llamar a Gemini. Si e
 |---|---|
 | frontend/ | HTML, CSS y JavaScript del mockup y de la revisión. Para verlo, inicia la demo en la raíz; abrir index.html directamente no carga los datos. |
 | backend/ | Servidor de la demo y servidor del piloto. Entrega fotos y resultados a la interfaz. Contiene también las funciones comunes para leer y guardar datos. |
-| pipeline/ | Inventario de Drive, calidad, selección, análisis con Gemini y resúmenes. Incluye la evaluación de la muestra. Se ejecuta aparte; navegar por la web no procesa fotos ni llama al modelo. |
+| pipeline/ | Inventario de Drive, calidad, selección, análisis con Gemini y resúmenes. Se ejecuta aparte; navegar por la web no procesa fotos ni llama al modelo. |
 | prompts/ | Prompts históricos por versión, como punto de partida para las pruebas. |
 | schemas/ | Contratos JSON del piloto. El ejemplo que consume el frontend está en data/demo/snapshot.json. |
 | data/demo/ | Muestra local de 36 imágenes derivadas y respuestas precargadas. Usa identificadores locales. |
 | docs/ | Diseño (DECISIONES_UX_UI.md, INTERFACE.md), respuestas de la CGR (RESPUESTAS_CGR.md) y documentación histórica del piloto. |
-| tests/ | Código que verifica el comportamiento esperado. Por ejemplo, que una regla registre un motivo cuando excluye una foto. |
-| runs/ | Resultados de ejecutar reglas sobre una muestra: métricas, decisiones y evidencia. Sirven para evaluar si la regla es útil. |
+| tests/ | Código que verifica el comportamiento esperado. Por ejemplo, que los resultados respeten el esquema esperado. |
+| runs/ | Lugar reservado para reportes de ejecuciones futuras. |
 
 Backend y pipeline tienen responsabilidades diferentes, pero siguen en un mismo proyecto Python. No requieren desplegar dos servicios.
 
@@ -34,21 +34,16 @@ Backend y pipeline tienen responsabilidades diferentes, pero siguen en un mismo 
 - Servidor del piloto: `python -m pipeline serve`.
 - Comandos de inventario, calidad y análisis: `python -m pipeline --help`.
 
-## Evaluar una muestra
+## Flujo existente con Drive y Gemini
 
-Instala Pillow en tu entorno: `python -m pip install "Pillow>=10,<13"`. Desde la raíz:
+Instala las dependencias con `python -m pip install -r requirements.txt`. Sigue [la guía de Drive](docs/DRIVE.md) y [la guía de Gemini](docs/MODEL.md) para configurar el acceso local. El flujo se ejecuta desde la raíz con `python -m pipeline`: inventario (`inventory`), muestra (`sample`), calidad (`quality`), revisión, análisis (`analyze`) y resúmenes (`aggregate`). Consulta `python -m pipeline --help` para ver los comandos y sus opciones. La demo precargada se puede abrir independientemente de este flujo.
 
-- `python -m pipeline.evaluar`: mide luminosidad de la muestra sin excluir fotos.
-- `python -m pipeline.evaluar --desde 07:00 --hasta 16:00 --luminosidad-minima 65`: ejemplo de ensayo, no una regla acordada. Las horas son las de referencia del archivo; la prueba no convierte zonas horarias.
-
-Cada ejecución crea una carpeta en runs/ con resumen.json (reglas, totales y cobertura por día), fotos.csv (métrica y motivo por foto) y evidencia.html (galería para revisar las decisiones). Abre evidencia.html en el navegador. Se miden derivados locales; no se modifican las fotos ni los datos de la demo. Excluir en una corrida significa omitir de esa selección, no borrar.
-
-Para ejecutar las pruebas existentes del piloto, instala `python -m pip install -r requirements.txt` y usa `python -m unittest discover -s tests`. Para integrar Drive o Gemini revisa docs/DRIVE.md y docs/MODEL.md; config.json viene sin carpeta de Drive configurada y sin activar el modelo.
+Para ejecutar las pruebas existentes: `python -m unittest discover -s tests`.
 
 ## Cómo trabajamos en dos parejas
 
 - **Prompt e interfaz:** una persona lidera prompts y pruebas de respuesta; la otra, frontend, diseño y flujo de revisión. Pueden avanzar con la muestra sin depender del servicio definitivo.
-- **Arquitectura y datos:** una persona lidera backend, despliegue y hosting; la otra, catálogo de proyectos, preparación y disponibilidad de datos, reglas y reportes del pipeline.
+- **Arquitectura y datos:** una persona lidera backend, despliegue y hosting; la otra, catálogo de proyectos, preparación y disponibilidad de datos y configuración del pipeline.
 - **Acuerdo común:** antes de cambiar un campo, revisen juntos los esquemas y snapshot.json. Mantengan el vínculo foto–análisis y distingan estados de selección, análisis y revisión. La interfaz muestra las decisiones; el backend y los datos las conservan.
 
 ## Puntos de partida para la siguiente etapa

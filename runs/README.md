@@ -1,1 +1,3 @@
-Cada ejecución local produce resumen.json, fotos.csv y evidencia.html en una carpeta con fecha UTC.
+# Corridas
+
+Carpeta reservada para reportes futuros. Los archivos generados localmente se excluyen de Git.
