@@ -163,3 +163,225 @@ const modeGroup=filterGroup('Modo de consulta','mode-filter-group');filtersHost.
 const datesGroup=filterGroup('Fecha de consulta','date-filter-group');modeGroup.after(datesGroup);datesGroup.append($('day-filter'),$('month-filter'),$('range-filter'));
 const viewGroup=filterGroup('Modo de visualización','view-filter-group');datesGroup.after(viewGroup);viewGroup.append($('compare-layout-toggle'));viewGroup.hidden=true;
 const groupedUpdateModes=updateModes;updateModes=function(){groupedUpdateModes();viewGroup.hidden=mode!=='range';datesGroup.querySelector('.filter-group-title').textContent=mode==='range'?'Fechas a comparar':mode==='month'?'Mes de consulta':'Fecha de consulta';};updateModes();
+
+
+// DIARA_UX_DIARIA_V1: datos originales, sin nuevas llamadas al backend.
+(()=>{
+ const gallery=$('ux-gallery'), thumbs=$('ux-thumbs'), slider=$('ux-photo-slider');
+ const metrics=$('ux-metrics'), tags=$('ux-tags'), warning=$('ux-warning');
+ const findings=$('findings-title'), description=$('description');
+ const aiPanel=document.createElement('section'); aiPanel.className='ux-ai-panel';
+ findings.before(aiPanel); aiPanel.append(findings,description,tags);
+ const originalParent=aiPanel.parentNode;
+ // En los otros modos se conservan los elementos y su presentación previa.
+ function syncMode(){
+  const daily=mode==='day'; document.body.classList.toggle('ux-day',daily);
+  gallery.hidden=!daily; metrics.hidden=!daily; warning.hidden=!daily; tags.hidden=!daily;
+  if(daily && findings.parentNode!==aiPanel){metrics.after(aiPanel);aiPanel.append(findings,description,tags);}
+  if(!daily && findings.parentNode===aiPanel){aiPanel.before(findings,description,tags);aiPanel.remove();}
+ }
+ const modeBefore=updateModes; updateModes=function(){modeBefore();syncMode();};
+ function thumbnail(id,index,large=false){
+  const image=data?.images?.[id]; if(!image)return null;
+  const button=document.createElement('button');button.type='button';button.className=large?'ux-gallery-item':'ux-thumb';
+  button.setAttribute('aria-label',`Fotografía ${index+1}: ${timeLabel(image.reference_datetime)}`);
+  button.setAttribute('aria-pressed',String(index===position));button.disabled=loading;
+  const img=document.createElement('img');img.src=image.media_url;img.alt=image.name||`Fotografía ${index+1}`;img.loading='lazy';button.append(img);
+  if(large){const label=document.createElement('span');label.textContent=timeLabel(image.reference_datetime);button.append(label);}
+  button.onclick=()=>{stop();position=index;if(large)$('ux-gallery-dialog').close();draw();};return button;
+ }
+ let lastKey='';
+ function gallerySync(){
+  if(mode!=='day'&&mode!=='month')return; /* DIARA_MENSUAL_GALERIA */
+  const key=JSON.stringify(ids);if(key!==lastKey||thumbs.children.length!==ids.length){thumbs.replaceChildren();ids.forEach((id,i)=>{const b=thumbnail(id,i);if(b)thumbs.append(b);});lastKey=key;}
+  Array.from(thumbs.children).forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===position));b.disabled=loading;});
+  const selected=thumbs.children[position];if(selected){const delta=selected.offsetLeft-thumbs.offsetLeft;if(delta<thumbs.scrollLeft||delta+selected.offsetWidth>thumbs.scrollLeft+thumbs.clientWidth)thumbs.scrollLeft=Math.max(0,delta-8);}
+  slider.max=String(Math.max(0,ids.length-1));slider.value=String(position);slider.disabled=loading||ids.length<2;
+  text('ux-photo-count',`${ids.length?position+1:0} / ${ids.length}`);text('ux-gallery-count',`(${ids.length} fotos)`);$('ux-open-gallery').disabled=loading||!ids.length;
+ }
+ slider.oninput=()=>{if(loading)return;stop();position=Number(slider.value);draw();};
+ $('ux-open-gallery').onclick=()=>{const grid=$('ux-gallery-grid');grid.replaceChildren();ids.forEach((id,i)=>{const b=thumbnail(id,i,true);if(b)grid.append(b);});openDialog('ux-gallery-dialog',$('ux-open-gallery'));};
+ function summarySync(){
+  if(mode!=='day'||!applied||applied.mode!=='day')return;
+  const day=data?.days?.[$('day').value]; const obs=ids.map(id=>data?.images?.[id]?.observations).filter(Boolean);
+  text('ux-metric-photos',day?.counts?.analyzed??0);
+  const people=obs.map(o=>o.people_visible).filter(n=>typeof n==='number'&&Number.isFinite(n));
+  text('ux-metric-people',people.length?`${Math.min(...people)} – ${Math.max(...people)}`:'No determinable');
+  const machinery=[...new Set(obs.flatMap(o=>(o.machinery||[]).map(m=>m.type).filter(Boolean)))];
+  text('ux-metric-machinery',machinery.length?machinery.join(', '):'Sin identificación en la muestra');
+  tags.replaceChildren();const labels=[...new Set(obs.flatMap(o=>['construction_elements','visible_materials'].flatMap(k=>(o[k]||[]).filter(v=>v.certainty!=='not_determinable').map(v=>v.label).filter(Boolean))))];
+  labels.forEach(label=>{const el=document.createElement('span');el.className='ux-tag';el.textContent=label;tags.append(el);});
+  tags.hidden=!labels.length;findings.textContent='Observaciones de la IA';
+  // Mantener los indicios y limitaciones del resumen. Solo se retiran los bloques duplicados si se dispone de sus datos estructurados.
+  let summary=applied.summary||'';const re=/(Personas visibles por captura:|Equipos identificados por el modelo:|Hay indicios compatibles con)/g;
+  const parts=summary.split(re);let clean=parts[0];for(let i=1;i<parts.length;i+=2){const label=parts[i],body=parts[i+1]||'';if(label==='Personas visibles por captura:'&&people.length)continue;if(label==='Equipos identificados por el modelo:'&&machinery.length)continue;clean+=label+body;}
+  // Si no hay una separación fiable, se mantiene el texto completo en Cobertura y alcance.
+  if(clean.trim())description.textContent=clean.trim();
+  const full=document.createElement('p');full.className='note ux-original-summary';full.textContent=summary;$('coverage-full').querySelector('.ux-original-summary')?.remove();$('coverage-full').append(full);
+ }
+ const drawBeforeUX=draw;draw=function(){drawBeforeUX();gallerySync();};
+ const renderBeforeUX=render;render=function(result){renderBeforeUX(result);syncMode();summarySync();};
+ document.querySelector('[data-mode="day"]').textContent='Consulta diaria';
+ document.querySelector('[data-mode="month"]').textContent='Consulta mensual';
+ document.querySelector('[data-mode="range"]').textContent='Comparar fechas';
+ syncMode();if(data){gallerySync();summarySync();}
+})();
+
+/* DIARA_CALENDARIO_RESUMEN_INICIO */
+(() => {
+ const filter=$('day-filter'), input=$('day'), period=$('period');
+ if(!filter || !input || !period || !$('summary-kind')) return;
+ const home=document.createComment('Ubicacion original del filtro diario');
+ filter.before(home);
+ const trigger=document.createElement('button');
+ trigger.id='diara-calendar-trigger'; trigger.type='button'; trigger.setAttribute('aria-haspopup','dialog');
+ trigger.setAttribute('aria-controls','diara-calendar-dialog');
+ const label=document.createElement('span');
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('width','20'); icon.setAttribute('height','20'); icon.setAttribute('aria-hidden','true');
+ icon.innerHTML='<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+ trigger.append(label,icon); input.after(trigger);
+ const dialog=document.createElement('dialog'); dialog.id='diara-calendar-dialog'; dialog.setAttribute('aria-labelledby','diara-cal-title');
+ dialog.innerHTML='<div class="diara-cal-head"><h2 id="diara-cal-title">Fecha de consulta</h2><button type="button" id="diara-cal-close" aria-label="Cerrar calendario">✕</button></div><div class="diara-cal-month"><button type="button" id="diara-cal-prev" aria-label="Mes anterior">‹</button><strong id="diara-cal-month-label" aria-live="polite"></strong><button type="button" id="diara-cal-next" aria-label="Mes siguiente">›</button></div><div class="diara-cal-grid" id="diara-cal-grid"></div><p class="diara-cal-note">Solo se pueden seleccionar días con fotografías analizadas disponibles. Los demás días están deshabilitados.</p>';
+ document.body.append(dialog);
+ let month='';
+ function eligible(){return availableDays().filter(d=>(data?.days?.[d]?.imagenes_visualizador||[]).some(id=>Boolean(data?.images?.[id])));}
+ function sync(){
+  const daily=mode==='day';
+  if(daily){const slot=document.getElementById('diara-date-left-slot');const heading=$('summary-kind');if(slot){if(filter.parentNode!==slot)slot.append(filter);}else if(heading.nextElementSibling!==filter)heading.after(filter);filter.classList.add('diara-calendar-inline');}
+  else {if(filter.previousSibling!==home)home.after(filter);filter.classList.remove('diara-calendar-inline');if(dialog.open)dialog.close();}
+  trigger.hidden=!daily;
+  label.textContent=input.value?fullDateLabel(input.value):'Seleccionar fecha';
+  trigger.setAttribute('aria-label','Cambiar fecha de consulta: '+label.textContent);
+  trigger.disabled=input.disabled||!eligible().length;
+ }
+ function shift(n){const d=new Date(month+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7);}
+ function paint(){
+  const days=eligible(), allowed=new Set(days), grid=$('diara-cal-grid'); grid.replaceChildren();
+  $('diara-cal-month-label').textContent=monthLabel(month);
+  $('diara-cal-prev').disabled=month<=days[0]?.slice(0,7);
+  $('diara-cal-next').disabled=month>=days.at(-1)?.slice(0,7);
+  for(const name of ['L','M','X','J','V','S','D']){const s=document.createElement('span');s.className='diara-cal-weekday';s.textContent=name;grid.append(s);}
+  const first=new Date(month+'-01T12:00:00Z'); const offset=(first.getUTCDay()+6)%7;
+  const count=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+  for(let i=0;i<offset;i++)grid.append(document.createElement('span'));
+  for(let n=1;n<=count;n++){
+   const date=month+'-'+String(n).padStart(2,'0'), b=document.createElement('button');b.type='button';b.textContent=n;
+   b.disabled=!allowed.has(date);b.setAttribute('aria-label',fullDateLabel(date)+(b.disabled?' · sin fotografías analizadas disponibles':''));b.setAttribute('aria-pressed',String(date===input.value));
+   b.onclick=()=>{if(!eligible().includes(date))return;dialog.close();input.value=date;input.dispatchEvent(new Event('change',{bubbles:true}));sync();};grid.append(b);
+  }
+ }
+ trigger.onclick=()=>{const days=eligible();if(!days.length)return;month=(days.includes(input.value)?input.value:days.at(-1)).slice(0,7);stop();paint();dialog.showModal();};
+ $('diara-cal-close').onclick=()=>dialog.close();
+ $('diara-cal-prev').onclick=()=>{month=shift(-1);paint();}; $('diara-cal-next').onclick=()=>{month=shift(1);paint();};
+ dialog.addEventListener('close',()=>{if(mode==='day')trigger.focus();});
+ const oldModes=updateModes;updateModes=function(){oldModes();sync();};
+ const oldRender=render;render=function(result){oldRender(result);sync();};
+ sync();
+})();
+/* DIARA_CALENDARIO_RESUMEN_FIN */
+
+/* DIARA_ENFOQUE_CIUDADANO_INICIO */
+(() => {
+ const reading=document.querySelector('#content .reading'), viewer=document.querySelector('.photo-viewer');
+ const ai=document.querySelector('.ux-ai-panel'), metrics=$('ux-metrics'), tags=$('ux-tags'), filter=$('day-filter'), hour=$('carousel-photo-time'), modeGroup=document.querySelector('.mode-filter-group');
+ if(!reading||!viewer||!ai||!metrics||!tags||!filter||!hour||!modeGroup||!$('diara-calendar-trigger')) {console.warn('dIAra: no se encontro el frontend esperado.');return;}
+ const toolbar=document.createElement('div');toolbar.className='diara-photo-toolbar';toolbar.hidden=true;
+ const explore=document.createElement('span');explore.className='diara-explore';explore.textContent='Explora las fotografías';explore.hidden=true;modeGroup.prepend(explore);
+ const dateSlot=document.createElement('div');dateSlot.id='diara-date-left-slot';explore.after(dateSlot);
+ const kicker=document.createElement('p');kicker.className='diara-kicker';kicker.textContent='RESUMEN DIARIO';
+ const action=document.createElement('button');action.type='button';action.className='diara-evidence-open';action.textContent='Ver observaciones y evidencias →';action.setAttribute('aria-haspopup','dialog');
+ const equipment=document.createElement('button');equipment.type='button';equipment.className='diara-evidence-link';equipment.textContent='Consultar evidencias';equipment.setAttribute('aria-haspopup','dialog');
+ const dialog=document.createElement('dialog');dialog.id='diara-evidence-dialog';dialog.setAttribute('aria-label','Observaciones y evidencias del día');
+ const head=document.createElement('div');head.className='diara-evidence-head';const heading=document.createElement('h2');heading.textContent='Observaciones y evidencias';const close=document.createElement('button');close.type='button';close.textContent='✕';close.setAttribute('aria-label','Cerrar');head.append(heading,close);const host=document.createElement('div');dialog.append(head,host);document.body.append(dialog);
+ close.onclick=()=>dialog.close();let returnFocus=null;dialog.addEventListener('close',()=>returnFocus?.focus());
+ function evidence(button){stop();returnFocus=button;host.replaceChildren();paragraph(host,applied?.title||'Fecha no disponible','note');paragraph(host,applied?.summary||'No hay resumen disponible.');
+  section(host,'Equipos identificados por el modelo',[$('ux-metric-machinery').textContent||'No disponible']);
+  section(host,'Elementos y materiales identificados por el modelo',Array.from(tags.children).map(n=>n.textContent));
+  paragraph(host,'Las identificaciones son automáticas y están sujetas a revisión. Seleccioná una fotografía para consultar las observaciones, evidencias y limitaciones de esa toma.','note');
+  const list=document.createElement('div');list.className='diara-evidence-list';ids.forEach((id,index)=>{const image=data?.images?.[id];if(!image)return;const b=document.createElement('button');b.type='button';const im=document.createElement('img');im.src=image.media_url;im.alt=image.name||'Fotografía de la obra';const label=document.createElement('span');label.textContent=timeLabel(image.reference_datetime);b.append(im,label);b.onclick=()=>{returnFocus=null;dialog.close();position=index;draw();$('observations').click();};list.append(b);});host.append(list);dialog.showModal();close.focus();
+ }
+ action.onclick=()=>evidence(action);equipment.onclick=()=>evidence(equipment);
+ function restore(){if(metrics.parentNode===ai)ai.before(metrics);if(hour.parentNode===toolbar)viewer.append(hour);toolbar.remove();kicker.remove();action.remove();equipment.remove();ai.classList.remove('diara-citizen-card');explore.hidden=true;}
+ function sync(){if(mode!=='day'){restore();return;}
+  explore.hidden=false;ai.classList.add('diara-citizen-card');
+  if(toolbar.parentNode!==viewer)viewer.append(toolbar);toolbar.hidden=false;if(filter.parentNode!==dateSlot)dateSlot.append(filter);if(hour.parentNode!==toolbar)toolbar.append(hour);
+  if(kicker.parentNode!==ai)ai.prepend(kicker);ai.append(metrics,action);$('ux-metric-machinery').after(equipment);
+  const title=metrics.querySelector('h3');if(title)title.textContent='Sobre la muestra';
+  $('findings-title').textContent='Qué se observó este día';
+  // El resumen original queda accesible íntegro en el diálogo y en cobertura.
+  // Se usa la síntesis estructurada anterior, sin generar afirmaciones nuevas.
+  action.disabled=!applied||applied.mode!=='day';equipment.disabled=action.disabled;
+ }
+ const modesBefore=updateModes;updateModes=function(){if(mode!=='day')restore();modesBefore();sync();};
+ const renderBefore=render;render=function(result){renderBefore(result);sync();};sync();
+})();
+/* DIARA_ENFOQUE_CIUDADANO_FIN */
+
+/* DIARA_MENSUAL_COHERENTE_INICIO */
+(() => {
+ const monthFilter=document.getElementById('month-filter');
+ const group=document.querySelector('.mode-filter-group');
+ const reading=document.querySelector('#content .reading');
+ const gallery=document.getElementById('ux-gallery');
+ if(!monthFilter||!group||!reading||!gallery){console.warn('dIAra mensual: faltan componentes existentes');return;}
+ const home=document.createComment('Ubicacion original del filtro mensual');monthFilter.before(home);
+ const slot=document.createElement('div');slot.id='diara-month-slot';
+ const card=document.createElement('section');card.className='diara-month-card';
+ const moved=[];
+ function restore(){
+  if(monthFilter.parentNode===slot)home.after(monthFilter);
+  slot.remove();
+  for(const [node,anchor] of moved.splice(0)){if(anchor.parentNode){anchor.after(node);anchor.remove();}}
+  card.remove();document.body.classList.remove('ux-month');
+ }
+ function sync(){
+  if(mode!=='month'){restore();return;}
+  document.body.classList.add('ux-month');
+  const explore=group.querySelector('.diara-explore');if(explore)explore.hidden=false;
+  if(slot.parentNode!==group)group.append(slot);
+  if(monthFilter.parentNode!==slot)slot.append(monthFilter);
+  const day=document.getElementById('day-filter');if(day)day.hidden=true;
+  if(card.parentNode!==reading)reading.prepend(card);
+  for(const node of [document.getElementById('summary-kind'),document.getElementById('period'),reading.querySelector('.summary-tags'),document.getElementById('findings-title'),document.getElementById('description')]){
+   if(!node||node.parentNode===card)continue;
+   const anchor=document.createComment('ubicacion original mensual');node.before(anchor);moved.push([node,anchor]);card.append(node);
+  }
+  gallery.hidden=false;document.getElementById('ux-warning').hidden=false;
+ }
+ const beforeModes=updateModes;updateModes=function(){if(mode!=='month')restore();beforeModes.apply(this,arguments);sync();};
+ const beforeRender=render;render=function(result){if(mode!=='month')restore();beforeRender.apply(this,arguments);sync();};
+ sync();
+})();
+/* DIARA_MENSUAL_COHERENTE_FIN */
+
+/* DIARA_COMPARACION_REPARADA_INICIO */
+(()=>{
+ const get=id=>document.getElementById(id);
+ const range=get('range-filter'), from=get('from'), to=get('to');
+ if(!range||!from||!to)return;
+ // Preserve the real select elements and all existing change handlers.
+ for(const node of [from,to]){
+   const label=document.querySelector('label[for="'+node.id+'"]');
+   const wrap=document.createElement('div');wrap.className='diara-compare-date';
+   node.before(wrap);if(label)wrap.append(label);wrap.append(node);
+ }
+ const duration=document.createElement('span');duration.id='diara-compare-duration';duration.setAttribute('aria-live','polite');range.append(duration);
+ function sync(){
+   const active=typeof mode!=='undefined'&&mode==='range';
+   document.body.classList.toggle('diara-range-active',active);
+   if(!active)return;
+   const days=(Date.parse(to.value)-Date.parse(from.value))/86400000;
+   const value=Number.isFinite(days)&&days>0?`${days} ${days===1?'día':'días'} entre fechas`:'';
+   if(duration.textContent!==value)duration.textContent=value;
+   for(const side of ['a','b']){
+     const select=get('compare-photo-'+side);if(!select)continue;
+     for(const option of select.options){const img=typeof data!=='undefined'?data?.images?.[option.value]:null;if(img){const time=timeLabel(img.reference_datetime);if(option.textContent!==time)option.textContent=time;}}
+   }
+ }
+ if(typeof updateModes==='function'){const prior=updateModes;updateModes=function(){const result=prior.apply(this,arguments);sync();return result;};}
+ if(typeof applyRange==='function'){const prior=applyRange;applyRange=function(){const result=prior.apply(this,arguments);sync();return result;};}
+ for(const node of [from,to])node.addEventListener('change',sync);
+ sync();
+})();
+/* DIARA_COMPARACION_REPARADA_FIN */
