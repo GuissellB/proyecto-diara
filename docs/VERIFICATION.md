@@ -1,3 +1,5 @@
+> Antecedente de la implementación inicial. Describe el estado de esa etapa; para ejecutar la versión actual consulta [README](../README.md).
+
 # Verificación del prototipo · 2026-10-11
 
 ## Ejecutado

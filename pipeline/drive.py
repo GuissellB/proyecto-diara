@@ -8,6 +8,7 @@ FIELDS = 'id,name,mimeType,parents,size,modifiedTime,version,md5Checksum'
 class Drive:
     def __init__(self, authenticate=False, open_browser=True):
         from google.auth.transport.requests import Request
+        from google.auth.exceptions import RefreshError
         from google.oauth2.credentials import Credentials
         from google_auth_oauthlib.flow import InstalledAppFlow
         from googleapiclient.discovery import build
@@ -15,10 +16,15 @@ class Drive:
         token = secret / 'token.json'
         creds = Credentials.from_authorized_user_file(str(token), SCOPES) if token.exists() else None
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
+            try:
+                creds.refresh(Request())
+            except RefreshError:
+                if not authenticate:
+                    raise RuntimeError('La autorización de Drive ya no es válida. Ejecuta CONECTAR_DRIVE.cmd para renovarla.') from None
+                creds = None
         if not creds or not creds.valid:
             if not authenticate:
-                raise RuntimeError('Drive no autenticado. Ejecuta: python -m diara auth')
+                raise RuntimeError('Drive no autenticado. Ejecuta: python -m pipeline auth')
             client = secret / 'credentials.json'
             if not client.exists():
                 raise RuntimeError('Falta .secrets/credentials.json. Consulta docs/DRIVE.md')

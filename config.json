@@ -1,7 +1,7 @@
 {
   "proyecto_id": "limoncito",
   "nombre": "Escuela de Limoncito",
-  "drive_folder_id": "",
+  "drive_folder_id": "1w6fWxTcVRGztNyb7f1TNcPwR2iOijZTr",
   "months": [
     "2026-04",
     "2026-05",
@@ -12,9 +12,11 @@
   "camera": "CAM_01",
   "timezone": null,
   "quality": {
-    "dark_mean": 35,
     "blur_variance": 60,
-    "min_width": 640
+    "min_width": 640,
+    "version": "calidad-imagen-v1",
+    "roi_by_camera": {},
+    "roi_by_image": {}
   },
   "cache_max_mb": 256,
   "rotation_by_camera": {
@@ -32,5 +34,18 @@
     "external_send_authorized": true,
     "free_only": true
   },
-  "prompt_version": "visual-v7-sample-descriptive"
+  "prompt_version": "visual-v7-sample-descriptive",
+  "data_source": {
+    "type": "auto",
+    "path": "data/entrada",
+    "orientation": {
+      "mode": "already_prepared"
+    }
+  },
+  "sampling_hours": null,
+  "ingestion": {
+    "months": [],
+    "photos_per_day": 4,
+    "batch_size": 50
+  }
 }

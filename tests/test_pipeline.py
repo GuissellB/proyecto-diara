@@ -38,6 +38,9 @@ class Tests(unittest.TestCase):
         value=dates('IMG_CAM_01_20260702_144330.jpg','/2026-07-02');self.assertEqual(value['reference_datetime'],'2026-07-02T14:43:30');self.assertIsNone(value['timezone']);self.assertIsNone(value['captured_at'])
         self.assertIn('date_discrepancy',dates('IMG_CAM_01_20260702_144330.jpg','/2026-07-01')['date_flags'])
         self.assertIn('invalid_filename_date',dates('IMG_CAM_01_20260230_144330.jpg','/2026-02-30')['date_flags'])
+        bridge=dates('20251006-230504.jpg','/20251006')
+        self.assertEqual(bridge['reference_datetime'],'2025-10-06T23:05:04')
+        self.assertIsNone(bridge['camera_id'])
     def fixture(self):
         drive=FixtureDrive();manifest=inventory(drive,self.cfg)
         for row in manifest['images']:row['selected']=True
@@ -45,7 +48,7 @@ class Tests(unittest.TestCase):
     def test_inventory_quality_duplicates_cache_and_source_change(self):
         drive,manifest=self.fixture();self.assertTrue(manifest['inventory_complete']);self.assertEqual(len(manifest['excluded_folders']),1)
         self.assertIsNone(manifest['images'][0]['sha256']);quality(drive,manifest,self.cfg)
-        self.assertEqual(drive.calls,2);self.assertEqual(manifest['images'][0]['quality']['status'],'review')
+        self.assertEqual(drive.calls,2);self.assertEqual(manifest['images'][0]['quality']['status'],'approved')
         self.assertEqual(manifest['images'][1]['duplicate_of'],'drive_1')
         for row in manifest['images']:validate('image_asset',row)
         quality(drive,manifest,self.cfg);self.assertEqual(drive.calls,2)
@@ -64,10 +67,25 @@ class Tests(unittest.TestCase):
                     name=f'IMG_CAM_01_2026{month}{day:02}_{hour:02}0000.jpg';rows.append({**dates(name,''),'imagen_id':name,'name':name,'selected':False})
         result=sample(envelope(images=rows,inventory_complete=True),self.cfg)
         self.assertEqual(sum(r['selected'] for r in result['images']),36)
-        self.assertTrue(all(int(r['reference_datetime'][11:13])<18 for r in rows if r['selected']))
+        self.assertTrue(any(int(r['reference_datetime'][11:13])==21 for r in rows if r['selected']))
         with self.assertRaises(ValueError):sample(envelope(images=rows[:5]),self.cfg)
     def test_disabled_model_does_not_send(self):
         with self.assertRaisesRegex(RuntimeError,'Modelo no acordado'):analyze({'images':[]},self.cfg)
+    def test_sampling_respects_configured_night_hours_without_three_month_requirement(self):
+        self.cfg.update(months=[], camera=None, sampling_hours=[20,6])
+        rows=[{**dates(f'20251006-{hour:02}0000.jpg',''),'imagen_id':str(hour),'selected':False} for hour in [2,12,23]]
+        sampled=sample(envelope(images=rows,inventory_complete=True),self.cfg)
+        self.assertEqual({r['imagen_id'] for r in sampled['images'] if r['selected']},{'2','23'})
+    def test_drive_fixed_orientation_does_not_add_exif_rotation(self):
+        drive,manifest=self.fixture()
+        image=Image.new('RGB',(800,600),'red');image.paste('blue',(0,300,800,600))
+        exif=Image.Exif();exif[274]=3;stream=io.BytesIO();image.save(stream,'JPEG',exif=exif)
+        drive.bytes=stream.getvalue()
+        quality(drive,manifest,self.cfg)
+        with Image.open(self.data/'cache'/manifest['images'][0]['derivative']['file']) as result:
+            self.assertGreater(result.getpixel((400,20))[2],200)
+        quality(drive,manifest,self.cfg)
+        self.assertEqual(drive.calls,2)
     def test_schema_unknown_and_zero(self):
         obs={'description':'Fixture sintética','people_visible':None,'machinery':[],'activities':[],'ppe':{'helmet':'not_determinable','vest':'not_determinable','limitations':[]},'visible_weather':None,'apparent_stage':None,'activity_status':'indeterminada','limitations':['Fixture'],'uncertain_observations':[]}
         validate('observations-v1',obs);obs['people_visible']=0;validate('observations-v1',obs)

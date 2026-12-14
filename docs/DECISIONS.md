@@ -1,3 +1,5 @@
+> Antecedente de la implementación inicial. Describe el estado de esa etapa; para ejecutar la versión actual consulta [README](../README.md).
+
 # Decisiones y estado
 
 ## Confirmado por el encargo
