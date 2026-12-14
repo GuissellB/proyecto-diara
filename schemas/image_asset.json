@@ -118,6 +118,15 @@
             "height": {
               "type": "integer",
               "minimum": 0
+            },
+            "luminance_std": {
+              "type": "number"
+            },
+            "fraction_0_to_5": {
+              "type": "number"
+            },
+            "fraction_250_to_255": {
+              "type": "number"
             }
           },
           "required": [
@@ -142,6 +151,42 @@
         },
         "error_type": {
           "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "measurement_scope": {
+          "type": "string"
+        },
+        "darkness_rule_version": {
+          "type": "string"
+        },
+        "informational_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exif_orientation": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "orientation": {
+          "type": "object"
+        },
+        "roi": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "roi_metrics": {
+          "type": [
+            "object",
+            "null"
+          ]
         }
       },
       "required": [
@@ -193,6 +238,10 @@
             "height": {
               "type": "integer",
               "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
             }
           },
           "required": [
@@ -223,6 +272,12 @@
         },
         "source_version": {
           "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "quality_version": {
+          "type": "string"
         }
       },
       "required": [
@@ -231,6 +286,42 @@
         "source_version"
       ],
       "additionalProperties": false
+    },
+    "source_status": {
+      "enum": [
+        "present",
+        "not_observed",
+        "unconfirmed"
+      ]
+    },
+    "original_source_version": {
+      "type": "string"
+    },
+    "processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "preparing",
+            "prepared",
+            "quality_review",
+            "quality_rejected",
+            "invalid_file",
+            "source_error"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "error_type": {
+          "type": "string"
+        }
+      }
     }
   },
   "required": [

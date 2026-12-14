@@ -1,86 +1,67 @@
-# dIAra | Rediseño y piloto local
+# dIAra
 
-dIAra es una plataforma de seguimiento ciudadano de proyectos de obra pública que cuentan con cámaras. Este repositorio reúne una propuesta de rediseño para consultar fotografías y resúmenes por día o mes y comparar dos momentos de una obra. También incluye el pipeline local de inventario, muestreo, revisión de calidad y análisis con Gemini. La demo utiliza una muestra de fotografías de la Escuela de Limoncito con análisis precargados. Las observaciones de la muestra no son resultados oficiales ni acreditan avance físico.
+## Abrir la aplicación
 
-## Abrir la demo
+Ejecuta **INICIAR_DIARA.cmd**. El programa prepara las fotografías disponibles y abre la aplicación en tu navegador.
 
-1. Instala Python 3.12 si no lo tienes.
-2. En Windows, ejecuta **INICIAR_DEMO.cmd** desde esta carpeta. También puedes ejecutar `python -m backend.demo` desde la raíz.
-3. Abre **http://127.0.0.1:8765/?preview=1**. Para revisar la muestra, abre **http://127.0.0.1:8765/review**. Detén el servidor con Ctrl+C.
+- Corrige la orientación configurada sobre una copia y conserva el original.
+- Separa las alertas de oscuridad o lectura para revisión.
+- Muestra las fotos listas en las vistas diaria, mensual y comparativa, y en el reporte de limpieza.
+- Reutiliza el trabajo de las fotos que siguen iguales.
 
-No requiere instalar paquetes, iniciar sesión en Drive ni llamar a Gemini. Si el puerto está ocupado, ejecuta `python -m backend.demo --port 8766` y abre la dirección que imprima. El servidor solo escucha en tu equipo.
+Si ya conectaste tu cuenta, utiliza las fotografías de Drive. En equipos sin conexión configurada, abre las 36 fotografías locales de Limoncito incluidas en el proyecto e identifica esa fuente en el reporte. No se llama a Gemini al iniciar.
 
-## Dónde está cada cosa
+El visor conserva el diseño de UX/UI y utiliza las fotos que aprobaron calidad. Se abre en el último día con fotos listas; el calendario, los meses y el comparador permiten recorrerlas sin Gemini. Las observaciones y los contadores de análisis se muestran por separado: una foto preparada no equivale a una foto analizada. El comparador permite inspeccionar dos momentos; todavía no genera un análisis automático de los cambios.
 
-| Carpeta | Qué contiene |
-|---|---|
-| frontend/ | HTML, CSS y JavaScript del mockup y de la revisión. Para verlo, inicia la demo en la raíz; abrir index.html directamente no carga los datos. |
-| backend/ | Servidor de la demo y servidor del piloto. Entrega fotos y resultados a la interfaz. Contiene también las funciones comunes para leer y guardar datos. |
-| pipeline/ | Inventario de Drive, calidad, selección, análisis con Gemini y resúmenes. Se ejecuta aparte; navegar por la web no procesa fotos ni llama al modelo. |
-| prompts/ | Prompts históricos por versión, como punto de partida para las pruebas. |
-| schemas/ | Contratos JSON del piloto. El ejemplo que consume el frontend está en data/demo/snapshot.json. |
-| data/demo/ | Muestra local de 36 imágenes derivadas y respuestas precargadas. Usa identificadores locales. |
-| docs/ | Diseño (DECISIONES_UX_UI.md, INTERFACE.md), respuestas de la CGR (RESPUESTAS_CGR.md) y documentación histórica del piloto. |
-| tests/ | Código que verifica el comportamiento esperado. Por ejemplo, que los resultados respeten el esquema esperado. |
-| runs/ | Lugar reservado para reportes de ejecuciones futuras. |
+## Ver cómo se limpiaron las fotos
 
-Backend y pipeline tienen responsabilidades diferentes, pero siguen en un mismo proyecto Python. No requieren desplegar dos servicios.
+Entra a la pantalla de revisión desde la aplicación y abre **Reporte de limpieza**. También puedes visitar `http://127.0.0.1:8765/calidad`. Incluye resultados del conjunto cargado, criterios, mediciones y ejemplos reales antes y después. También se guarda una copia en `data/reporte_limpieza.html`.
 
-## Preparar el entorno para el pipeline y las pruebas
+En la pantalla de revisión selecciona **Alertas pendientes**, o visita `http://127.0.0.1:8765/review.html?filter=alerts`. Una alerta no elimina el original. El brillo y la nitidez no certifican por sí solos que una imagen sirva para cualquier tarea.
 
-La demo precargada solo requiere Python. Para trabajar con Drive y Gemini o ejecutar las pruebas, crea un entorno virtual local. Después de clonar el repositorio, abre su carpeta en VS Code y ejecuta desde la raíz, en PowerShell:
+El reporte se actualiza al iniciar y reemplaza la copia anterior. Las alertas muestran las decisiones pendientes de todo el conjunto, incluidas las de días anteriores. Recargar el navegador consulta el estado local; para buscar nuevas fotos hay que volver a ejecutar el programa. Todavía no hay una ejecución diaria programada.
+
+## Drive
+
+Ejecuta **CONECTAR_DRIVE.cmd** una vez y autoriza la lectura de la cuenta que tiene acceso a las fotos. Después abre **INICIAR_DIARA.cmd**. La autorización queda guardada en tu equipo y se reutiliza. Si Google la invalida, el programa lo indica y conserva la preparación anterior.
+
+En la primera carga registra la carpeta y sus subcarpetas, salvo `imagenes_tratadas`, excluida por corresponder a otro contenido. Prepara el período configurado en **lotes de 50**, continuando automáticamente hasta terminar. La ventana muestra el avance. Un archivo con error no detiene las demás fotos; queda pendiente para la siguiente ejecución.
+
+Mostrar seis o doce meses exige cargar fotografías de ese período y pasarlas por calidad. La selección de hasta **4 fotos útiles por día y cámara** es una propuesta para analizar la obra después: no limita las fotos que pasan por calidad ni las que pueden mostrarse. Gemini no recibe automáticamente las fotos al abrir.
+
+Las siguientes ejecuciones consultan las novedades y reutilizan las fotos que siguen iguales. Si amplías el período, preparan lo que falta. El reporte muestra los meses, cantidades y días disponibles.
+
+## Preparar otro equipo una vez
+
+Instala Python 3.12 y ejecuta desde la carpeta del proyecto:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Si no tienes el lanzador `py`, usa `python -m venv .venv` después de comprobar con `python --version` que estás usando Python 3.12. Cada integrante crea su propio entorno una vez. Los comandos siguientes usan su ejecutable directamente, así que no hace falta activarlo. La carpeta `.venv` queda fuera de Git.
+Después utiliza únicamente `INICIAR_DIARA.cmd` para el uso habitual. Cierra la ventana del servidor para detenerlo.
 
-## Ejecutar el pipeline con Drive y Gemini
+<details>
+<summary>Para el equipo: configuración y análisis de obra</summary>
 
-Configura estos accesos solo si vas a ejecutar el flujo real. La demo y las pruebas no los necesitan.
+`config.json` define la fuente y la orientación. `data_source.type=auto` utiliza Drive cuando existe autorización local y la muestra cuando aún no se ha conectado una cuenta. `prepared` permite fijar la muestra para el trabajo visual del equipo; `pipeline` fija Drive. La muestra está en `data/entrada`, con fotografías y metadatos en `snapshot.json`.
 
-### Google Drive
+`ingestion.months` define los meses que se preparan y muestran: una lista vacía incluye todos; por ejemplo, `["2026-04", "2026-05"]` prepara abril y mayo. El inventario conserva la cantidad total de Drive. `ingestion.batch_size=50` es el tamaño de cada lote, no un límite total de fotografías. Una fecha desconocida se inspecciona sin atribuirla a un mes.
 
-1. Confirma que tu cuenta tiene acceso de lectura a la carpeta de fotografías y coloca su ID en `drive_folder_id` en `config.json`.
-2. Crea la carpeta `.secrets` en la raíz. Descarga el JSON del cliente OAuth de escritorio siguiendo la [guía de Drive](docs/DRIVE.md) y guárdalo como `.secrets/credentials.json`.
-3. Desde la raíz, ejecuta:
+El prompt de obra sigue en `prompts/actual.txt`. El análisis se ejecuta expresamente con `ANALIZAR_IMAGENES.cmd`; abrir la aplicación o el reporte nunca lo ejecuta. La clave y autorizaciones de Google pertenecen a cada equipo y se guardan en `.secrets/`, fuera de Git. La confirmación local de nivel gratuito no consulta la facturación de Google.
 
-   ```powershell
-   .\.venv\Scripts\python.exe -m pipeline auth
-   ```
-
-   Al autorizar el acceso de lectura en el navegador se genera `.secrets/token.json`. No necesitas crear ese archivo a mano.
-
-### Gemini
-
-Guarda tu clave de API en `.secrets/gemini_api_key.txt`. El adaptador también requiere un modelo acordado en `config.json` y un registro local `data/gemini-authorization.json` que corresponda a tu clave, al modelo, a la versión del prompt y a las imágenes autorizadas. El registro requiere una confirmación reciente del nivel gratuito; el código no consulta la facturación por sí solo. Consulta las [notas del piloto con Gemini](docs/GEMINI_FREE.md) antes de ejecutar `analyze`. Una clave sola no activa el análisis.
-
-Mantén las credenciales y el registro de autorización en tu equipo. Git excluye `.secrets/` y los datos locales fuera de la muestra de demo. Revisa también que no subas cambios de configuración propios de tu cuenta.
-
-### Comandos
+Para configurar Gemini, guarda la clave en `.secrets/gemini_api_key.txt` y, después de verificar el nivel gratuito de tu proyecto en AI Studio, ejecuta:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pipeline --help
+.\ANALIZAR_IMAGENES.cmd --setup --project-id ID_REAL_DEL_PROYECTO --confirm-free-tier
+.\ANALIZAR_IMAGENES.cmd --image foto-001
 ```
 
+Las observaciones nuevas quedan pendientes de revisión. Las validaciones del programa comprueban funcionamiento y formato; no certifican que una respuesta de IA sea verdadera.
 
-El flujo comprende inventario (`inventory`), muestreo (`sample`), calidad (`quality`), revisión, análisis (`analyze`) y resúmenes (`aggregate`). Para iniciar el servidor del piloto, usa `.\.venv\Scripts\python.exe -m pipeline serve`.
+Las decisiones de calidad se guardan con motivo, fecha y persona revisora mediante `python -m pipeline quality-review ID ESTADO --reason "Motivo" --reviewer "Nombre"`. Para una alerta de Drive, añade `--drive`. La página de alertas permite inspeccionar las fotografías; todavía no guarda decisiones con botones.
 
-## Ejecutar las pruebas
+El registro operativo y las copias preparadas están en `data/`, fuera de Git salvo la muestra inicial. El historial de limpieza se acumula en un registro de eventos; no se crea un documento nuevo por cada revisión. La documentación de diseño y usabilidad del grupo se conserva en `docs/`.
 
-Desde la raíz, con las dependencias instaladas:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-```
-
-Las pruebas usan datos de prueba y no requieren acceso a Drive ni a Gemini.
-
-
-## Contexto del piloto
-
-Según las respuestas de la CGR, la cámara envía fotos a Drive mediante Apps Script; proyecto y cámara se vinculan por carpeta y nombre. La frecuencia varía por proyecto y hoy se analiza una muestra sin criterio estándar. Los resultados se guardan como JSON aparte y se incorporan manualmente. El catálogo del piloto puede relacionar proyecto, cámara y carpeta, con coordenadas cuando se confirmen. Registrar por separado el estado de monitoreo y el de la obra: retirar una cámara no significa que la obra haya terminado. Las observaciones visuales no acreditan avance físico. La automatización, los umbrales y la estimación de costos son decisiones de la siguiente etapa.
-
-Comparte esta base internamente con el equipo. No incluyas credenciales, descargas completas, entornos virtuales ni corridas locales al incorporar cambios al repositorio.
+</details>
