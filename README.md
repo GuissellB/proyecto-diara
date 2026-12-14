@@ -6,12 +6,12 @@ Ejecuta **INICIAR_DIARA.cmd**. El programa prepara las fotografías disponibles 
 
 - Corrige la orientación configurada sobre una copia y conserva el original.
 - Separa las alertas de oscuridad o lectura para revisión.
-- Deja las fotos listas disponibles en el backend y en el reporte de limpieza.
+- Muestra las fotos listas en las vistas diaria, mensual y comparativa, y en el reporte de limpieza.
 - Reutiliza el trabajo de las fotos que siguen iguales.
 
 Si ya conectaste tu cuenta, utiliza las fotografías de Drive. En equipos sin conexión configurada, abre las 36 fotografías locales de Limoncito incluidas en el proyecto e identifica esa fuente en el reporte. No se llama a Gemini al iniciar.
 
-El visor principal conserva el frontend de `main`. Mostrar fotos limpias sin análisis de IA requiere conectar `gallery` del backend en la rama de UX/UI. El procesamiento, el reporte y las alertas siguen disponibles.
+El visor conserva el diseño de UX/UI y utiliza las fotos que aprobaron calidad. Se abre en el último día con fotos listas; el calendario, los meses y el comparador permiten recorrerlas sin Gemini. Las observaciones y los contadores de análisis se muestran por separado: una foto preparada no equivale a una foto analizada. El comparador permite inspeccionar dos momentos; todavía no genera un análisis automático de los cambios.
 
 ## Ver cómo se limpiaron las fotos
 
