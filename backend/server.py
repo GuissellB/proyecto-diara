@@ -94,7 +94,7 @@ class Handler(BaseHTTPRequestHandler):
                     if restored is None:
                         return self.send_error(404,'Prepared image unavailable')
                 return self.send_bytes(media.read_bytes(),'image/jpeg')
-            allowed={'/campus-background.png':'campus-background.png','/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/review':'review.html','/review.html':'review.html','/review.js':'review.js'}
+            allowed={'/campus-background.png':'campus-background.png','/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/review':'review.html','/review.html':'review.html','/review.js':'review.js','/projects.html':'projects.html','/projects.js':'projects.js','/theme.js':'theme.js'}
             if path not in allowed:
                 return self.send_error(404)
             file=ROOT/'frontend'/allowed[path]

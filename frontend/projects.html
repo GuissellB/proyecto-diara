@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dIAra · Proyectos fiscalizados</title>
+  <link rel="stylesheet" href="./style.css">
+    <!-- ==================== TEST ==================== -->
+  <!-- Cargar la configuración visual compartida. -->
+  <script src="./theme.js" defer></script>
+  <!-- ==================== TEST ==================== -->
+  <script src="./projects.js" defer></script>
+</head>
+<body class="catalog-page">
+  <header id="diara-project-header">
+    <div class="bar">
+      <div>
+        <span class="brand">d<span>IA</span>ra</span>
+        <small>Información ciudadana sobre obras públicas</small>
+      </div>
+            <!-- ==================== TEST ==================== -->
+      <!-- Reutilizar el selector de colores institucional. -->
+      <div class="header-tools">
+        <span class="pill">Prototipo local</span>
+        <div class="theme-control">
+          <button
+            id="theme-toggle"
+            aria-label="Cambiar paleta de colores"
+            aria-expanded="false"
+            aria-controls="theme-options"
+            title="Colores"
+          >
+            ◐
+          </button>
+          <div id="theme-options" class="theme-options" hidden>
+            <p>Paleta de colores</p>
+            <div
+              id="theme-list"
+              role="group"
+              aria-label="Paletas disponibles"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <!-- ==================== TEST ==================== -->
+    </div>
+  </header>
+  <main>
+    <h1>Proyectos fiscalizados</h1>
+    <p>Explore las fotografías, observaciones y evidencias de las obras públicas.</p>
+    <div class="catalog-filters">
+      <div class="catalog-field">
+        <label for="catalog-search">Buscar proyecto o institución</label>
+        <input id="catalog-search" type="search" placeholder="Buscar proyecto o institución">
+      </div>
+      <div class="catalog-field">
+        <label for="catalog-sector">Sector</label>
+        <select id="catalog-sector"><option value="">Todos los sectores</option></select>
+      </div>
+    </div>
+    <p id="catalog-count" class="muted" role="status"></p>
+    <section id="catalog-projects" class="catalog-projects" aria-label="Proyectos disponibles">
+      <!-- Agregar nuevas tarjetas aquí cuando existan sus datos y página de consulta. -->
+      <article class="card catalog-project" data-sector="Educación" data-institution="">
+        <div class="catalog-cover" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3zm5 0v-7h8v7M12 7v3M5 12h2m10 0h2"/></svg>
+        </div>
+        <div class="catalog-project-content">
+          <p class="muted catalog-sector">Educación</p>
+          <h2>Escuela de Limoncito</h2>
+          <a href="./index.html" aria-label="Consultar proyecto Escuela de Limoncito">Consultar proyecto →</a>
+        </div>
+      </article>
+    </section>
+    <p id="catalog-empty" hidden>No se encontraron proyectos con esos criterios.</p>
+  </main>
+</body>
+</html>
