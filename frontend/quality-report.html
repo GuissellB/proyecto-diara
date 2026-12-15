@@ -1,30 +1,558 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Limpieza de fotografías · dIAra</title>
-<style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#253542;background:#f3f5f4}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:44px 28px 64px}.brand{font-weight:800;letter-spacing:-1px;font-size:27px;color:#315b55}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#657b75;font-weight:650}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.7px;line-height:1.08;max-width:800px;margin:14px 0}h2{font-size:25px;letter-spacing:-.6px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}p{line-height:1.65}.lead{font-size:18px;max-width:820px;color:#546570}.context{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#526660;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}.stat{background:white;padding:20px;border:1px solid #dce5e1;border-radius:14px}.stat strong{display:block;font-size:38px;font-weight:700;color:#285d51}.stat span{font-size:13px;color:#5b6b70}.section{background:white;border:1px solid #dce5e1;border-radius:16px;padding:26px;margin:18px 0}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:16px;background:#f4f7f5;border-radius:12px}.step small{display:block;color:#6c857a;font-weight:700;margin-bottom:8px}.step p{font-size:14px;margin:0}.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.branch{padding:15px;border-radius:10px;background:#edf6ef;color:#285947}.branch.alert{background:#fff3df;color:#855515}.muted{font-size:13px;color:#62747b}.rule{background:#f7f2e7;border-left:4px solid #c18b34;padding:15px 18px;border-radius:5px;line-height:1.6}.criteria{display:grid;grid-template-columns:1fr 1fr;gap:16px}.criterion{border-top:1px solid #e3e9e5;padding-top:14px}.criterion p{font-size:14px;margin:5px 0}.bar-row{display:grid;grid-template-columns:110px 1fr 30px;align-items:center;gap:14px;margin:12px 0;font-size:13px}.track{background:#edf1ee;height:17px;border-radius:5px;overflow:hidden}.track i{display:block;background:#467969;height:100%;min-width:0}.examples{display:grid;grid-template-columns:1fr 1fr;gap:18px}.example{border:1px solid #dce5e1;border-radius:12px;overflow:hidden;padding:17px}.example.wide{grid-column:1/-1}.example img{width:100%;display:block;border-radius:7px;background:#141d25}.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}.pair figure{margin:0}.pair figcaption{font-size:13px;margin-top:8px;color:#52626b}.example p{font-size:14px}.tag{display:inline-block;font-size:12px;padding:5px 9px;border-radius:20px;white-space:nowrap}.ok{background:#e6f3e9;color:#2b6549}.warn{background:#fff0d7;color:#8b5b17}.neutral{background:#edf0f2;color:#586975}.results{padding:18px;background:#edf5f1;border-radius:12px}.results strong{font-size:21px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;border-bottom:1px solid #e4e9e6;padding:11px 9px}th{color:#526b60;background:#f6f8f6}td:first-child{max-width:250px;overflow-wrap:anywhere}details summary{cursor:pointer;font-weight:650;margin:6px 0 15px}.footer{font-size:12px;line-height:1.65;color:#63747b;margin-top:28px}.back{color:#315b55;font-weight:650;font-size:13px;text-decoration:none}.callout{font-size:14px;background:#f3f6f5;border-radius:10px;padding:12px 16px}@media(max-width:700px){main{padding:24px 15px}.stats{grid-template-columns:1fr 1fr}.flow,.criteria,.examples,.branches{grid-template-columns:1fr}.example.wide{grid-column:auto}.section{padding:19px}.pair{gap:8px}.stat{padding:16px}.stat strong{font-size:31px}}@media print{body{background:white}main{padding:0;max-width:none}.section,.stat{box-shadow:none;break-inside:avoid}.back{display:none}details:not([open])>.scroll{display:block}.example{break-inside:avoid}.section{margin:12px 0}.footer{margin-top:15px}}
-</style></head><body><main>
-<a class="back" href="/">← Volver a dIAra</a><div class="context"><span class="brand">dIAra</span><span>Calidad de los datos · Fotografías de obra</span></div>
-<p class="eyebrow">Reporte de limpieza</p><h1>Conservar la evidencia útil.<br>Revisar lo que genera dudas.</h1>
-<p class="lead">Las fotografías se preparan antes de mostrarlas. Los originales se conservan y cada decisión queda registrada. Gemini no interviene en esta limpieza.</p>
-<div class="context"><strong>$project</strong><span>Fuente del conjunto actual: $source</span></div><p class="muted">$notice<br>$execution</p><div class="stats">$stats</div>
-<p class="muted">Los totales describen el conjunto disponible. Las alertas incluyen las que siguen pendientes de ejecuciones anteriores; no desaparecen al volver a abrir.</p>
-<section class="section"><p class="eyebrow">Cobertura de esta preparación</p><h2>Fotografías y fechas disponibles</h2><p class="muted">$scope</p><div class="scroll"><table><thead><tr><th>Mes</th><th>Fotografías registradas</th><th>Días con fotos</th><th>Listas para mostrar</th><th>Requieren revisión</th></tr></thead><tbody>$coverage</tbody></table></div><p class="muted">Las fechas provienen del nombre o carpeta; no se presupone un horario de captura. La cantidad disponible no equivale a la cantidad esperada.</p></section>
-$current_examples
-<section class="section"><p class="eyebrow">El recorrido de una fotografía</p><h2>Abres dIAra y el programa prepara las imágenes.</h2><div class="flow">
-<div class="step"><small>01 · REGISTRAR</small><h3>Reconocer el archivo</h3><p>Identifica fotos nuevas y conserva la relación con su origen. Reutiliza el trabajo vigente.</p></div>
-<div class="step"><small>02 · PREPARAR</small><h3>Orientar una copia</h3><p>Comprueba la lectura y aplica el giro configurado. Mantiene el original intacto.</p></div>
-<div class="step"><small>03 · EVALUAR</small><h3>Medir visibilidad técnica</h3><p>Calcula oscuridad, brillo, contraste y nitidez sobre los píxeles de la fotografía.</p></div>
-<div class="step"><small>04 · SEPARAR</small><h3>Continuar o revisar</h3><p>Las fotos sin bloqueos aparecen en el visor. Las alertas esperan una decisión.</p></div></div>
-<div class="branches"><div class="branch"><strong>Lista → aparece en la aplicación</strong><br>No necesita un análisis de Gemini para mostrarse.</div><div class="branch alert"><strong>Alerta → acción según el problema</strong><br>Una foto oscura necesita revisión visual. Un archivo vacío o ilegible necesita recuperación o reenvío.</div></div></section>
-<section class="section"><p class="eyebrow">Criterios aplicados</p><h2>La oscuridad activa una alerta; las demás medidas aportan contexto.</h2><div class="criteria">
-<div class="criterion"><h3>Oscuridad intensa</h3><p>Se consideran juntas la luminosidad media y la proporción de píxeles casi negros.</p><span class="tag warn">Puede requerir revisión</span></div>
-<div class="criterion"><h3>Archivo y orientación</h3><p>Un archivo ilegible se retiene. Un giro conocido se corrige en la copia sin acumular giros en ejecuciones posteriores.</p><span class="tag neutral">Original protegido</span></div>
-<div class="criterion"><h3>Nitidez y contraste</h3><p>Son indicadores descriptivos. Un valor bajo no basta para excluir una fotografía que todavía muestra evidencia útil.</p><span class="tag neutral">Informativos</span></div>
-<div class="criterion"><h3>Contenido y horario</h3><p>La noche, la lluvia aparente o la ausencia de personas y cascos no son motivos automáticos de rechazo.</p><span class="tag ok">Utilidad antes que estética</span></div></div>
-<p class="rule"><strong>Regla de oscuridad utilizada:</strong> luminosidad media menor que 20 sobre 255 <strong>y</strong> al menos 25% de píxeles con luminosidad entre 0 y 5. Ambas condiciones deben cumplirse. Es una señal para revisar, no una eliminación automática.</p>
-<p class="muted">Las medidas globales se calculan antes de redimensionar. Una región de interés, si se configura, se mide por separado; estos umbrales no se trasladan automáticamente a ella. La orientación es una configuración confirmada, no una detección automática de imágenes invertidas.</p></section>
-<section class="section"><p class="eyebrow">El conjunto que está cargado</p><h2>Distribución de luminosidad</h2><p class="muted">Cantidad de fotografías por intervalo de brillo medio. El brillo no es un porcentaje de calidad.</p>$bars
-<details><summary>Consultar las mediciones y el estado de cada fotografía</summary><div class="scroll"><table><thead><tr><th>Archivo</th><th>Fecha de referencia</th><th>Brillo medio</th><th>Casi negros</th><th>Nitidez</th><th>Estado</th></tr></thead><tbody>$rows</tbody></table></div></details></section>
-$reference
-<section class="section"><h2>Qué significa que una foto esté lista</h2><p>Pasó los controles técnicos definidos o su alerta fue resuelta por una persona. Puede mostrarse y formar parte de una selección posterior para analizar la obra. Eso no certifica que todos los objetos sean distinguibles, que la foto represente toda la construcción ni que una respuesta de IA sea correcta.</p><p class="callout"><strong>Revisión manual:</strong> se utiliza ante las alertas. Una foto puede aprobarse con limitaciones; no se elimina el original. Si cambian la imagen o su preparación, se vuelve a comprobar la decisión.</p></section>
-<p class="footer">Reporte generado desde el registro de calidad. Los ejemplos históricos del puente se identifican por separado del conjunto actual. La recepción nueva desde Drive requiere una autorización de lectura vigente. La limpieza no calcula porcentajes de avance físico ni publica conclusiones oficiales.</p>
-</main></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Limpieza de fotografías · dIAra</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        color: #253542;
+        background: #f3f5f4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 44px 28px 64px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -1px;
+        font-size: 27px;
+        color: #315b55;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #657b75;
+        font-weight: 650;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 48px);
+        letter-spacing: -1.7px;
+        line-height: 1.08;
+        max-width: 800px;
+        margin: 14px 0;
+      }
+      h2 {
+        font-size: 25px;
+        letter-spacing: -0.6px;
+        margin: 0 0 12px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 8px;
+      }
+      p {
+        line-height: 1.65;
+      }
+      .lead {
+        font-size: 18px;
+        max-width: 820px;
+        color: #546570;
+      }
+      .context {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: #526660;
+        margin: 20px 0;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 28px 0;
+      }
+      .stat {
+        background: white;
+        padding: 20px;
+        border: 1px solid #dce5e1;
+        border-radius: 14px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 38px;
+        font-weight: 700;
+        color: #285d51;
+      }
+      .stat span {
+        font-size: 13px;
+        color: #5b6b70;
+      }
+      .section {
+        background: white;
+        border: 1px solid #dce5e1;
+        border-radius: 16px;
+        padding: 26px;
+        margin: 18px 0;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .step {
+        padding: 16px;
+        background: #f4f7f5;
+        border-radius: 12px;
+      }
+      .step small {
+        display: block;
+        color: #6c857a;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .step p {
+        font-size: 14px;
+        margin: 0;
+      }
+      .branches {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .branch {
+        padding: 15px;
+        border-radius: 10px;
+        background: #edf6ef;
+        color: #285947;
+      }
+      .branch.alert {
+        background: #fff3df;
+        color: #855515;
+      }
+      .muted {
+        font-size: 13px;
+        color: #62747b;
+      }
+      .rule {
+        background: #f7f2e7;
+        border-left: 4px solid #c18b34;
+        padding: 15px 18px;
+        border-radius: 5px;
+        line-height: 1.6;
+      }
+      .criteria {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .criterion {
+        border-top: 1px solid #e3e9e5;
+        padding-top: 14px;
+      }
+      .criterion p {
+        font-size: 14px;
+        margin: 5px 0;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 110px 1fr 30px;
+        align-items: center;
+        gap: 14px;
+        margin: 12px 0;
+        font-size: 13px;
+      }
+      .track {
+        background: #edf1ee;
+        height: 17px;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        background: #467969;
+        height: 100%;
+        min-width: 0;
+      }
+      .examples {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .example {
+        border: 1px solid #dce5e1;
+        border-radius: 12px;
+        overflow: hidden;
+        padding: 17px;
+      }
+      .example.wide {
+        grid-column: 1/-1;
+      }
+      .example img {
+        width: 100%;
+        display: block;
+        border-radius: 7px;
+        background: #141d25;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .pair figure {
+        margin: 0;
+      }
+      .pair figcaption {
+        font-size: 13px;
+        margin-top: 8px;
+        color: #52626b;
+      }
+      .example p {
+        font-size: 14px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 5px 9px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .ok {
+        background: #e6f3e9;
+        color: #2b6549;
+      }
+      .warn {
+        background: #fff0d7;
+        color: #8b5b17;
+      }
+      .neutral {
+        background: #edf0f2;
+        color: #586975;
+      }
+      .results {
+        padding: 18px;
+        background: #edf5f1;
+        border-radius: 12px;
+      }
+      .results strong {
+        font-size: 21px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        border-bottom: 1px solid #e4e9e6;
+        padding: 11px 9px;
+      }
+      th {
+        color: #526b60;
+        background: #f6f8f6;
+      }
+      td:first-child {
+        max-width: 250px;
+        overflow-wrap: anywhere;
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: 650;
+        margin: 6px 0 15px;
+      }
+      .footer {
+        font-size: 12px;
+        line-height: 1.65;
+        color: #63747b;
+        margin-top: 28px;
+      }
+      .back {
+        color: #315b55;
+        font-weight: 650;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .callout {
+        font-size: 14px;
+        background: #f3f6f5;
+        border-radius: 10px;
+        padding: 12px 16px;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 24px 15px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow,
+        .criteria,
+        .examples,
+        .branches {
+          grid-template-columns: 1fr;
+        }
+        .example.wide {
+          grid-column: auto;
+        }
+        .section {
+          padding: 19px;
+        }
+        .pair {
+          gap: 8px;
+        }
+        .stat {
+          padding: 16px;
+        }
+        .stat strong {
+          font-size: 31px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        main {
+          padding: 0;
+          max-width: none;
+        }
+        .section,
+        .stat {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        .back {
+          display: none;
+        }
+        details:not([open]) > .scroll {
+          display: block;
+        }
+        .example {
+          break-inside: avoid;
+        }
+        .section {
+          margin: 12px 0;
+        }
+        .footer {
+          margin-top: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Volver a dIAra</a>
+      <div class="context">
+        <span class="brand">dIAra</span
+        ><span>Calidad de los datos · Fotografías de obra</span>
+      </div>
+      <p class="eyebrow">Reporte de limpieza</p>
+      <h1>Conservar la evidencia útil.<br />Revisar lo que genera dudas.</h1>
+      <p class="lead">
+        Las fotografías se preparan antes de mostrarlas. Los originales se
+        conservan y cada decisión queda registrada. Gemini no interviene en esta
+        limpieza.
+      </p>
+      <div class="context">
+        <strong>$project</strong
+        ><span>Fuente del conjunto actual: $source</span>
+      </div>
+      <p class="muted">$notice<br />$execution</p>
+      <div class="stats">$stats</div>
+      <p class="muted">
+        Los totales describen el conjunto disponible. Las alertas incluyen las
+        que siguen pendientes de ejecuciones anteriores; no desaparecen al
+        volver a abrir.
+      </p>
+      <section class="section">
+        <p class="eyebrow">Cobertura de esta preparación</p>
+        <h2>Fotografías y fechas disponibles</h2>
+        <p class="muted">$scope</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Fotografías registradas</th>
+                <th>Días con fotos</th>
+                <th>Listas para mostrar</th>
+                <th>Requieren revisión</th>
+              </tr>
+            </thead>
+            <tbody>
+              $coverage
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">
+          Las fechas provienen del nombre o carpeta; no se presupone un horario
+          de captura. La cantidad disponible no equivale a la cantidad esperada.
+        </p>
+      </section>
+      $current_examples
+      <section class="section">
+        <p class="eyebrow">El recorrido de una fotografía</p>
+        <h2>Abres dIAra y el programa prepara las imágenes.</h2>
+        <div class="flow">
+          <div class="step">
+            <small>01 · REGISTRAR</small>
+            <h3>Reconocer el archivo</h3>
+            <p>
+              Identifica fotos nuevas y conserva la relación con su origen.
+              Reutiliza el trabajo vigente.
+            </p>
+          </div>
+          <div class="step">
+            <small>02 · PREPARAR</small>
+            <h3>Orientar una copia</h3>
+            <p>
+              Comprueba la lectura y aplica el giro configurado. Mantiene el
+              original intacto.
+            </p>
+          </div>
+          <div class="step">
+            <small>03 · EVALUAR</small>
+            <h3>Medir visibilidad técnica</h3>
+            <p>
+              Calcula oscuridad, brillo, contraste y nitidez sobre los píxeles
+              de la fotografía.
+            </p>
+          </div>
+          <div class="step">
+            <small>04 · SEPARAR</small>
+            <h3>Continuar o revisar</h3>
+            <p>
+              Las fotos sin bloqueos aparecen en el visor. Las alertas esperan
+              una decisión.
+            </p>
+          </div>
+        </div>
+        <div class="branches">
+          <div class="branch">
+            <strong>Lista → aparece en la aplicación</strong><br />No necesita
+            un análisis de Gemini para mostrarse.
+          </div>
+          <div class="branch alert">
+            <strong>Alerta → acción según el problema</strong><br />Una foto
+            oscura necesita revisión visual. Un archivo vacío o ilegible
+            necesita recuperación o reenvío.
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <p class="eyebrow">Criterios aplicados</p>
+        <h2>
+          La oscuridad activa una alerta; las demás medidas aportan contexto.
+        </h2>
+        <div class="criteria">
+          <div class="criterion">
+            <h3>Oscuridad intensa</h3>
+            <p>
+              Se consideran juntas la luminosidad media y la proporción de
+              píxeles casi negros.
+            </p>
+            <span class="tag warn">Puede requerir revisión</span>
+          </div>
+          <div class="criterion">
+            <h3>Archivo y orientación</h3>
+            <p>
+              Un archivo ilegible se retiene. Un giro conocido se corrige en la
+              copia sin acumular giros en ejecuciones posteriores.
+            </p>
+            <span class="tag neutral">Original protegido</span>
+          </div>
+          <div class="criterion">
+            <h3>Nitidez y contraste</h3>
+            <p>
+              Son indicadores descriptivos. Un valor bajo no basta para excluir
+              una fotografía que todavía muestra evidencia útil.
+            </p>
+            <span class="tag neutral">Informativos</span>
+          </div>
+          <div class="criterion">
+            <h3>Contenido y horario</h3>
+            <p>
+              La noche, la lluvia aparente o la ausencia de personas y cascos no
+              son motivos automáticos de rechazo.
+            </p>
+            <span class="tag ok">Utilidad antes que estética</span>
+          </div>
+        </div>
+        <p class="rule">
+          <strong>Regla de oscuridad utilizada:</strong> luminosidad media menor
+          que 20 sobre 255 <strong>y</strong> al menos 25% de píxeles con
+          luminosidad entre 0 y 5. Ambas condiciones deben cumplirse. Es una
+          señal para revisar, no una eliminación automática.
+        </p>
+        <p class="muted">
+          Las medidas globales se calculan antes de redimensionar. Una región de
+          interés, si se configura, se mide por separado; estos umbrales no se
+          trasladan automáticamente a ella. La orientación es una configuración
+          confirmada, no una detección automática de imágenes invertidas.
+        </p>
+      </section>
+      <section class="section">
+        <p class="eyebrow">El conjunto que está cargado</p>
+        <h2>Distribución de luminosidad</h2>
+        <p class="muted">
+          Cantidad de fotografías por intervalo de brillo medio. El brillo no es
+          un porcentaje de calidad.
+        </p>
+        $bars
+        <details>
+          <summary>
+            Consultar las mediciones y el estado de cada fotografía
+          </summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Archivo</th>
+                  <th>Fecha de referencia</th>
+                  <th>Brillo medio</th>
+                  <th>Casi negros</th>
+                  <th>Nitidez</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                $rows
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      $reference
+      <section class="section">
+        <h2>Qué significa que una foto esté lista</h2>
+        <p>
+          Pasó los controles técnicos definidos o su alerta fue resuelta por una
+          persona. Puede mostrarse y formar parte de una selección posterior
+          para analizar la obra. Eso no certifica que todos los objetos sean
+          distinguibles, que la foto represente toda la construcción ni que una
+          respuesta de IA sea correcta.
+        </p>
+        <p class="callout">
+          <strong>Revisión manual:</strong> se utiliza ante las alertas. Una
+          foto puede aprobarse con limitaciones; no se elimina el original. Si
+          cambian la imagen o su preparación, se vuelve a comprobar la decisión.
+        </p>
+      </section>
+      <p class="footer">
+        Reporte generado desde el registro de calidad. Los ejemplos históricos
+        del puente se identifican por separado del conjunto actual. La recepción
+        nueva desde Drive requiere una autorización de lectura vigente. La
+        limpieza no calcula porcentajes de avance físico ni publica conclusiones
+        oficiales.
+      </p>
+    </main>
+  </body>
+</html>

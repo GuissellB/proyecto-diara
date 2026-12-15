@@ -1,4 +1,38 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alertas y calidad · dIAra</title><link rel="stylesheet" href="./style.css"><script src="./review.js" defer></script></head><body><main>
-<header class="brand"><h1>Alertas y calidad de fotografías</h1><a href="./index.html">Volver a dIAra</a><a href="/calidad" target="_blank" rel="noopener">Reporte de limpieza</a></header>
-<p>Las fotos con alertas visuales permiten revisar si todavía son útiles. Un archivo vacío o ilegible necesita recuperarse o reenviarse: no contiene una fotografía que pueda revisarse. Los originales se conservan. Esta pantalla permite consultar las alertas; aún no guarda decisiones.</p>
-<p id="review-status" role="status">Cargando…</p><label for="filter">Mostrar</label><select id="filter"><option value="selected">Candidatas seleccionadas</option><option value="alerts">Alertas pendientes</option><option value="blur">Señal de nitidez informativa</option><option value="unflagged">Sin señal de desenfoque</option><option value="all">Todo el inventario</option></select><div id="review-grid" class="review-grid"></div></main></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alertas y calidad · dIAra</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./review.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <h1>Alertas y calidad de fotografías</h1>
+        <a href="./index.html">Volver a dIAra</a
+        ><a href="/calidad" target="_blank" rel="noopener"
+          >Reporte de limpieza</a
+        >
+      </header>
+      <p>
+        Las fotos con alertas visuales permiten revisar si todavía son útiles.
+        Un archivo vacío o ilegible necesita recuperarse o reenviarse: no
+        contiene una fotografía que pueda revisarse. Los originales se
+        conservan. Esta pantalla permite consultar las alertas; aún no guarda
+        decisiones.
+      </p>
+      <p id="review-status" role="status">Cargando…</p>
+      <label for="filter">Mostrar</label
+      ><select id="filter">
+        <option value="selected">Candidatas seleccionadas</option>
+        <option value="alerts">Alertas pendientes</option>
+        <option value="blur">Señal de nitidez informativa</option>
+        <option value="unflagged">Sin señal de desenfoque</option>
+        <option value="all">Todo el inventario</option>
+      </select>
+      <div id="review-grid" class="review-grid"></div>
+    </main>
+  </body>
+</html>
