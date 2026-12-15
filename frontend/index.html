@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>dIAra · Consulta por período</title>
     <link rel="stylesheet" href="./style.css" />
+    <!-- ==================== TEST ==================== -->
+    <!-- Cargar la configuración visual compartida. -->
+    <script src="./theme.js" defer></script>
+    <!-- ==================== TEST ==================== -->
     <script src="./app.js" defer></script>
   </head>
   <body>
-    <header>
+     <header id="diara-project-header">
       <div class="bar">
         <div>
           <span class="brand">d<span>IA</span>ra</span
@@ -39,13 +43,26 @@
       </div>
     </header>
     <main>
-      <p class="crumb">Obras públicas / Consulta de registros</p>
+      <!-- Cambio 18: Ruta de navegación hacia el catálogo de proyectos. -->
+      <!-- ==================== TEST ==================== -->
+      <!-- Integrar la navegación y el título del proyecto. -->
       <div class="heading">
-        <div>
-          <p class="eyebrow">Seguimiento ciudadano</p>
+        <div class="project-heading">
+          <nav
+            class="crumb"
+            id="project-breadcrumb"
+            aria-label="Ruta de navegación"
+          >
+            <a href="./projects.html">Proyectos fiscalizados</a>
+            <span aria-hidden="true">›</span>
+          </nav>
           <h1 id="name">Escuela de Limoncito</h1>
-          <p class="muted">Fotografías y hallazgos de la obra</p>
         </div>
+      <!-- ==================== TEST ==================== -->
+
+
+
+
         <button id="details">
           <svg
             class="ui-icon"

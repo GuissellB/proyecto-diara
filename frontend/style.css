@@ -614,9 +614,36 @@ main {
   max-width: 1160px;
   padding: 12px 24px 28px;
 }
-.crumb {
+/* Cambio 18 TEST: Mostrar la ruta de navegación del proyecto. */
+.crumb:not(#project-breadcrumb) {
   display: none;
 }
+
+/* ==================== TEST ==================== */
+/* Integrar el título y la navegación en una misma fila. */
+.project-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+#project-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+}
+/* ==================== TEST ==================== */
+
+#project-breadcrumb a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+/* FIN Cambio 18 TEST: Mostrar la ruta de navegación del proyecto. */
 .heading {
   margin-bottom: 18px;
   gap: 15px;
@@ -5896,7 +5923,8 @@ body.ux-day #content .photo-viewer:fullscreen .photo-frame {
 
 /* === DIARA: SIN BANNER + FOTO GRANDE START === */
 /* Oculta el banner superior y compacta el inicio de la página */
-body > header,
+/* Cambio 17 TEST: Mostrar únicamente el encabezado institucional del proyecto. */
+body > header:not(#diara-project-header),
 header.site-header,
 header.app-header,
 .topbar,
@@ -5906,6 +5934,22 @@ header.app-header,
 .app-topbar {
   display: none !important;
 }
+
+/* ==================== TEST ==================== */
+/* Compactar el encabezado institucional en escritorio y móvil. */
+#diara-project-header .bar {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+#diara-project-header .brand {
+  font-size: 25px;
+  line-height: 1.2;
+}
+/* ==================== TEST ==================== */
+
+
+/* FIN Cambio 17  */
 
 html,
 body {
@@ -6398,17 +6442,26 @@ body.ux-day #content #day-filter #day-next {
   padding: 0 !important;
 }
 /* DIARA_SELECTOR_FECHA_COMPACTO_FIN */
+/* Cambio 16 Titulo de la obra: mayor jerarquía visual. */
 
 /* DIARA ENCABEZADO COMPACTO START */
-/* Título de la obra: mayor jerarquía visual. */
+/* Títulos generales de las páginas. */
 main h1,
-main h1#name,
-h1#name,
 .hero h1,
 .project-header h1 {
   font-size: clamp(2rem, 3.2vw, 3rem) !important;
   line-height: 1.12 !important;
 }
+
+/* Ajustar la jerarquía visual del título del proyecto. */
+main h1#name,
+h1#name {
+  font-size: clamp(1.375rem, 2vw, 1.625rem) !important;
+  font-weight: 600;
+  line-height: 1.2 !important;
+}
+
+
 /* Solo el selector de los tres modos de consulta. */
 .segment button,
 .mode-filter-group .segment button,
@@ -8021,3 +8074,113 @@ body:is(.diara-range-active, :has([data-mode="range"][aria-pressed="true"]))
   }
 }
 /* DIARA_ENCABEZADO_COMPARATIVA_FIN */
+
+/* ==================== TEST ==================== */
+/* Catálogo: distribución y componentes exclusivos de esta página de proyectos. */
+
+.catalog-page .catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.catalog-page .catalog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.catalog-page .catalog-field:first-child {
+  flex: 1 1 260px;
+}
+
+.catalog-page .catalog-field:last-child {
+  flex: 0 1 220px;
+}
+
+.catalog-page .catalog-field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.catalog-page #catalog-search {
+  color: inherit;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+.catalog-page .catalog-field :is(input, select) {
+  width: 100%;
+  min-height: 44px;
+}
+
+.catalog-page #catalog-count,
+.catalog-page .catalog-sector {
+  font-size: 13px;
+}
+
+.catalog-page .catalog-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+}
+
+.catalog-page .catalog-project {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.catalog-page .catalog-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--light);
+  color: var(--accent, var(--green));
+}
+
+.catalog-page .catalog-cover svg {
+  width: 48px;
+  height: 48px;
+}
+
+.catalog-page .catalog-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalog-page .catalog-project-content {
+  padding: 16px;
+}
+
+.catalog-page .catalog-sector {
+  margin-bottom: 6px;
+}
+
+.catalog-page .catalog-project h2 {
+  font-size: 18px;
+}
+
+.catalog-page .catalog-project a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .catalog-page .catalog-field:last-child {
+    flex: 1 1 100%;
+  }
+}
+
+/* ==================== TEST ==================== */
