@@ -27,7 +27,7 @@ class Drive:
                 raise RuntimeError('Drive no autenticado. Ejecuta: python -m pipeline auth')
             client = secret / 'credentials.json'
             if not client.exists():
-                raise RuntimeError('Falta .secrets/credentials.json. Consulta docs/DRIVE.md')
+                raise RuntimeError('Falta .secrets/credentials.json. Consulta docs/operacion/DRIVE.md')
             creds = InstalledAppFlow.from_client_secrets_file(str(client), SCOPES).run_local_server(
                 host='127.0.0.1', bind_addr='127.0.0.1', port=0,
                 open_browser=open_browser, timeout_seconds=None,

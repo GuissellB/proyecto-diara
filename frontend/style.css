@@ -7793,6 +7793,20 @@ body.diara-range-active .workspace #comparison .compare-view:not(.side-by-side) 
 .comparison-viewer-column .compare-slider-label { margin: 6px 0 2px; font-size: 14px; }
 .comparison-viewer-column #compare-slider { margin: 0; }
 body #comparison #compare-layout-toggle button { padding-inline: 14px !important; }
+@media (min-width: 851px) and (pointer: fine) {
+  #comparison .photo-layout-group { margin-top: 4px; }
+  #comparison .compare-slider-label {
+    margin: 4px 0 1px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  body #comparison #compare-layout-toggle button {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 2px 12px !important;
+    font-size: 13px !important;
+  }
+}
 
 /* Las observaciones siguen al navegador de fotos en el flujo de la página. */
 #content .visual > #observations { margin: 20px 0 0; }

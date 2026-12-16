@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="t d"><title id="t">Cuándo se solicita una comparación nueva</title><desc id="d">Solo se consulta a Gemini si falta un resultado válido, se trabaja en local y se solicita el análisis. En la web siempre se puede comparar visualmente.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506b80"/></marker></defs>
+<rect width="1000" height="450" rx="18" fill="#f2f5f7"/>
+<rect x="24" y="20" width="52" height="36" rx="11" stroke="none" fill="#305268"/>
+<text x="50" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="white">04</text>
+<text x="91" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#122b40">Cuándo se solicita una comparación nueva</text>
+<rect x="24" y="78" width="272" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Elegir dos fotos</text>
+<text x="40" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se identifican las tomas</text>
+<text x="40" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">y su orden en el tiempo.</text>
+<rect x="362" y="78" width="276" height="96" rx="11" stroke="#305268" fill="#305268"/>
+<text x="378" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="white">¿Hay un resultado?</text>
+<text x="378" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">Se comprueban el par, la</text>
+<text x="378" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">obra y las versiones.</text>
+<rect x="704" y="78" width="272" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="720" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Mostrar lo guardado</text>
+<text x="720" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">La descripción se recupera</text>
+<text x="720" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">sin otra solicitud.</text>
+<path d="M296 126H359" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M638 126H701" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="670" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Sí</text>
+<path d="M500 174V205" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="523" y="197" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">No</text>
+<rect x="362" y="208" width="276" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="378" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Comparación visual</text>
+<text x="378" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se pueden revisar las fotos</text>
+<text x="378" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">con o sin texto.</text>
+<path d="M362 256H299" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="328" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Web</text>
+<rect x="24" y="208" width="272" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Consulta pública</text>
+<text x="40" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se conserva la vista visual.</text>
+<text x="40" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">No se envían fotografías.</text>
+<path d="M638 256H701" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="671" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Local</text>
+<rect x="704" y="208" width="272" height="96" rx="11" stroke="#ebcbbb" fill="#fbece5"/>
+<text x="720" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#923f23">Análisis opcional</text>
+<text x="720" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se requiere una solicitud</text>
+<text x="720" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">explícita y acceso a la IA.</text>
+<path d="M840 304V339" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="704" y="342" width="272" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="720" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Gemini compara</text>
+<text x="720" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se envían únicamente las</text>
+<text x="720" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">dos tomas seleccionadas.</text>
+<path d="M704 390H641" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="362" y="342" width="276" height="96" rx="11" stroke="#ebcbbb" fill="#fbece5"/>
+<text x="378" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#923f23">Validar la respuesta</text>
+<text x="378" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Si falla, el análisis queda</text>
+<text x="378" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">pendiente de revisión.</text>
+<path d="M362 390H299" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="329" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Válida</text>
+<rect x="24" y="342" width="272" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="40" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Guardar el par</text>
+<text x="40" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se conserva el texto ligado</text>
+<text x="40" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">a esas dos fotografías.</text>
+</svg>

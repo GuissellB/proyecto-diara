@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468" role="img" aria-labelledby="t d"><title id="t">Qué ocurre al sincronizar una fotografía</title><desc id="d">Se revisa el inventario. Si la medición sigue vigente se reutiliza. Se procesa únicamente lo que lo requiere y se conservan los pendientes.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506b80"/></marker></defs>
+<rect width="1000" height="468" rx="18" fill="#f2f5f7"/>
+<rect x="24" y="20" width="52" height="36" rx="11" stroke="none" fill="#305268"/>
+<text x="50" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="white">02</text>
+<text x="91" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#122b40">Qué ocurre al sincronizar una fotografía</text>
+<rect x="24" y="78" width="280" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Inventario</text>
+<text x="40" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se identifican la toma,</text>
+<text x="40" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">su versión y su fecha.</text>
+<rect x="368" y="78" width="264" height="96" rx="11" stroke="#305268" fill="#305268"/>
+<text x="384" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="white">¿Sigue vigente?</text>
+<text x="384" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">Se revisan copia, versión</text>
+<text x="384" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">y reglas de calidad.</text>
+<path d="M304 126H365" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M632 126H693" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="664" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Sí</text>
+<rect x="696" y="78" width="280" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="712" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Reutilizar</text>
+<text x="712" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se recuperan las medidas</text>
+<text x="712" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">que siguen siendo válidas.</text>
+<path d="M500 174V213" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="521" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">No</text>
+<rect x="368" y="216" width="264" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="384" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Procesar</text>
+<text x="384" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se recupera el archivo</text>
+<text x="384" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">y se mide el original.</text>
+<path d="M368 264H307" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="335" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Falla</text>
+<rect x="24" y="216" width="280" height="96" rx="11" stroke="#ebcbbb" fill="#fbece5"/>
+<text x="40" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#923f23">Pendiente</text>
+<text x="40" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se registra la incidencia.</text>
+<text x="40" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se puede volver a intentar.</text>
+<path d="M632 264H693" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M836 174V213" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="696" y="216" width="280" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="712" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Control de calidad</text>
+<text x="712" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se reúnen las señales y</text>
+<text x="712" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">las decisiones vigentes.</text>
+<path d="M836 312V355" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="899" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Apta</text>
+<rect x="696" y="358" width="280" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="712" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Galería</text>
+<text x="712" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se muestra la copia que</text>
+<text x="712" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">cumple las condiciones.</text>
+<path d="M776 312V335H500V355" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="615" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Requiere revisión</text>
+<rect x="368" y="358" width="264" height="96" rx="11" stroke="#ebcbbb" fill="#fbece5"/>
+<text x="384" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#923f23">Revisión humana</text>
+<text x="384" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se verifica la escena y</text>
+<text x="384" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">se confirma la decisión.</text>
+<path d="M632 406H693" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="664" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Válida</text>
+<path d="M368 406H307" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="334" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#8c4025">Excluir</text>
+<rect x="24" y="358" width="280" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Fuera de la galería</text>
+<text x="40" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se conserva el registro y</text>
+<text x="40" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">se evita su uso en la muestra.</text>
+</svg>

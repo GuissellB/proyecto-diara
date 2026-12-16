@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="492" viewBox="0 0 1000 492" role="img" aria-labelledby="t d"><title id="t">Tres preguntas, tres formas de elegir evidencia</title><desc id="d">La jornada usa hasta seis fotos. El mes combina hasta ocho fotos y los textos diarios vigentes. Una comparación utiliza dos tomas exactas.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506b80"/></marker></defs>
+<rect width="1000" height="492" rx="18" fill="#f2f5f7"/>
+<rect x="24" y="20" width="52" height="36" rx="11" stroke="none" fill="#305268"/>
+<text x="50" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="white">03</text>
+<text x="91" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#122b40">Tres preguntas, tres formas de elegir evidencia</text>
+<text x="24" y="91" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#496579">CONSULTA</text>
+<text x="310" y="91" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#496579">EVIDENCIA QUE SE ENVÍA</text>
+<text x="685" y="91" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#496579">QUÉ SE PUEDE DESCRIBIR</text>
+<rect x="24" y="108" width="245" height="96" rx="11" stroke="#305268" fill="#305268"/>
+<text x="40" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="white">Día</text>
+<text x="40" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">¿Qué actividad se vio</text>
+<text x="40" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">durante la jornada?</text>
+<rect x="310" y="108" width="334" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="326" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Hasta 6 fotos</text>
+<text x="326" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">De la misma cámara, distribuidas</text>
+<text x="326" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">a lo largo de las horas disponibles.</text>
+<rect x="685" y="108" width="291" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="701" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Actividad visible</text>
+<text x="701" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Acciones observables y</text>
+<text x="701" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">momentos en que se aprecian.</text>
+<path d="M269 156h38" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M644 156h38" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="24" y="241" width="245" height="96" rx="11" stroke="#305268" fill="#305268"/>
+<text x="40" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="white">Mes</text>
+<text x="40" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">¿Qué ocurrió y qué</text>
+<text x="40" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">cambios permanecen?</text>
+<rect x="310" y="241" width="334" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="326" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Hasta 8 fotos + textos diarios</text>
+<text x="326" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Una foto por fecha elegida y todos</text>
+<text x="326" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">los relatos diarios vigentes.</text>
+<rect x="685" y="241" width="291" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="701" y="269" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Evolución de la obra</text>
+<text x="701" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Secuencia de trabajos y cambios</text>
+<text x="701" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">que siguen visibles al final.</text>
+<path d="M269 289h38" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M644 289h38" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="24" y="374" width="245" height="96" rx="11" stroke="#305268" fill="#305268"/>
+<text x="40" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="white">Comparación</text>
+<text x="40" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">¿Qué cambió entre</text>
+<text x="40" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">estos dos momentos?</text>
+<rect x="310" y="374" width="334" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="326" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">2 fotos exactas</text>
+<text x="326" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se usan la fecha y la hora elegidas.</text>
+<text x="326" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">El análisis nuevo es opcional.</text>
+<rect x="685" y="374" width="291" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="701" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Antes y después</text>
+<text x="701" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Diferencias del mismo sector y</text>
+<text x="701" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">límites del encuadre.</text>
+<path d="M269 422h38" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M644 422h38" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M477 204V238" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="490" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#914328">El texto diario aporta contexto al mes</text>
+</svg>

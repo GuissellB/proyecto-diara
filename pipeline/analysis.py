@@ -18,7 +18,7 @@ def current_analysis(row, cfg):
 def analyze(manifest, cfg, limit=1):
     model = cfg['model']
     if not model.get('agreed') or model['adapter'] == 'disabled':
-        raise RuntimeError('Modelo no acordado. No se ha enviado ninguna foto. Consulta docs/MODEL.md')
+        raise RuntimeError('Modelo no acordado. No se ha enviado ninguna foto. Consulta docs/operacion/MANUAL.md, sección Operación.')
     if model['adapter'] != 'gemini_api':
         raise RuntimeError('El adaptador activo es Gemini; configura model.adapter=gemini_api.')
     return analyze_gemini(manifest, cfg, limit)

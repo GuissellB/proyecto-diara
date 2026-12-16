@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img" aria-labelledby="t d"><title id="t">Arquitectura de dIAra</title><desc id="d">Las fotografías llegan a Drive. La aplicación local prepara y almacena la información, consulta a Gemini y genera una copia para el público.</desc>
+<defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506b80"/></marker></defs>
+<rect width="1000" height="490" rx="18" fill="#f2f5f7"/>
+<rect x="24" y="20" width="52" height="36" rx="11" stroke="none" fill="#305268"/>
+<text x="50" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="white">01</text>
+<text x="91" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#122b40">Arquitectura de dIAra</text>
+<text x="24" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#496579">ORIGEN</text>
+<text x="352" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#496579">EQUIPO DE TRABAJO</text>
+<text x="680" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#496579">SERVICIOS EXTERNOS</text>
+<rect x="24" y="110" width="296" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Cámara de la obra</text>
+<text x="40" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Registra fotografías</text>
+<text x="40" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">en distintos momentos.</text>
+<rect x="24" y="252" width="296" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Google Drive</text>
+<text x="40" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Apps Script organiza las</text>
+<text x="40" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">tomas por obra y fecha.</text>
+<path d="M172 206V249" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M320 300H349" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="352" y="252" width="296" height="96" rx="11" stroke="#305268" fill="#305268"/>
+<text x="368" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="white">Preparación local</text>
+<text x="368" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">Python revisa archivos,</text>
+<text x="368" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="white">calidad y versiones.</text>
+<rect x="352" y="110" width="296" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="368" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Datos de cada obra</text>
+<text x="368" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Fotos, controles, decisiones</text>
+<text x="368" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">y resultados guardados.</text>
+<path d="M500 252V209" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="680" y="110" width="296" height="96" rx="11" stroke="#ebcbbb" fill="#fbece5"/>
+<text x="696" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#923f23">Gemini</text>
+<text x="696" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Recibe la muestra y devuelve</text>
+<text x="696" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">el análisis solicitado.</text>
+<path d="M648 136H677" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M680 180H651" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<rect x="24" y="382" width="296" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="40" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Aplicación local</text>
+<text x="40" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Permite revisar alertas y</text>
+<text x="40" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">consultar resultados.</text>
+<rect x="352" y="382" width="296" height="96" rx="11" stroke="#cbd8df" fill="white"/>
+<text x="368" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17384d">Exportación revisada</text>
+<text x="368" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">Se prepara una copia con</text>
+<text x="368" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">fotos y datos de consulta.</text>
+<rect x="680" y="382" width="296" height="96" rx="11" stroke="#bbdcd5" fill="#e2f1ee"/>
+<text x="696" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#14574e">Sitio público</text>
+<text x="696" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">El navegador lee la copia</text>
+<text x="696" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#30485a">publicada sin pedir análisis.</text>
+<path d="M352 330H337V429H323" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M500 348V379" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<path d="M648 430H677" stroke="#506b80" stroke-width="2.4" fill="none" marker-end="url(#end)"/>
+<text x="680" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#923f23">Solo con autorización</text>
+<text x="680" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#223f53">El análisis se solicita desde el</text>
+<text x="680" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#223f53">equipo de trabajo. Las claves</text>
+<text x="680" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#223f53">quedan fuera del sitio público.</text>
+</svg>

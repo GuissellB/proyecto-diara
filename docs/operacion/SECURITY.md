@@ -2,8 +2,8 @@
 
 | Destinatario | Qué necesita |
 |---|---|
-| Público | El enlace de consulta o la carpeta creada por el [exportador web](entrega/README.md#publicación), previa revisión de las fotos. |
-| Equipo que prepara el informe | La [guía de entrega](entrega/README.md), sus cifras y los materiales de respaldo autorizados. |
+| Público | El enlace de consulta o la carpeta creada por el [exportador web](MANUAL.md#publicación), previa revisión de las fotos. |
+| Equipo que prepara el informe | La [guía de entrega](../entrega/README.md), sus cifras y los materiales de respaldo autorizados. |
 | Equipo técnico | El código con `data/entrada/` como muestra, dependencias e instrucciones. Cada equipo configura sus propios accesos. |
 
 Mantener fuera de los paquetes la carpeta `.secrets`, claves, permisos de Drive, registros de operación, originales privados y resultados de trabajo. Para análisis nuevos, la aplicación admite `GEMINI_API_KEY` o `.secrets/gemini_api_key.txt`. No copiar su valor al código, al navegador ni a capturas.
