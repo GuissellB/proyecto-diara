@@ -1,0 +1,495 @@
+{
+  "records": {
+    "efebe0a51fa709edcc17d671ac5034657781571abb5a82c7b64ae55848fd0a41": {
+      "job": {
+        "project_id": "limoncito",
+        "kind": "day",
+        "period": "2026-04-18",
+        "camera_id": "CAM_01",
+        "inputs": [
+          {
+            "photo_id": "D01",
+            "imagen_id": "drive_18zvT9xkBSZNw56Khiqm_NrZTUH4rwCpJ",
+            "date": "2026-04-18T06:59:59",
+            "camera_id": "CAM_01",
+            "source_version": "7cf44499b10af5f19eed7c78284307d9305de774c30a149abbdfd40161844cab",
+            "sha256": "3f7e947be946a4b4bafb2391cb53289218b2ebd5b8a790d01cd5e3158a4a640d",
+            "name": "IMG_CAM_01_20260418_065959.jpg"
+          },
+          {
+            "photo_id": "D02",
+            "imagen_id": "drive_1pMBr0JnmbX2Uo1TG8qO0XRRc5i9lrpJN",
+            "date": "2026-04-18T10:27:34",
+            "camera_id": "CAM_01",
+            "source_version": "e71daf10e765db008aa4ccc08efd7e8ae07202148f4df53a7723d7d493cda841",
+            "sha256": "d2002de1d5fd10aec2aeb4eb10dd805dbd56b736bccf7b7e7aa333301f133a36",
+            "name": "IMG_CAM_01_20260418_102734.jpg"
+          },
+          {
+            "photo_id": "D03",
+            "imagen_id": "drive_1fqfDJgQ6hdbIMo1NfwHABI1HDO29Dls4",
+            "date": "2026-04-18T13:35:00",
+            "camera_id": "CAM_01",
+            "source_version": "356db3a57956c28635d87993d9fccf57b64af21ad0ae24ec85b8ec3ca8d97112",
+            "sha256": "ce4344485b09bcc50422c17d43b3076d06c6dd2813823d55d3eb508921e6340a",
+            "name": "IMG_CAM_01_20260418_133500.jpg"
+          },
+          {
+            "photo_id": "D04",
+            "imagen_id": "drive_1KT6Rf21StgDcFZJg9ksUXVmnDm7FEdQp",
+            "date": "2026-04-18T16:42:13",
+            "camera_id": "CAM_01",
+            "source_version": "bd58be6f233d8b5e0209fc103ea8cb4bbb4fa2c49623d8295b3eda52e8037a32",
+            "sha256": "72d8160e958d50408b307c9776032236ff5bc5314772e749e47e0e309ee87058",
+            "name": "IMG_CAM_01_20260418_164213.jpg"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "prompt_sha256": "143034a2c27d46831bc641bdf9affa87f805d39f1deb208e9e6c943fec2ace1d",
+        "schema_sha256": "7e9c5771086d4d72d384745d513d0bf8ddeed19adddfc73b9f7a98fd63213a8f",
+        "quality_recipe": "94b44428872ead8a2fcac9eec57d5e18666da22bc7716940d5cb557a3e1b9bc5",
+        "input_key": "efebe0a51fa709edcc17d671ac5034657781571abb5a82c7b64ae55848fd0a41"
+      },
+      "status": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-15T20:58:23.630552+00:00",
+          "status": "accepted",
+          "input_key": "efebe0a51fa709edcc17d671ac5034657781571abb5a82c7b64ae55848fd0a41",
+          "usage_metadata": {
+            "promptTokenCount": 5756,
+            "candidatesTokenCount": 1354,
+            "totalTokenCount": 7110,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 1500
+              },
+              {
+                "modality": "IMAGE",
+                "tokenCount": 4256
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "elapsed_seconds": 7.235
+        }
+      ],
+      "result": {
+        "summary": "Durante la secuencia del 18 de abril de 2026 en la Escuela de Limoncito, se observa la permanencia de la estructura principal y los andamios metálicos en el patio central a lo largo del día. Se registra la presencia de una carretilla elevadora telescópica en el área central, con variaciones en su posición y ángulo de elevación entre las tomas, así como la actividad de operarios en momentos puntuales. No se identifican cambios físicos permanentes en los elementos estructurales construidos.",
+        "photo_observations": [
+          {
+            "photo_id": "D01",
+            "description": "Vista general del patio interior de la obra por la mañana, con estructura de hormigón y cubierta metálica superior.",
+            "construction_elements": [
+              "Estructura de hormigón de varios niveles",
+              "Cubierta metálica superior"
+            ],
+            "people_and_equipment": [
+              "Andamios metálicos",
+              "Maquinaria telescópica amarilla",
+              "Operarios con cascos"
+            ],
+            "limitations": [
+              "Iluminación verdosa y zonas con exceso de luz en la parte superior derecha"
+            ],
+            "people_visible": 5,
+            "people_count_evidence": [
+              "Se distinguen cinco personas de pie en la zona inferior del patio"
+            ],
+            "machinery": [
+              {
+                "type": "Carretilla elevadora telescópica",
+                "count_visible": 1,
+                "operating": "possible",
+                "evidence": [
+                  "Brazo telescópico elevado en el centro del patio"
+                ]
+              }
+            ]
+          },
+          {
+            "photo_id": "D02",
+            "description": "Vista del patio interior al mediodía, con andamios metálicos visibles en la fachada interior.",
+            "construction_elements": [
+              "Estructura de hormigón",
+              "Fachada interior con vanos"
+            ],
+            "people_and_equipment": [
+              "Andamios metálicos",
+              "Materiales apilados en la planta baja"
+            ],
+            "limitations": [
+              "Filtro de color verdoso en la imagen",
+              "Sombras marcadas en el suelo"
+            ],
+            "people_visible": 1,
+            "people_count_evidence": [
+              "Se distingue una persona junto a los materiales en la zona inferior izquierda"
+            ],
+            "machinery": []
+          },
+          {
+            "photo_id": "D03",
+            "description": "Vista del patio interior a primera hora de la tarde, destacando la carretilla elevadora con el brazo extendido.",
+            "construction_elements": [
+              "Estructura de hormigón y vanos",
+              "Estructura de cubierta"
+            ],
+            "people_and_equipment": [
+              "Carretilla elevadora telescópica amarilla",
+              "Materiales y andamios en planta baja"
+            ],
+            "limitations": [
+              "Tonalidad general verdosa",
+              "Contraste fuerte por iluminación lateral"
+            ],
+            "people_visible": 0,
+            "people_count_evidence": [
+              "No se aprecian personas claramente distinguibles en la escena"
+            ],
+            "machinery": [
+              {
+                "type": "Carretilla elevadora telescópica",
+                "count_visible": 1,
+                "operating": "possible",
+                "evidence": [
+                  "Brazo telescópico extendido hacia la parte superior"
+                ]
+              }
+            ]
+          },
+          {
+            "photo_id": "D04",
+            "description": "Vista del patio interior al atardecer, con luz más cálida y la maquinaria en posición similar a la toma anterior.",
+            "construction_elements": [
+              "Estructura de hormigón",
+              "Cubierta metálica"
+            ],
+            "people_and_equipment": [
+              "Carretilla elevadora telescópica",
+              "Andamios y materiales"
+            ],
+            "limitations": [
+              "Luz solar directa incidiendo en la esquina superior izquierda",
+              "Baja visibilidad por contraluz"
+            ],
+            "people_visible": 2,
+            "people_count_evidence": [
+              "Se distinguen dos figuras en la zona inferior de la imagen"
+            ],
+            "machinery": [
+              {
+                "type": "Carretilla elevadora telescópica",
+                "count_visible": 1,
+                "operating": "not_determinable",
+                "evidence": [
+                  "Equipo estacionado con el brazo elevado en el patio"
+                ]
+              }
+            ]
+          }
+        ],
+        "changes": [],
+        "unchanged_visible_elements": [
+          "Estructura principal de hormigón de los edificios",
+          "Estructura metálica de la cubierta superior",
+          "Andamios metálicos instalados en el patio interior"
+        ],
+        "non_construction_differences": [
+          "Cambios en la posición y el ángulo de elevación de la carretilla elevadora telescópica entre las tomas D01, D03 y D04",
+          "Variación en la presencia y ubicación de operarios y materiales en la planta baja a lo largo del día",
+          "Diferencias en la iluminación ambiental y la proyección de sombras según la hora de captura"
+        ],
+        "limitations": [
+          "Tonalidad verdosa en varias tomas que dificulta apreciar detalles finos de los materiales",
+          "Variaciones en las condiciones de luz y contraluz entre la mañana y la tarde"
+        ],
+        "comparison_status": "no_identifiable_construction_change"
+      },
+      "response_text": "{\n  \"summary\": \"Durante la secuencia del 18 de abril de 2026 en la Escuela de Limoncito, se observa la permanencia de la estructura principal y los andamios metálicos en el patio central a lo largo del día. Se registra la presencia de una carretilla elevadora telescópica en el área central, con variaciones en su posición y ángulo de elevación entre las tomas, así como la actividad de operarios en momentos puntuales. No se identifican cambios físicos permanentes en los elementos estructurales construidos.\",\n  \"photo_observations\": [\n    {\n      \"photo_id\": \"D01\",\n      \"description\": \"Vista general del patio interior de la obra por la mañana, con estructura de hormigón y cubierta metálica superior.\",\n      \"construction_elements\": [\n        \"Estructura de hormigón de varios niveles\",\n        \"Cubierta metálica superior\"\n      ],\n      \"people_and_equipment\": [\n        \"Andamios metálicos\",\n        \"Maquinaria telescópica amarilla\",\n        \"Operarios con cascos\"\n      ],\n      \"limitations\": [\n        \"Iluminación verdosa y zonas con exceso de luz en la parte superior derecha\"\n      ],\n      \"people_visible\": 5,\n      \"people_count_evidence\": [\n        \"Se distinguen cinco personas de pie en la zona inferior del patio\"\n      ],\n      \"machinery\": [\n        {\n          \"type\": \"Carretilla elevadora telescópica\",\n          \"count_visible\": 1,\n          \"operating\": \"possible\",\n          \"evidence\": [\n            \"Brazo telescópico elevado en el centro del patio\"\n          ]\n        }\n      ]\n    },\n    {\n      \"photo_id\": \"D02\",\n      \"description\": \"Vista del patio interior al mediodía, con andamios metálicos visibles en la fachada interior.\",\n      \"construction_elements\": [\n        \"Estructura de hormigón\",\n        \"Fachada interior con vanos\"\n      ],\n      \"people_and_equipment\": [\n        \"Andamios metálicos\",\n        \"Materiales apilados en la planta baja\"\n      ],\n      \"limitations\": [\n        \"Filtro de color verdoso en la imagen\",\n        \"Sombras marcadas en el suelo\"\n      ],\n      \"people_visible\": 1,\n      \"people_count_evidence\": [\n        \"Se distingue una persona junto a los materiales en la zona inferior izquierda\"\n      ],\n      \"machinery\": []\n    },\n    {\n      \"photo_id\": \"D03\",\n      \"description\": \"Vista del patio interior a primera hora de la tarde, destacando la carretilla elevadora con el brazo extendido.\",\n      \"construction_elements\": [\n        \"Estructura de hormigón y vanos\",\n        \"Estructura de cubierta\"\n      ],\n      \"people_and_equipment\": [\n        \"Carretilla elevadora telescópica amarilla\",\n        \"Materiales y andamios en planta baja\"\n      ],\n      \"limitations\": [\n        \"Tonalidad general verdosa\",\n        \"Contraste fuerte por iluminación lateral\"\n      ],\n      \"people_visible\": 0,\n      \"people_count_evidence\": [\n        \"No se aprecian personas claramente distinguibles en la escena\"\n      ],\n      \"machinery\": [\n        {\n          \"type\": \"Carretilla elevadora telescópica\",\n          \"count_visible\": 1,\n          \"operating\": \"possible\",\n          \"evidence\": [\n            \"Brazo telescópico extendido hacia la parte superior\"\n          ]\n        }\n      ]\n    },\n    {\n      \"photo_id\": \"D04\",\n      \"description\": \"Vista del patio interior al atardecer, con luz más cálida y la maquinaria en posición similar a la toma anterior.\",\n      \"construction_elements\": [\n        \"Estructura de hormigón\",\n        \"Cubierta metálica\"\n      ],\n      \"people_and_equipment\": [\n        \"Carretilla elevadora telescópica\",\n        \"Andamios y materiales\"\n      ],\n      \"limitations\": [\n        \"Luz solar directa incidiendo en la esquina superior izquierda\",\n        \"Baja visibilidad por contraluz\"\n      ],\n      \"people_visible\": 2,\n      \"people_count_evidence\": [\n        \"Se distinguen dos figuras en la zona inferior de la imagen\"\n      ],\n      \"machinery\": [\n        {\n          \"type\": \"Carretilla elevadora telescópica\",\n          \"count_visible\": 1,\n          \"operating\": \"not_determinable\",\n          \"evidence\": [\n            \"Equipo estacionado con el brazo elevado en el patio\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"changes\": [],\n  \"unchanged_visible_elements\": [\n    \"Estructura principal de hormigón de los edificios\",\n    \"Estructura metálica de la cubierta superior\",\n    \"Andamios metálicos instalados en el patio interior\"\n  ],\n  \"non_construction_differences\": [\n    \"Cambios en la posición y el ángulo de elevación de la carretilla elevadora telescópica entre las tomas D01, D03 y D04\",\n    \"Variación en la presencia y ubicación de operarios y materiales en la planta baja a lo largo del día\",\n    \"Diferencias en la iluminación ambiental y la proyección de sombras según la hora de captura\"\n  ],\n  \"limitations\": [\n    \"Tonalidad verdosa en varias tomas que dificulta apreciar detalles finos de los materiales\",\n    \"Variaciones en las condiciones de luz y contraluz entre la mañana y la tarde\"\n  ],\n  \"comparison_status\": \"no_identifiable_construction_change\"\n}",
+      "model_returned": "gemini-3.5-flash-lite",
+      "usage_metadata": {
+        "promptTokenCount": 5756,
+        "candidatesTokenCount": 1354,
+        "totalTokenCount": 7110,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1500
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4256
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "generated_at": "2026-12-15T20:58:31.033500+00:00"
+    },
+    "f849622728cc9ed2326bc0407cc77a6cff284c521dc3d81070b27e152025dd01": {
+      "job": {
+        "project_id": "limoncito",
+        "kind": "month",
+        "period": "2026-04",
+        "camera_id": "CAM_01",
+        "inputs": [
+          {
+            "photo_id": "M01",
+            "imagen_id": "drive_1Crqle9RS3rSm-7VnOXWIdPbN-HUntD2h",
+            "date": "2026-04-17T14:30:02",
+            "camera_id": "CAM_01",
+            "source_version": "3708be90a5fd66b7f5a12b26b98008f3abc92ffd7836ed43e7bf635189edad11",
+            "sha256": "8a6deac56018631e2e84e089c0df228cfe136057bccb986fbf204d0c5c2167a9",
+            "name": "IMG_CAM_01_20260417_143002.jpg"
+          },
+          {
+            "photo_id": "M02",
+            "imagen_id": "drive_1lTpMamq62DAe4SrTPaXvP3TsaBqW2KCD",
+            "date": "2026-04-21T13:33:03",
+            "camera_id": "CAM_01",
+            "source_version": "7874fa0775ca6e3c09385ba3a7e823587550a66efa9fd2d5a6baa661c7cc594c",
+            "sha256": "8afe51845f9db158aa259c9fe0133f8df761049d5a807112c7637cf3eb0790be",
+            "name": "IMG_CAM_01_20260421_133303.jpg"
+          },
+          {
+            "photo_id": "M03",
+            "imagen_id": "drive_1oQkSdFtZl-WfG8xUsOFdaXQ4qS7cqw6x",
+            "date": "2026-04-26T13:47:40",
+            "camera_id": "CAM_01",
+            "source_version": "c815bad44800adf866d1dddbe5a6a36189c0d7efeffc5a508a589b7e0de6b72b",
+            "sha256": "268a5c5d7d6d9389f9e6865a90f02978e1a4496276a6e55be4404f1473e3bf3d",
+            "name": "IMG_CAM_01_20260426_134740.jpg"
+          },
+          {
+            "photo_id": "M04",
+            "imagen_id": "drive_1GKEQpXBkrU8ao9rl-9d_iSoTEtu9nxkB",
+            "date": "2026-04-30T13:36:53",
+            "camera_id": "CAM_01",
+            "source_version": "c2d7fae96680b3788d9f0f2f29c31ca3b109fa3bf2598387dbb4f2fb0d1eb7a9",
+            "sha256": "672748f4e061a20a39f733c9ca495b88fc58d43121196fed77e13f181d31d71c",
+            "name": "IMG_CAM_01_20260430_133653.jpg"
+          }
+        ],
+        "model": "gemini-3.5-flash-lite",
+        "prompt_sha256": "2e4b8b82c2684c6e9de514257be71adc7a361d8acac1bcd664c947f2c6160097",
+        "schema_sha256": "7e9c5771086d4d72d384745d513d0bf8ddeed19adddfc73b9f7a98fd63213a8f",
+        "quality_recipe": "94b44428872ead8a2fcac9eec57d5e18666da22bc7716940d5cb557a3e1b9bc5",
+        "daily_context": [
+          {
+            "date": "2026-04-18",
+            "summary": "Durante la secuencia del 18 de abril de 2026 en la Escuela de Limoncito, se observa la permanencia de la estructura principal y los andamios metálicos en el patio central a lo largo del día. Se registra la presencia de una carretilla elevadora telescópica en el área central, con variaciones en su posición y ángulo de elevación entre las tomas, así como la actividad de operarios en momentos puntuales. No se identifican cambios físicos permanentes en los elementos estructurales construidos.",
+            "input_key": "efebe0a51fa709edcc17d671ac5034657781571abb5a82c7b64ae55848fd0a41"
+          }
+        ],
+        "input_key": "f849622728cc9ed2326bc0407cc77a6cff284c521dc3d81070b27e152025dd01"
+      },
+      "status": "accepted",
+      "attempts": [
+        {
+          "number": 1,
+          "started_at": "2026-12-15T20:58:31.104735+00:00",
+          "status": "http_error",
+          "input_key": "f849622728cc9ed2326bc0407cc77a6cff284c521dc3d81070b27e152025dd01",
+          "http_status": 503,
+          "elapsed_seconds": 3.531,
+          "usage_metadata": null
+        },
+        {
+          "number": 2,
+          "started_at": "2026-12-15T20:58:54.666580+00:00",
+          "status": "validation_failed",
+          "input_key": "f849622728cc9ed2326bc0407cc77a6cff284c521dc3d81070b27e152025dd01",
+          "usage_metadata": {
+            "promptTokenCount": 5476,
+            "candidatesTokenCount": 1488,
+            "totalTokenCount": 6964,
+            "promptTokensDetails": [
+              {
+                "modality": "IMAGE",
+                "tokenCount": 4256
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 1220
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "elapsed_seconds": 8.469
+        },
+        {
+          "number": 3,
+          "started_at": "2026-12-15T20:59:03.205222+00:00",
+          "status": "accepted",
+          "input_key": "f849622728cc9ed2326bc0407cc77a6cff284c521dc3d81070b27e152025dd01",
+          "usage_metadata": {
+            "promptTokenCount": 5544,
+            "candidatesTokenCount": 1083,
+            "totalTokenCount": 6627,
+            "promptTokensDetails": [
+              {
+                "modality": "IMAGE",
+                "tokenCount": 4256
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 1288
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "elapsed_seconds": 7.437
+        }
+      ],
+      "result": {
+        "summary": "Durante el periodo de abril de 2026 en la Escuela de Limoncito, la estructura principal y los andamios permanecen visibles en el patio central sin que se confirmen nuevos avances físicos permanentes.",
+        "photo_observations": [
+          {
+            "photo_id": "M01",
+            "description": "Vista general de la zona central con andamios, materiales apilados y presencia de maquinaria y operarios.",
+            "construction_elements": [
+              "Estructura principal de hormigón",
+              "Cubierta metálica",
+              "Andamios"
+            ],
+            "people_and_equipment": [
+              "Carretilla elevadora telescópica",
+              "Operario"
+            ],
+            "limitations": [
+              "Iluminación variable"
+            ],
+            "people_visible": 1,
+            "people_count_evidence": [
+              "Se observa una persona de pie con chaleco reflectante junto a la maquinaria."
+            ],
+            "machinery": [
+              {
+                "type": "carretilla elevadora telescópica",
+                "count_visible": 1,
+                "operating": "possible",
+                "evidence": [
+                  "Vehículo estacionado en el suelo con el brazo recogido."
+                ]
+              }
+            ]
+          },
+          {
+            "photo_id": "M02",
+            "description": "Vista similar a M01 con variaciones en la posición de la maquinaria en el patio central.",
+            "construction_elements": [
+              "Estructura principal de hormigón",
+              "Cubierta metálica",
+              "Andamios"
+            ],
+            "people_and_equipment": [
+              "Carretilla elevadora telescópica"
+            ],
+            "limitations": [
+              "Filtro de color verdoso en la imagen"
+            ],
+            "people_visible": 0,
+            "people_count_evidence": [
+              "No se distinguen personas en la toma."
+            ],
+            "machinery": [
+              {
+                "type": "carretilla elevadora telescópica",
+                "count_visible": 1,
+                "operating": "possible",
+                "evidence": [
+                  "Maquinaria visible con diferente ángulo de brazo."
+                ]
+              }
+            ]
+          },
+          {
+            "photo_id": "M03",
+            "description": "Patio central con andamios en los laterales y presencia de operarios.",
+            "construction_elements": [
+              "Estructura principal de hormigón",
+              "Cubierta metálica",
+              "Andamios"
+            ],
+            "people_and_equipment": [
+              "Operario"
+            ],
+            "limitations": [
+              "Tono verdoso y menor definición"
+            ],
+            "people_visible": 1,
+            "people_count_evidence": [
+              "Se distingue un operario en la zona inferior izquierda."
+            ],
+            "machinery": []
+          },
+          {
+            "photo_id": "M04",
+            "description": "Última toma del mes mostrando la estructura principal con andamios y maquinaria estacionada.",
+            "construction_elements": [
+              "Estructura principal de hormigón",
+              "Cubierta metálica",
+              "Andamios"
+            ],
+            "people_and_equipment": [
+              "Carretilla elevadora telescópica"
+            ],
+            "limitations": [
+              "Zona superior parcialmente oculta"
+            ],
+            "people_visible": null,
+            "people_count_evidence": [
+              "Visibilidad limitada para confirmar personas."
+            ],
+            "machinery": [
+              {
+                "type": "carretilla elevadora telescópica",
+                "count_visible": 1,
+                "operating": "possible",
+                "evidence": [
+                  "Maquinaria estacionada en la zona central."
+                ]
+              }
+            ]
+          }
+        ],
+        "changes": [],
+        "unchanged_visible_elements": [
+          "Estructura principal de hormigón",
+          "Cubierta metálica superior",
+          "Andamios metálicos"
+        ],
+        "non_construction_differences": [
+          "Variación en la posición de la maquinaria",
+          "Cambios en la iluminación y tonalidad de las capturas"
+        ],
+        "limitations": [
+          "Zona horaria no confirmada",
+          "Diferencias de color entre tomas"
+        ],
+        "comparison_status": "no_identifiable_construction_change"
+      },
+      "response_text": "{\n  \"summary\": \"Durante el periodo de abril de 2026 en la Escuela de Limoncito, la estructura principal y los andamios permanecen visibles en el patio central sin que se confirmen nuevos avances físicos permanentes.\",\n  \"photo_observations\": [\n    {\n      \"photo_id\": \"M01\",\n      \"description\": \"Vista general de la zona central con andamios, materiales apilados y presencia de maquinaria y operarios.\",\n      \"construction_elements\": [\n        \"Estructura principal de hormigón\",\n        \"Cubierta metálica\",\n        \"Andamios\"\n      ],\n      \"people_and_equipment\": [\n        \"Carretilla elevadora telescópica\",\n        \"Operario\"\n      ],\n      \"limitations\": [\n        \"Iluminación variable\"\n      ],\n      \"people_visible\": 1,\n      \"people_count_evidence\": [\n        \"Se observa una persona de pie con chaleco reflectante junto a la maquinaria.\"\n      ],\n      \"machinery\": [\n        {\n          \"type\": \"carretilla elevadora telescópica\",\n          \"count_visible\": 1,\n          \"operating\": \"possible\",\n          \"evidence\": [\n            \"Vehículo estacionado en el suelo con el brazo recogido.\"\n          ]\n        }\n      ]\n    },\n    {\n      \"photo_id\": \"M02\",\n      \"description\": \"Vista similar a M01 con variaciones en la posición de la maquinaria en el patio central.\",\n      \"construction_elements\": [\n        \"Estructura principal de hormigón\",\n        \"Cubierta metálica\",\n        \"Andamios\"\n      ],\n      \"people_and_equipment\": [\n        \"Carretilla elevadora telescópica\"\n      ],\n      \"limitations\": [\n        \"Filtro de color verdoso en la imagen\"\n      ],\n      \"people_visible\": 0,\n      \"people_count_evidence\": [\n        \"No se distinguen personas en la toma.\"\n      ],\n      \"machinery\": [\n        {\n          \"type\": \"carretilla elevadora telescópica\",\n          \"count_visible\": 1,\n          \"operating\": \"possible\",\n          \"evidence\": [\n            \"Maquinaria visible con diferente ángulo de brazo.\"\n          ]\n        }\n      ]\n    },\n    {\n      \"photo_id\": \"M03\",\n      \"description\": \"Patio central con andamios en los laterales y presencia de operarios.\",\n      \"construction_elements\": [\n        \"Estructura principal de hormigón\",\n        \"Cubierta metálica\",\n        \"Andamios\"\n      ],\n      \"people_and_equipment\": [\n        \"Operario\"\n      ],\n      \"limitations\": [\n        \"Tono verdoso y menor definición\"\n      ],\n      \"people_visible\": 1,\n      \"people_count_evidence\": [\n        \"Se distingue un operario en la zona inferior izquierda.\"\n      ],\n      \"machinery\": []\n    },\n    {\n      \"photo_id\": \"M04\",\n      \"description\": \"Última toma del mes mostrando la estructura principal con andamios y maquinaria estacionada.\",\n      \"construction_elements\": [\n        \"Estructura principal de hormigón\",\n        \"Cubierta metálica\",\n        \"Andamios\"\n      ],\n      \"people_and_equipment\": [\n        \"Carretilla elevadora telescópica\"\n      ],\n      \"limitations\": [\n        \"Zona superior parcialmente oculta\"\n      ],\n      \"people_visible\": null,\n      \"people_count_evidence\": [\n        \"Visibilidad limitada para confirmar personas.\"\n      ],\n      \"machinery\": [\n        {\n          \"type\": \"carretilla elevadora telescópica\",\n          \"count_visible\": 1,\n          \"operating\": \"possible\",\n          \"evidence\": [\n            \"Maquinaria estacionada en la zona central.\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"changes\": [],\n  \"unchanged_visible_elements\": [\n    \"Estructura principal de hormigón\",\n    \"Cubierta metálica superior\",\n    \"Andamios metálicos\"\n  ],\n  \"non_construction_differences\": [\n    \"Variación en la posición de la maquinaria\",\n    \"Cambios en la iluminación y tonalidad de las capturas\"\n  ],\n  \"limitations\": [\n    \"Zona horaria no confirmada\",\n    \"Diferencias de color entre tomas\"\n  ],\n  \"comparison_status\": \"no_identifiable_construction_change\"\n}",
+      "model_returned": "gemini-3.5-flash-lite",
+      "usage_metadata": {
+        "promptTokenCount": 5544,
+        "candidatesTokenCount": 1083,
+        "totalTokenCount": 6627,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4256
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1288
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "generated_at": "2026-12-15T20:59:10.685875+00:00"
+    }
+  }
+}

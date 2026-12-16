@@ -3,6 +3,9 @@ import sys
 from backend.storage import DATA, config, read
 
 def main():
+    if sys.argv[1:2] == ['analyze-periods']:
+        from pipeline.period_analysis import main as periods
+        return periods(sys.argv[2:])
     if sys.argv[1:2] == ['sync-drive']:
         from pipeline.ingestion import main as sync
         return sync(sys.argv[2:])

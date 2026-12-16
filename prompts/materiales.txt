@@ -1,0 +1,11 @@
+Materiales y equipos
+
+Distingue lo incorporado a la obra de lo acopiado y de los medios provisionales. Describe los materiales o equipos según su utilidad para la pregunta de esta vista. Si no reconoces un objeto, usa sus rasgos visibles y su ubicación. Si deja de verse, comprueba si lo ocultan sombras u obstáculos. Evita deducir entregas, uso, retiro o limpieza solo por su aparición o ausencia.
+
+En non_construction_differences conserva las variaciones temporales relevantes con referencias a las tomas que permiten observarlas. Separa los cambios de maquinaria de las diferencias de luz o encuadre.
+
+Omite el tránsito habitual y cualquier actividad ajena a la obra, también en las observaciones por foto y al leer los diarios. No cuentes los vehículos de paso como maquinaria. Describe solo los que participen de forma visible en el trabajo, por ejemplo al descargar material. El tipo de vehículo y su proximidad no bastan. Si un obstáculo tapa un equipo, contrasta las tomas anterior y posterior antes de inferir que fue retirado.
+
+Adapta el relato al tipo de proyecto. Solo en obras viales, si las tomas del mismo tramo lo demuestran, describe cambios relevantes como una desviación señalizada o carriles antes cerrados que luego se ven en uso. No deduzcas apertura oficial, pavimentación ni avance físico por la circulación de vehículos. En otros proyectos, céntrate en sus propios frentes de trabajo.
+
+Describe en photo_observations.description la zona de obra, aunque sea pequeña y esté al fondo. Si se ve con claridad, indica hacia dónde apunta el brazo de la máquina con respecto a su cabina. Si la toma es completamente ajena al proyecto, indica en limitations qué foto no permite ver la obra y exclúyela de las conclusiones. Un cambio de encuadre por sí solo no invalida una imagen.

@@ -6,20 +6,47 @@ from urllib.parse import urlparse,parse_qs,quote
 from backend.storage import DATA, ROOT, config, read
 from pipeline.aggregate import build
 from pipeline.analysis import current_analysis
-from backend.dataset import source, load_prepared, prepared_media, add_gallery, prepare_on_open, quality_snapshot
+from backend.dataset import source, load_prepared, prepared_media, add_gallery, prepare_on_open, quality_snapshot, load_project, project_media
 
 SNAPSHOT_LOCK=RLock()
+SNAPSHOT_CACHE={}
 STARTUP={}
+from backend.period_analysis import overlay as period_overlay
 
-def snapshot(preview=False,drive=False):
+def snapshot(preview=False,drive=False,project=None):
+    # Solo volver a recorrer los bytes de todas las fotos cuando cambian los datos.
+    paths=[DATA/'analysis/frame-decisions.json',DATA/'analysis/scene-flags.json',ROOT/'config.json',ROOT/'.secrets/token.json',DATA/'manifest.json',DATA/'analysis/periods.json',
+           ROOT/'data/entrada/snapshot.json',ROOT/'data/entrada/periods.json']
+    for directory,pattern in [(ROOT/'prompts','*.txt'),(DATA/'cache','*.jpg'),(DATA/'originals','*.bin'),
+                              (DATA/'analysis/images','*.json'),(ROOT/'data/entrada','**/snapshot.json'),
+                              (ROOT/'data/proyectos','*/snapshot.json'),(ROOT/'data/proyectos','*/media/*.jpg'),
+                              (ROOT/'data/entrada','**/*.jpg'),(ROOT/'data/resultados','**/catalog.json'),
+                              (ROOT/'data/resultados','**/results.json'),(ROOT/'data/resultados','**/cache/*.jpg')]:
+        if directory.is_dir():paths.extend(directory.glob(pattern))
+    signature=[]
+    for path in paths:
+        try:stat=path.stat();signature.append((str(path),stat.st_mtime_ns,stat.st_size))
+        except FileNotFoundError:signature.append((str(path),None,None))
+    signature=(tuple(signature),json.dumps(STARTUP,sort_keys=True))
+    key=(str(ROOT),preview,drive,project)
     with SNAPSHOT_LOCK:
-        return _snapshot(preview,drive)
+        cached=SNAPSHOT_CACHE.get(key)
+        if cached and cached[0]==signature:
+            from copy import deepcopy
+            return deepcopy(cached[1])
+        value=_snapshot(preview,drive,project)
+        if len(SNAPSHOT_CACHE)>8:SNAPSHOT_CACHE.clear()
+        from copy import deepcopy
+        SNAPSHOT_CACHE[key]=(signature,deepcopy(value))
+        return value
 
-def _snapshot(preview=False,drive=False):
+def _snapshot(preview=False,drive=False,project=None):
+    if project and project!=config()['proyecto_id']:
+        return period_overlay(load_project(project,ROOT),ROOT)
     if not drive and source(ROOT)['type'] == 'prepared':
         value=add_gallery(load_prepared(ROOT),ROOT)
         value['startup']=STARTUP
-        return value
+        return period_overlay(value,ROOT)
     cfg=config()
     manifest=read(DATA/'manifest.json', {'images':[], 'inventory_complete':False})
     images={}
@@ -31,6 +58,7 @@ def _snapshot(preview=False,drive=False):
         images[row['imagen_id']]['source_file']={
             'size_bytes':int(source_size) if source_size.isdigit() else None,
             'folder_url':'https://drive.google.com/drive/folders/'+quote(parent,safe='') if isinstance(parent,str) and parent else None}
+        images[row['imagen_id']]['prepared_sha256']=(row.get('derivative') or {}).get('sha256')
         images[row['imagen_id']]['media_url']=('/media/drive/' if drive else '/media/')+row['imagen_id'] if row.get('derivative') else None
         images[row['imagen_id']]['observations']=analysis['observations'] if analysis and (analysis['human_review']['status']=='approved' or preview) else None
         images[row['imagen_id']]['analysis_review']=analysis['human_review'] if analysis else None
@@ -48,19 +76,114 @@ def _snapshot(preview=False,drive=False):
     queues=review_queues(manifest)
     scope_ids=set(value['gallery']['image_ids'])
     value['quality_queues']={name:[r['imagen_id'] for r in rows if r['imagen_id'] in scope_ids] for name,rows in queues.items()}
+    value['quality_queues'].setdefault('images', []).extend(
+        key for key in scope_ids if key not in value['quality_queues'].get('images', [])
+        and set(images[key]['quality'].get('flags', [])) & {'scene_out_of_scope','scene_low_detail'})
     value['startup']=STARTUP
-    return value
+    return period_overlay(value,ROOT)
 
 class Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if self.path not in ('/api/comparison', '/api/review'):
+            return self.send_json_error(404, 'Ruta desconocida.')
+        # Solo la interfaz servida por este proceso local puede iniciar un envío.
+        port = self.server.server_port
+        host = self.headers.get('Host')
+        if host not in (f'127.0.0.1:{port}', f'localhost:{port}') or self.headers.get('Origin') != 'http://' + host:
+            return self.send_json_error(403, 'Abre la aplicación desde el servidor local.')
+        if self.headers.get_content_type() != 'application/json':
+            return self.send_json_error(415, 'Se esperaba una selección en JSON.')
+        if self.path == '/api/review':
+            return self.confirm_review()
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 0 < size <= 4096:
+                raise ValueError()
+            body = json.loads(self.rfile.read(size))
+            if not isinstance(body, dict) or not all(
+                isinstance(body.get(k), str) and body[k] for k in ('project', 'before', 'after')
+            ):
+                raise ValueError()
+        except (ValueError, TypeError):
+            return self.send_json_error(400, 'Selecciona el proyecto y las dos fotografías.')
+        try:
+            from pipeline.period_analysis import analyze_pair
+            value = snapshot(project=body['project'], preview=body.get('preview') is True)
+            if value['project']['proyecto_id'] != body['project']:
+                return self.send_json_error(400, 'El proyecto seleccionado cambió.')
+            result = analyze_pair(value, body['before'], body['after'], ROOT)
+        except ValueError as exc:
+            return self.send_json_error(400, str(exc))
+        except RuntimeError as exc:
+            if str(exc).startswith('Ya hay una ejecución'):
+                return self.send_json_error(409, 'Hay otro análisis en curso. Espera a que termine antes de volver a intentarlo.')
+            return self.send_json_error(503, str(exc))
+        except PermissionError:
+            return self.send_json_error(503, 'El servidor no tiene permiso para acceder a los archivos del análisis. Abre dIAra con PRESENTAR_DIARA.cmd desde la carpeta del proyecto y vuelve a seleccionar las fotos.')
+        except Exception:
+            return self.send_json_error(500, 'No se pudo completar el análisis. Revisa la configuración local.')
+        self.send_bytes(json.dumps(result, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+
+    def confirm_review(self):
+        from backend.frame_review import confirm
+        from pipeline.process import exclusive_run
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 0 < size <= 2 * 1024 * 1024:
+                raise ValueError('Selección demasiado grande.')
+            body = json.loads(self.rfile.read(size))
+            if not isinstance(body, dict) or not isinstance(body.get('project'), str) or not isinstance(body.get('action'), str):
+                raise ValueError('Solicitud inválida.')
+            with exclusive_run(DATA/'period-job'), SNAPSHOT_LOCK:
+                view = snapshot(project=body['project'], drive=body.get('drive') is True, preview=True)
+                result = confirm(view, body, ROOT)
+                SNAPSHOT_CACHE.clear()
+        except ValueError as exc:
+            return self.send_json_error(400, str(exc))
+        except RuntimeError:
+            return self.send_json_error(409, 'Hay otro proceso activo. Vuelve a intentarlo al terminar.')
+        except OSError:
+            return self.send_json_error(503, 'No se pudo guardar la selección local.')
+        self.send_bytes(json.dumps(result).encode(), 'application/json; charset=utf-8')
+
     def do_GET(self):
         path=urlparse(self.path).path
         try:
+            if path=='/api/review':
+                from backend.frame_review import review_data
+                query=parse_qs(urlparse(self.path).query)
+                view=snapshot(project=query.get('project',[None])[0],preview=True,drive=query.get('source')==['drive'])
+                result=review_data(view,ROOT)
+                return self.send_bytes(json.dumps(result,ensure_ascii=False).encode(),'application/json; charset=utf-8')
+            if path.startswith('/media/review/'):
+                parts=path[len('/media/review/'):].split('/')
+                if len(parts)!=2:return self.send_error(404)
+                media=project_media(*parts, ROOT, for_review=True)
+                return self.send_bytes(media.read_bytes(),'image/jpeg') if media else self.send_error(404)
             if path=='/calidad':
                 from pipeline.quality_report import render
-                return self.send_bytes(render(snapshot(),ROOT).encode('utf-8'),'text/html; charset=utf-8',report=True)
-            if path=='/api/snapshot':
                 query=parse_qs(urlparse(self.path).query)
-                return self.send_bytes(json.dumps(snapshot(preview=query.get('preview')==['1'],drive=query.get('source')==['drive']),ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+                return self.send_bytes(render(snapshot(project=query.get('project',[None])[0],drive=query.get('source')==['drive']),ROOT).encode('utf-8'),'text/html; charset=utf-8',report=True)
+            if path=='/api/snapshot':
+                from backend.comparisons import saved_pairs, framing_alerts
+                query=parse_qs(urlparse(self.path).query)
+                try:
+                    value=snapshot(preview=query.get('preview')==['1'],drive=query.get('source')==['drive'],project=query.get('project',[None])[0])
+                except ValueError as exc:
+                    return self.send_json_error(404,str(exc))
+                value['saved_pairs'] = saved_pairs(value, DATA)
+                value['framing_alerts'] = framing_alerts(value, DATA)
+                return self.send_bytes(json.dumps(value,ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+            if path=='/api/comparison':
+                from backend.comparisons import comparison_result
+                query=parse_qs(urlparse(self.path).query)
+                try:
+                    value=comparison_result(snapshot(preview=query.get('preview')==['1'],project=query.get('project',[None])[0]),
+                        query.get('before',[''])[0],query.get('after',[''])[0],DATA)
+                except ValueError as exc:
+                    return self.send_json_error(400,str(exc))
+                value['can_analyze'] = value['status'] == 'pending'
+                return self.send_bytes(json.dumps(value,ensure_ascii=False).encode(),'application/json; charset=utf-8')
             if path=='/api/range':
                 from backend.periods import range_result
                 query=parse_qs(urlparse(self.path).query)
@@ -69,6 +192,12 @@ class Handler(BaseHTTPRequestHandler):
                 except ValueError as exc:
                     return self.send_json_error(400,str(exc))
                 return self.send_bytes(json.dumps(result,ensure_ascii=False).encode(),'application/json; charset=utf-8')
+            if path.startswith('/media/project/'):
+                parts=path[len('/media/project/'):].split('/')
+                if len(parts)!=2:return self.send_error(404)
+                try:media=project_media(parts[0],parts[1],ROOT)
+                except ValueError:return self.send_error(404)
+                return self.send_bytes(media.read_bytes(),'image/jpeg') if media else self.send_error(404)
             if path.startswith('/media/'):
                 image_id=path[len('/media/'):]
                 drive_media=image_id.startswith('drive/')
@@ -77,8 +206,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not drive_media and source(ROOT)['type'] == 'prepared':
                     media = prepared_media(image_id, ROOT)
                     return self.send_bytes(media.read_bytes(), 'image/jpeg') if media else self.send_error(404)
-                manifest=read(DATA/'manifest.json',{'images':[]})
-                row=next((r for r in manifest['images'] if r['imagen_id']==image_id),None)
+                from backend.period_analysis import manifest_rows
+                row=manifest_rows(DATA/'manifest.json').get(image_id)
                 if not row or not row.get('derivative'):
                     return self.send_error(404,'Derivative unavailable')
                 # Only cached derivatives. Navigation never triggers inference or bulk Drive reads.
@@ -94,7 +223,7 @@ class Handler(BaseHTTPRequestHandler):
                     if restored is None:
                         return self.send_error(404,'Prepared image unavailable')
                 return self.send_bytes(media.read_bytes(),'image/jpeg')
-            allowed={'/campus-background.png':'campus-background.png','/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/review':'review.html','/review.html':'review.html','/review.js':'review.js','/projects.html':'projects.html','/projects.js':'projects.js','/theme.js':'theme.js'}
+            allowed={'/campus-background.png':'campus-background.png','/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css','/review':'review.html','/review.html':'review.html','/review.js':'review.js','/review.css':'review.css','/projects.html':'projects.html','/projects.js':'projects.js','/theme.js':'theme.js'}
             if path not in allowed:
                 return self.send_error(404)
             file=ROOT/'frontend'/allowed[path]
@@ -126,12 +255,13 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):
         pass
 
-def serve(port, open_browser=False):
+def serve(port, open_browser=False, start_page=""):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
-    print(f'dIAra: http://127.0.0.1:{port} | Revisión: http://127.0.0.1:{port}/review',flush=True)
+    url=f'http://127.0.0.1:{server.server_port}/{start_page}'
+    print(f'dIAra: {url}',flush=True)
     if open_browser:
         import threading,webbrowser
-        threading.Thread(target=lambda:webbrowser.open(f'http://127.0.0.1:{port}'),daemon=True).start()
+        threading.Thread(target=lambda:webbrowser.open(url),daemon=True).start()
     server.serve_forever()
 
 
@@ -140,8 +270,15 @@ def main():
     parser=argparse.ArgumentParser(description='Iniciar dIAra con la fuente configurada en config.json.')
     parser.add_argument('--port',type=int,default=8765)
     parser.add_argument('--open-browser',action='store_true')
+    parser.add_argument('--presentation',action='store_true',help='Abrir el catálogo con los datos locales ya preparados.')
     args=parser.parse_args()
     global STARTUP
+    if args.presentation:
+        print('Cargando las fotos y los análisis guardados en este equipo…',flush=True)
+        for project in (None,'puente-maria-aguilar'):
+            view=snapshot(project=project)
+            print(view['project']['nombre'], '·', view['gallery']['counts']['ready'], 'fotos listas',flush=True)
+        return serve(args.port,args.open_browser,'projects.html')
     print('Preparando fotografías… No se utilizará Gemini.',flush=True)
     STARTUP=prepare_on_open(ROOT)
     from backend.storage import now

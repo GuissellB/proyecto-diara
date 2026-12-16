@@ -1,0 +1,222 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string",
+      "maxLength": 700
+    },
+    "photo_observations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "photo_id": {
+            "type": "string"
+          },
+          "activity": {
+            "type": ["string", "null"],
+            "maxLength": 160
+          },
+          "description": {
+            "type": "string"
+          },
+          "construction_elements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "people_and_equipment": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "people_visible": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "people_count_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "machinery": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "count_visible": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "operating": {
+                  "enum": [
+                    "observed",
+                    "possible",
+                    "not_determinable"
+                  ],
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "count_visible",
+                "operating",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "photo_id",
+          "description",
+          "construction_elements",
+          "people_and_equipment",
+          "limitations",
+          "people_visible",
+          "people_count_evidence",
+          "machinery"
+        ]
+      }
+    },
+    "changes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "element": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "from_photo": {
+            "type": "string"
+          },
+          "to_photo": {
+            "type": "string"
+          },
+          "before_evidence": {
+            "type": "string"
+          },
+          "after_evidence": {
+            "type": "string"
+          },
+          "interpretation": {
+            "type": "string",
+            "enum": [
+              "compatible_with_construction_progress",
+              "visual_change_without_confirmed_progress"
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "visible",
+              "possible"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "change_kind": {
+            "type": "string",
+            "enum": [
+              "permanent_work",
+              "temporary_setup",
+              "uncertain"
+            ]
+          }
+        },
+        "required": [
+          "element",
+          "location",
+          "from_photo",
+          "to_photo",
+          "before_evidence",
+          "after_evidence",
+          "interpretation",
+          "certainty",
+          "limitations",
+          "change_kind"
+        ]
+      }
+    },
+    "unchanged_visible_elements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "non_construction_differences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "comparison_status": {
+      "type": "string",
+      "enum": [
+        "visible_construction_change",
+        "no_identifiable_construction_change",
+        "insufficient_comparison"
+      ]
+    }
+  },
+  "required": [
+    "comparison_status",
+    "summary",
+    "photo_observations",
+    "changes",
+    "unchanged_visible_elements",
+    "non_construction_differences",
+    "limitations"
+  ]
+}

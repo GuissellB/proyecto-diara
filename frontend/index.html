@@ -4,12 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>dIAra · Consulta por período</title>
-    <link rel="stylesheet" href="./style.css" />
-    <!-- ==================== TEST ==================== -->
+    <link rel="stylesheet" href="./style.css?v=20261216-visor" />
     <!-- Cargar la configuración visual compartida. -->
     <script src="./theme.js" defer></script>
-    <!-- ==================== TEST ==================== -->
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=20261216-visor" defer></script>
   </head>
   <body>
      <header id="diara-project-header">
@@ -43,8 +41,7 @@
       </div>
     </header>
     <main>
-      <!-- Cambio 18: Ruta de navegación hacia el catálogo de proyectos. -->
-      <!-- ==================== TEST ==================== -->
+      <!-- Ruta de navegación hacia el catálogo de proyectos. -->
       <!-- Integrar la navegación y el título del proyecto. -->
       <div class="heading">
         <div class="project-heading">
@@ -56,12 +53,8 @@
             <a href="./projects.html">Proyectos fiscalizados</a>
             <span aria-hidden="true">›</span>
           </nav>
-          <h1 id="name">Escuela de Limoncito</h1>
+          <h1 id="name">Cargando proyecto…</h1>
         </div>
-      <!-- ==================== TEST ==================== -->
-
-
-
 
         <button id="details">
           <svg
@@ -114,8 +107,6 @@
             </button>
           </div>
 
-
-<!-- ==================== TEST ==================== -->
           <div id="month-filter" class="month-filter" hidden>
             <label for="month-select">Mes</label>
             <div class="month-navigation">
@@ -158,8 +149,6 @@
             <span id="month-count" class="note" aria-live="polite"></span>
           </div>
 
-
-          <!-- ==================== TEST ==================== -->
           <!-- Selectores de fecha para la comparación cronológica -->
           <div id="range-filter" class="filter-options" hidden>
             <label for="from">Momento inicial</label>
@@ -214,11 +203,8 @@
               </svg>
             </button>
 
-            <button id="apply" class="primary">Comparar fotos</button>
             <p id="range-error" class="error" role="alert"></p>
           </div>
-
-              <!-- ==================== TEST ==================== -->
 
           <p id="filter-help" class="filter-help" aria-live="polite">
             La vista inicial corresponde al último día con fotos listas
@@ -232,17 +218,8 @@
           aria-label="Comparar dos momentos"
         >
           <h2>Comparar dos momentos</h2>
-          <div class="compare-pickers">
-            <div>
-              <label for="compare-photo-a">Foto del momento inicial</label
-              ><select id="compare-photo-a"></select>
-            </div>
-            <div>
-              <label for="compare-photo-b">Foto del momento posterior</label
-              ><select id="compare-photo-b"></select>
-            </div>
-          </div>
           <div
+            id="compare-layout-toggle"
             class="compare-layout-toggle"
             role="group"
             aria-label="Forma de comparar fotografías"
@@ -259,8 +236,8 @@
               alt="Fotografía del momento posterior"
             /><img id="compare-img-a" alt="Fotografía del momento inicial" />
             <div id="compare-divider" aria-hidden="true"><span>↔</span></div>
-            <span id="compare-label-a" class="compare-label left"></span
-            ><span id="compare-label-b" class="compare-label right"></span>
+            <select id="compare-photo-a" class="compare-photo-overlay left" aria-label="Hora de la foto inicial"></select>
+            <select id="compare-photo-b" class="compare-photo-overlay right" aria-label="Hora de la foto posterior"></select>
           </div>
           <label class="compare-slider-label" for="compare-slider"
             >Desliza para revelar la foto inicial o posterior</label
@@ -272,23 +249,6 @@
             value="50"
             aria-label="Porción visible de la fotografía inicial"
           />
-          <div class="compare-descriptions">
-            <article>
-              <h3 id="compare-title-a">Momento inicial</h3>
-              <p id="compare-description-a"></p>
-            </article>
-            <article>
-              <h3 id="compare-title-b">Momento posterior</h3>
-              <p id="compare-description-b"></p>
-            </article>
-          </div>
-          <button id="compare-observations" aria-haspopup="dialog">
-            Observaciones de ambas imágenes
-          </button>
-          <p class="note">
-            Comparación visual de la muestra. Las fotos no confirman por sí
-            solas avance físico. Los análisis están pendientes de revisión.
-          </p>
         </section>
         <div id="content" class="content" aria-busy="true">
           <div class="visual">
@@ -329,7 +289,13 @@
                   type="button"
                   aria-haspopup="dialog"
                 >
-                  ▧<span>Ver galería</span><small id="ux-gallery-count"></small>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                  <span>Ver galería</span>
                 </button>
               </div>
               <div class="ux-slider-row">
@@ -394,8 +360,8 @@
                 </div>
                 <div>
                   <span class="ux-metric-icon" aria-hidden="true">⚙</span
-                  ><strong>Equipos</strong
-                  ><span id="ux-metric-machinery">—</span>
+                  ><strong id="ux-metric-machinery">—</strong
+                  ><span>Tipos de equipo</span>
                 </div>
               </div>
               <p class="note">
@@ -404,15 +370,9 @@
               </p>
             </section>
             <h3 id="findings-title" class="findings-title">
-              Qué se observa este día
+              ¿Qué se observó este día?
             </h3>
             <p id="description" class="description"></p>
-            <div
-              id="ux-tags"
-              class="ux-tags"
-              hidden
-              aria-label="Elementos identificados por IA"
-            ></div>
             <aside id="ux-warning" class="ux-panel ux-warning" hidden>
               <strong>ⓘ Importante</strong>
               <p>
@@ -443,7 +403,7 @@
           conclusiones oficiales.
         </p>
         <p class="prototype-review-link">
-          <a href="./review.html">Revisar la muestra del prototipo</a>
+          <a href="./review.html">Revisar fotografías y calidad</a>
         </p>
         <footer class="institutional-footer">
           dlAra · Plataforma ciudadana de transparencia en obras públicas. ©
@@ -451,7 +411,6 @@
         </footer>
       </div>
 
-    <!-- ==================== TEST ==================== -->
     </main>
 
 
@@ -510,9 +469,6 @@
 
 
     <dialog id="details-dialog" aria-labelledby="details-title">
-
-
-    <!-- ==================== TEST ==================== -->
 
       <div class="row">
         <h2 id="details-title">Presupuesto y plazos</h2>

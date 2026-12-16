@@ -1,67 +1,48 @@
-# dIAra
+# dIAra · Consulta ciudadana de obras públicas
 
-## Abrir la aplicación
+**[Abrir la aplicación](https://diara-consulta-de-obras.emeraldcharm.chatgpt.site) · [Guía de datos, análisis y operación](docs/entrega/README.md)**
 
-Ejecuta **INICIAR_DIARA.cmd**. El programa prepara las fotografías disponibles y abre la aplicación en tu navegador.
+dIAra reúne fotos de una obra tomadas en distintos momentos. Permite ver qué actividad quedó registrada durante el día, cómo cambió la obra durante el mes y qué diferencias se aprecian entre dos fotos. Cada persona puede contrastar las descripciones de inteligencia artificial con las imágenes disponibles.
 
-- Corrige la orientación configurada sobre una copia y conserva el original.
-- Separa las alertas de oscuridad o lectura para revisión.
-- Muestra las fotos listas en las vistas diaria, mensual y comparativa, y en el reporte de limpieza.
-- Reutiliza el trabajo de las fotos que siguen iguales.
+## Elegir la versión adecuada
 
-Si ya conectaste tu cuenta, utiliza las fotografías de Drive. En equipos sin conexión configurada, abre las 36 fotografías locales de Limoncito incluidas en el proyecto e identifica esa fuente en el reporte. No se llama a Gemini al iniciar.
+| Quiero… | Qué debo abrir | Qué voy a encontrar |
+|---|---|---|
+| Mostrar el proyecto al jurado | [Consulta pública](https://diara-consulta-de-obras.emeraldcharm.chatgpt.site) | 3.127 fotos, 130 resúmenes diarios, 9 mensuales y 12 comparaciones guardadas. Solo hace falta un navegador con conexión. |
+| Presentar desde el equipo con los datos ya preparados | `PRESENTAR_DIARA.cmd` | Abre los datos locales sin buscar novedades en Drive. Mantener la consola abierta. |
+| Probar el código en otra computadora | Instalar como se indica abajo y ejecutar `PRESENTAR_DIARA.cmd` | La muestra incluida tiene 44 fotos de la escuela y 4 del puente. No se necesitan claves para verlas. |
+| Revisar alertas o incorporar fotos | [Instrucciones de operación](docs/entrega/README.md#operación) | La revisión, la conexión a Drive y las consultas nuevas a Gemini se manejan desde el equipo de trabajo. |
 
-El visor conserva el diseño de UX/UI y utiliza las fotos que aprobaron calidad. Se abre en el último día con fotos listas; el calendario, los meses y el comparador permiten recorrerlas sin Gemini. Las observaciones y los contadores de análisis se muestran por separado: una foto preparada no equivale a una foto analizada. El comparador permite inspeccionar dos momentos; todavía no genera un análisis automático de los cambios.
+**¿Por qué veo 48 fotos al instalar el código?** El repositorio incluye una muestra para poder probarlo sin depender de cuentas externas. El conjunto ampliado se guarda por separado. Para ver las 3.127 fotos usar la web o el [respaldo de consulta](docs/entrega/README.md#publicación).
 
-## Ver cómo se limpiaron las fotos
+## Cómo se actualiza
 
-Entra a la pantalla de revisión desde la aplicación y abre **Reporte de limpieza**. También puedes visitar `http://127.0.0.1:8765/calidad`. Incluye resultados del conjunto cargado, criterios, mediciones y ejemplos reales antes y después. También se guarda una copia en `data/reporte_limpieza.html`.
+La limpieza del proyecto conectado a Drive **es incremental**. Al ejecutar la sincronización, dIAra revisa la lista de archivos y reutiliza los controles que siguen vigentes. En una ejecución de Limoncito aprovechó 2.147 evaluaciones anteriores y procesó 11 archivos. Hay que iniciar el proceso. Visitar la página pública no ejecuta la limpieza ni envía fotografías a la IA.
 
-En la pantalla de revisión selecciona **Alertas pendientes**, o visita `http://127.0.0.1:8765/review.html?filter=alerts`. Una alerta no elimina el original. El brillo y la nitidez no certifican por sí solos que una imagen sirva para cualquier tarea.
+**Drive → inventario → control de calidad → revisión de alertas → galería → selección para IA → resultados guardados → publicación.**
 
-El reporte se actualiza al iniciar y reemplaza la copia anterior. Las alertas muestran las decisiones pendientes de todo el conjunto, incluidas las de días anteriores. Recargar el navegador consulta el estado local; para buscar nuevas fotos hay que volver a ejecutar el programa. Todavía no hay una ejecución diaria programada.
+Una foto puede estar en la galería y no haber sido analizada. Para nuevos análisis se toman hasta 6 fotos por jornada y cámara. El mes recibe hasta 8 fotografías y el texto de los resúmenes diarios vigentes. Una comparación usa las 2 tomas elegidas. Las muestras anteriores pueden ser más pequeñas.
 
-## Drive
+## Instalar y abrir la muestra en Windows
 
-Ejecuta **CONECTAR_DRIVE.cmd** una vez y autoriza la lectura de la cuenta que tiene acceso a las fotos. Después abre **INICIAR_DIARA.cmd**. La autorización queda guardada en tu equipo y se reutiliza. Si Google la invalida, el programa lo indica y conserva la preparación anterior.
-
-En la primera carga registra la carpeta y sus subcarpetas, salvo `imagenes_tratadas`, excluida por corresponder a otro contenido. Prepara el período configurado en **lotes de 50**, continuando automáticamente hasta terminar. La ventana muestra el avance. Un archivo con error no detiene las demás fotos; queda pendiente para la siguiente ejecución.
-
-Mostrar seis o doce meses exige cargar fotografías de ese período y pasarlas por calidad. La selección de hasta **4 fotos útiles por día y cámara** es una propuesta para analizar la obra después: no limita las fotos que pasan por calidad ni las que pueden mostrarse. Gemini no recibe automáticamente las fotos al abrir.
-
-Las siguientes ejecuciones consultan las novedades y reutilizan las fotos que siguen iguales. Si amplías el período, preparan lo que falta. El reporte muestra los meses, cantidades y días disponibles.
-
-## Preparar otro equipo una vez
-
-Instala Python 3.12 y ejecuta desde la carpeta del proyecto:
+Descomprimir el código. Abrir PowerShell en la carpeta que contiene `requirements.txt`. Se necesita Python 3.12 y conexión para instalar las bibliotecas la primera vez.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\PRESENTAR_DIARA.cmd
 ```
 
-Después utiliza únicamente `INICIAR_DIARA.cmd` para el uso habitual. Cierra la ventana del servidor para detenerlo.
+El navegador abre el catálogo de ambas obras. Si no se abre, copiar la dirección que imprime la consola. El número de puerto puede cambiar. Para detener la aplicación, cerrar esa consola. Abrir los HTML con doble clic no inicia el servicio de datos.
 
-<details>
-<summary>Para el equipo: configuración y análisis de obra</summary>
+## Dónde buscar
 
-`config.json` define la fuente y la orientación. `data_source.type=auto` utiliza Drive cuando existe autorización local y la muestra cuando aún no se ha conectado una cuenta. `prepared` permite fijar la muestra para el trabajo visual del equipo; `pipeline` fija Drive. La muestra está en `data/entrada`, con fotografías y metadatos en `snapshot.json`.
+- [Calidad y criterios](docs/entrega/README.md#calidad) explica los controles y las alertas que requieren revisión.
+- [Selección e inteligencia artificial](docs/entrega/README.md#muestras) explica cómo se eligen las fotografías y se evita repetir consultas.
+- [Operación](docs/entrega/README.md#operación), [publicación](docs/entrega/README.md#publicación) y [pruebas](docs/entrega/README.md#pruebas) explican cómo actualizar y verificar la aplicación.
+- [Acceso a Drive](docs/DRIVE.md) y [protección de datos](docs/SECURITY.md) orientan a quien administra el proyecto.
+- [Respuestas institucionales](docs/RESPUESTAS_CGR.md) y [decisiones de diseño](docs/DECISIONES_UX_UI.md) conservan el contexto. Los demás documentos anteriores de `docs/` son antecedentes del prototipo.
 
-`ingestion.months` define los meses que se preparan y muestran: una lista vacía incluye todos; por ejemplo, `["2026-04", "2026-05"]` prepara abril y mayo. El inventario conserva la cantidad total de Drive. `ingestion.batch_size=50` es el tamaño de cada lote, no un límite total de fotografías. Una fecha desconocida se inspecciona sin atribuirla a un mes.
+Para trabajar en equipo basta con el repositorio actualizado. El paquete académico opcional reúne el diagrama, las cifras por mes, las decisiones y la evidencia de pruebas para preparar el informe sin instalar el proyecto.
 
-El prompt de obra sigue en `prompts/actual.txt`. El análisis se ejecuta expresamente con `ANALIZAR_IMAGENES.cmd`; abrir la aplicación o el reporte nunca lo ejecuta. La clave y autorizaciones de Google pertenecen a cada equipo y se guardan en `.secrets/`, fuera de Git. La confirmación local de nivel gratuito no consulta la facturación de Google.
-
-Para configurar Gemini, guarda la clave en `.secrets/gemini_api_key.txt` y, después de verificar el nivel gratuito de tu proyecto en AI Studio, ejecuta:
-
-```powershell
-.\ANALIZAR_IMAGENES.cmd --setup --project-id ID_REAL_DEL_PROYECTO --confirm-free-tier
-.\ANALIZAR_IMAGENES.cmd --image foto-001
-```
-
-Las observaciones nuevas quedan pendientes de revisión. Las validaciones del programa comprueban funcionamiento y formato; no certifican que una respuesta de IA sea verdadera.
-
-Las decisiones de calidad se guardan con motivo, fecha y persona revisora mediante `python -m pipeline quality-review ID ESTADO --reason "Motivo" --reviewer "Nombre"`. Para una alerta de Drive, añade `--drive`. La página de alertas permite inspeccionar las fotografías; todavía no guarda decisiones con botones.
-
-El registro operativo y las copias preparadas están en `data/`, fuera de Git salvo la muestra inicial. El historial de limpieza se acumula en un registro de eventos; no se crea un documento nuevo por cada revisión. La documentación de diseño y usabilidad del grupo se conserva en `docs/`.
-
-</details>
+Las observaciones de IA son preliminares. Una fotografía cubre un instante y un ángulo. Para certificar cumplimiento, avance contractual o pagos se necesita información técnica adicional.

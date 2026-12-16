@@ -4342,62 +4342,522 @@
         "schema_version": "1.0",
         "proyecto_id": "limoncito",
         "modo": "real",
-        "generado_en": "2026-10-12T09:05:14.878260+00:00",
+        "generado_en": "2026-10-12T09:05:14.657078+00:00",
         "date": "2026-04-18",
-        "source_fingerprint": "cf9a07f18b73cf373aaeb08119e803f5759b2eec2d8386c988454c908341dfb7",
+        "source_fingerprint": "ea6b3821e2cbba279f0892a65ef537637e1204cdf9dd2167ad3411eb23c9d2de",
         "partial": true,
         "counts": {
-          "inventoried": 28,
-          "evaluated": 0,
-          "approved": 0,
-          "selected": 0,
+          "inventoried": 4,
+          "evaluated": 4,
+          "approved": 4,
+          "selected": 4,
           "analyzed": 0,
-          "omitted": 28
+          "omitted": 4
         },
         "image_ids": [
           "drive_18zvT9xkBSZNw56Khiqm_NrZTUH4rwCpJ",
-          "drive_1WTiLrd-y6kE6IdFsddNfbA2Qh_aZcHdr",
-          "drive_1hggb4wsltWGXDhPmeotsdUPcKw6Avu8u",
-          "drive_14sdHxovxoajYgfu-hvfQKQHYN6SxBV5W",
-          "drive_1ykhsa3EUGJeAxO8VGnKmO-899hBZ4o5V",
-          "drive_1Noo5IfSjyvAZvpHdzgTRUACUdG9pII0E",
-          "drive_1paE3-nGebtRpes9_WkgL0GxlasLrj9ya",
-          "drive_11JzTTftLzX0Qnv7I92LniWY4Ob3fqluC",
-          "drive_1P78f2zJ-Nl1PlOPdYH05aPE77DwlZSDz",
           "drive_1pMBr0JnmbX2Uo1TG8qO0XRRc5i9lrpJN",
-          "drive_1Aew862IBHKJ4oHpnPvh86z4ipji_VvyJ",
-          "drive_1ftrefZsG-7gC1N9-3h7-EUxb20jaueFD",
-          "drive_1JxL5Co4nIV5XHLFyRKovS-_1BnVCfGH9",
-          "drive_1kq-6iBiCkXh5Z-S0XASVvtpwU0e09SRy",
-          "drive_11YuWIjvGI_ol_yp_rI5oBZQcVWcRmabI",
-          "drive_1ueP1pjh7f3zMXeo5LXc-oJPXZJBgdNbh",
-          "drive_1Su32KUa8whoJkE35ATEEj36TLD7DljnX",
-          "drive_1K__88BCwWdtsc33mlN9JJlhIs2N4WvPY",
           "drive_1fqfDJgQ6hdbIMo1NfwHABI1HDO29Dls4",
-          "drive_1yw3oyD62WyeXVsU70GrRI5IJof61IaQ2",
-          "drive_1uIxhEfClM8A27P-FK5QyNDIxGEBP9YP6",
-          "drive_1iRQ02E1PSmjzcPhKqdrYNFCdgG0t-L3W",
-          "drive_1ZIVsKoJUbkhpOFFMJmiWc8Z1rtn4dXUd",
-          "drive_1m0DBwULDG0ys2nGS8fx63M1Z32SsbYCv",
-          "drive_19avtOLHOmBvFmwYMvTz0RGp1P_XAp8x8",
-          "drive_1PZmiva4TN9BMkkJziuawq1gvnwzZ7Ijy",
-          "drive_1j52dDF7EnOyvEbD0w6xnbUzpwxqQTFDy",
           "drive_1KT6Rf21StgDcFZJg9ksUXVmnDm7FEdQp"
         ],
         "analysis_ids": [],
         "imagenes_visualizador": [],
-        "summary": "Resumen pendiente: no hay análisis vigente revisado para esta muestra.",
+        "summary": "Análisis diario pendiente.",
         "metrics": {
-          "activity_status": "sin_evidencia_utilizable",
-          "people_per_capture_range": null,
-          "machinery": [],
-          "activities": [],
-          "construction_elements": [],
-          "visible_materials": [],
+          "activity_status": "indeterminada",
+          "people_per_capture_range": [
+            1,
+            6
+          ],
+          "machinery": [
+            {
+              "type": "Grúa telescópica móvil",
+              "visible_count_range": [
+                1,
+                1
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-003",
+                  "type": "Grúa telescópica móvil",
+                  "count_visible": 1,
+                  "operating": "not_determinable",
+                  "evidence": [
+                    "Vehículo amarillo y negro con brazo telescópico inclinado en el patio central."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "excavadora",
+              "visible_count_range": [
+                1,
+                1
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-002",
+                  "type": "excavadora",
+                  "count_visible": 1,
+                  "operating": "not_determinable",
+                  "evidence": [
+                    "Se distingue una miniexcavadora en la zona central de la planta baja."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "minicargador",
+              "visible_count_range": [
+                1,
+                1
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-001",
+                  "type": "minicargador",
+                  "count_visible": 1,
+                  "operating": "not_determinable",
+                  "evidence": [
+                    "Vehículo compacto con pala frontal visible en el suelo central",
+                    "Estructura con cabina y ruedas en la zona central de la obra"
+                  ]
+                }
+              ]
+            }
+          ],
+          "activities": [
+            {
+              "label": "Presencia de maquinaria en la obra",
+              "evidence": [
+                {
+                  "imagen_id": "foto-003",
+                  "evidence": [
+                    "Grúa telescópica situada en el patio interior del edificio."
+                  ],
+                  "certainty": "observed"
+                }
+              ]
+            },
+            {
+              "label": "Presencia de personal en la zona de obra",
+              "evidence": [
+                {
+                  "imagen_id": "foto-003",
+                  "evidence": [
+                    "Personas de pie en la planta baja junto a la maquinaria."
+                  ],
+                  "certainty": "observed"
+                }
+              ]
+            },
+            {
+              "label": "Presencia de personal y maquinaria",
+              "evidence": [
+                {
+                  "imagen_id": "foto-002",
+                  "evidence": [
+                    "Se visualizan personas en distintos niveles y una máquina en planta baja."
+                  ],
+                  "certainty": "observed"
+                }
+              ]
+            },
+            {
+              "label": "Presencia de personal y maquinaria en la zona central",
+              "evidence": [
+                {
+                  "imagen_id": "foto-001",
+                  "evidence": [
+                    "Una persona de pie visible en el nivel inferior",
+                    "Maquinaria pequeña estacionada en la planta baja"
+                  ],
+                  "certainty": "observed"
+                }
+              ]
+            }
+          ],
+          "construction_elements": [
+            {
+              "category": "column",
+              "labels": [
+                "Columnas de hormigón",
+                "Pilares de hormigón estructural"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Columnas de hormigón",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Se aprecian pilares verticales de hormigón formando la estructura de los niveles."
+                  ],
+                  "visible_location": "Estructura principal del edificio",
+                  "limitations": [
+                    "Visibilidad parcial por la distancia y la penumbra."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Pilares de hormigón estructural",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Columnas verticales visibles formando los vanos de las plantas del edificio."
+                  ],
+                  "visible_location": "Fachada interior y estructura principal",
+                  "limitations": [
+                    "Visibilidad parcial por sombras y distancia."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-004",
+                  "label": "Columnas de hormigón",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Se distinguen elementos verticales de soporte en la estructura de varios niveles."
+                  ],
+                  "visible_location": "estructura central y lateral",
+                  "limitations": [
+                    "Lejanía y contraluz en algunas zonas."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "roof_structure",
+              "labels": [
+                "Cubierta metálica reticulada",
+                "Estructura de cubierta metálica",
+                "Estructura metálica de cubierta",
+                "cerchas metálicas en cubierta"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-001",
+                  "label": "cerchas metálicas en cubierta",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Entramado de perfiles metálicos formando la estructura del techo superior"
+                  ],
+                  "visible_location": "zona superior del atrio central",
+                  "limitations": [
+                    "Vista lejana que impide ver uniones y detalles estructurales menores."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Cubierta metálica reticulada",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Se observa una estructura de cerchas o vigas metálicas en la parte superior.",
+                    "El techo cuenta con elementos translúcidos."
+                  ],
+                  "visible_location": "Parte superior de la construcción",
+                  "limitations": [
+                    "Iluminación contraluz dificulta apreciar uniones."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Estructura metálica de cubierta",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Entramado de cerchas o perfiles metálicos en la parte superior.",
+                    "Elementos longitudinales formando la estructura del techo."
+                  ],
+                  "visible_location": "Parte alta del patio central",
+                  "limitations": [
+                    "Contraste fuerte con el fondo luminoso."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-004",
+                  "label": "Estructura de cubierta metálica",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Se aprecian cerchas y perfiles metálicos formando el techo en la parte superior."
+                  ],
+                  "visible_location": "zona superior del edificio",
+                  "limitations": [
+                    "Vista parcial desde el ángulo superior."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "scaffolding",
+              "labels": [
+                "Andamios metálicos",
+                "Posible andamiaje modular"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Andamios metálicos",
+                  "certainty": "possible",
+                  "evidence": [
+                    "Se aprecian estructuras tubulares adosadas a los vanos de las fachadas interiores."
+                  ],
+                  "visible_location": "Fachadas interiores del patio central",
+                  "limitations": [
+                    "La resolución no permite asegurar su estabilidad o fijación."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Posible andamiaje modular",
+                  "certainty": "possible",
+                  "evidence": [
+                    "Estructura reticulada vertical apoyada en los vanos de la fachada."
+                  ],
+                  "visible_location": "Fachada interior del patio",
+                  "limitations": [
+                    "Baja definición para asegurar el tipo de estructura."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "slab",
+              "labels": [
+                "Forjados de plantas",
+                "Losas de entrepiso"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Losas de entrepiso",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Se distinguen los forjados horizontales que separan los diferentes niveles."
+                  ],
+                  "visible_location": "Niveles del edificio",
+                  "limitations": [
+                    "Detalles limitados por la perspectiva general."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Forjados de plantas",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Plataformas horizontales que dividen los niveles del edificio."
+                  ],
+                  "visible_location": "Niveles múltiples del edificio en construcción",
+                  "limitations": [
+                    "Detalles constructivos ocultos por la lejanía."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-004",
+                  "label": "Losas de entrepiso",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Se aprecian los niveles horizontales de hormigón que forman los pisos."
+                  ],
+                  "visible_location": "diferentes niveles de la edificación",
+                  "limitations": [
+                    "Falta de detalle en los acabados."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "wall",
+              "labels": [
+                "muros de concreto y vanos de aberturas"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-001",
+                  "label": "muros de concreto y vanos de aberturas",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Estructura portante de varios niveles con aperturas para puertas y ventanas"
+                  ],
+                  "visible_location": "cuerpo central y lateral del edificio",
+                  "limitations": [
+                    "La iluminación irregular afecta la visibilidad de los acabados."
+                  ]
+                }
+              ]
+            }
+          ],
+          "visible_materials": [
+            {
+              "category": "blocks",
+              "labels": [
+                "Bloques o piezas apiladas",
+                "Bloques o piezas de mampostería",
+                "bloques o unidades de mampostería"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-001",
+                  "label": "bloques o unidades de mampostería",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Pilas organizadas de bloques grises en la zona inferior derecha"
+                  ],
+                  "visible_location": "suelo del nivel inferior derecho",
+                  "limitations": [
+                    "Resolución insuficiente para distinguir el tipo exacto de material."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Bloques o piezas de mampostería",
+                  "certainty": "possible",
+                  "evidence": [
+                    "Se observan pilas de elementos rectangulares apilados en la planta baja."
+                  ],
+                  "visible_location": "Planta baja",
+                  "limitations": [
+                    "Identificación incierta debido al ángulo y distancia."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-004",
+                  "label": "Bloques o piezas apiladas",
+                  "certainty": "possible",
+                  "evidence": [
+                    "Se aprecian pilas de elementos rectangulares en la planta baja."
+                  ],
+                  "visible_location": "patio central inferior",
+                  "limitations": [
+                    "Resolución baja que impide distinguir el material exacto."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "concrete",
+              "labels": [
+                "Hormigón en muros y estructura",
+                "Hormigón estructural"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Hormigón estructural",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Presente en las columnas, losas y muros visibles del edificio."
+                  ],
+                  "visible_location": "Estructura general",
+                  "limitations": [
+                    "No se aprecian texturas finas por la distancia."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Hormigón en muros y estructura",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Superficies grises de paramentos verticales y forjados."
+                  ],
+                  "visible_location": "Muros perimetrales y elementos portantes",
+                  "limitations": [
+                    "Acabados homogéneos sin distinguir detalles de textura."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-004",
+                  "label": "Hormigón estructural",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Superficies grises en muros, columnas y losas de los pisos."
+                  ],
+                  "visible_location": "estructura general del edificio",
+                  "limitations": [
+                    "No es posible determinar la resistencia o tipo exacto de mezcla."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "metal_profiles",
+              "labels": [
+                "Perfiles metálicos",
+                "Perfiles metálicos en cubierta",
+                "perfiles metálicos largos"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-001",
+                  "label": "perfiles metálicos largos",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Pilas de barras o perfiles alargados en la zona inferior izquierda"
+                  ],
+                  "visible_location": "suelo del nivel inferior izquierdo",
+                  "limitations": [
+                    "Detalle limitado por la distancia de la toma."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-002",
+                  "label": "Perfiles metálicos",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Utilizados en la estructura del techo y en los andamios aparentes."
+                  ],
+                  "visible_location": "Techo y zonas de fachada",
+                  "limitations": [
+                    "Imposible determinar aleación o estado de conservación exacto."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Perfiles metálicos en cubierta",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Barras y perfiles que componen la estructura superior."
+                  ],
+                  "visible_location": "Cubierta",
+                  "limitations": [
+                    "Distancia elevada impide ver dimensiones exactas."
+                  ]
+                },
+                {
+                  "imagen_id": "foto-004",
+                  "label": "Perfiles metálicos",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Estructura reticulada metálica en la cubierta y elementos acumulados abajo."
+                  ],
+                  "visible_location": "techo y zona inferior izquierda",
+                  "limitations": [
+                    "Detalle limitado por la distancia."
+                  ]
+                }
+              ]
+            },
+            {
+              "category": "other",
+              "labels": [
+                "Materiales acopiados y componentes"
+              ],
+              "evidence": [
+                {
+                  "imagen_id": "foto-003",
+                  "label": "Materiales acopiados y componentes",
+                  "certainty": "observed",
+                  "evidence": [
+                    "Pilas de elementos alargados y bloques en la zona de trabajo inferior."
+                  ],
+                  "visible_location": "Planta baja, zona izquierda y central",
+                  "limitations": [
+                    "No se puede identificar con precisión el material exacto de los acopios."
+                  ]
+                }
+              ]
+            }
+          ],
           "apparent_processes": [],
           "construction_details_coverage": {
-            "status": "not_extracted",
-            "extended_images": 0,
+            "status": "complete",
+            "extended_images": 4,
             "legacy_images": 0
           }
         },
@@ -4406,7 +4866,7 @@
           "Las fotos no determinan avance físico ni cumplimiento.",
           "Un día sin imágenes no demuestra inactividad."
         ],
-        "status": "not_sampled"
+        "status": "analysis_pending"
       },
       "2026-04-19": {
         "schema_version": "1.0",
@@ -17837,6 +18297,358 @@
           "prompt_version": "visual-v7-sample-descriptive",
           "generated_at": "2026-10-12T09:01:57.159269+00:00"
         }
+      },
+      "drive_18zvT9xkBSZNw56Khiqm_NrZTUH4rwCpJ": {
+        "imagen_id": "drive_18zvT9xkBSZNw56Khiqm_NrZTUH4rwCpJ",
+        "name": "IMG_CAM_01_20260418_065959.jpg",
+        "reference_date": "2026-04-18",
+        "reference_datetime": "2026-04-18T06:59:59",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "7cf44499b10af5f19eed7c78284307d9305de774c30a149abbdfd40161844cab",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 136.79887083333332,
+            "luminance_std": 78.58163577728142,
+            "laplacian_variance": 100.26677035924371,
+            "fraction_0_to_5": 0.0,
+            "fraction_250_to_255": 0.08917708333333334,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_18zvT9xkBSZNw56Khiqm_NrZTUH4rwCpJ",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1pMBr0JnmbX2Uo1TG8qO0XRRc5i9lrpJN": {
+        "imagen_id": "drive_1pMBr0JnmbX2Uo1TG8qO0XRRc5i9lrpJN",
+        "name": "IMG_CAM_01_20260418_102734.jpg",
+        "reference_date": "2026-04-18",
+        "reference_datetime": "2026-04-18T10:27:34",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "e71daf10e765db008aa4ccc08efd7e8ae07202148f4df53a7723d7d493cda841",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 128.39557083333332,
+            "luminance_std": 58.74939789378681,
+            "laplacian_variance": 113.76873693108696,
+            "fraction_0_to_5": 1.0416666666666667e-06,
+            "fraction_250_to_255": 0.0,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1pMBr0JnmbX2Uo1TG8qO0XRRc5i9lrpJN",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1fqfDJgQ6hdbIMo1NfwHABI1HDO29Dls4": {
+        "imagen_id": "drive_1fqfDJgQ6hdbIMo1NfwHABI1HDO29Dls4",
+        "name": "IMG_CAM_01_20260418_133500.jpg",
+        "reference_date": "2026-04-18",
+        "reference_datetime": "2026-04-18T13:35:00",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "356db3a57956c28635d87993d9fccf57b64af21ad0ae24ec85b8ec3ca8d97112",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 122.82807552083334,
+            "luminance_std": 54.25410168628694,
+            "laplacian_variance": 62.93988936555555,
+            "fraction_0_to_5": 0.0,
+            "fraction_250_to_255": 0.013673958333333333,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1fqfDJgQ6hdbIMo1NfwHABI1HDO29Dls4",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1KT6Rf21StgDcFZJg9ksUXVmnDm7FEdQp": {
+        "imagen_id": "drive_1KT6Rf21StgDcFZJg9ksUXVmnDm7FEdQp",
+        "name": "IMG_CAM_01_20260418_164213.jpg",
+        "reference_date": "2026-04-18",
+        "reference_datetime": "2026-04-18T16:42:13",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "bd58be6f233d8b5e0209fc103ea8cb4bbb4fa2c49623d8295b3eda52e8037a32",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [
+            "probable_blur"
+          ],
+          "metrics": {
+            "mean_luminance": 106.22934791666667,
+            "luminance_std": 72.30697136422224,
+            "laplacian_variance": 33.67276770826389,
+            "fraction_0_to_5": 3.6458333333333333e-06,
+            "fraction_250_to_255": 0.09204322916666667,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1KT6Rf21StgDcFZJg9ksUXVmnDm7FEdQp",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1Crqle9RS3rSm-7VnOXWIdPbN-HUntD2h": {
+        "imagen_id": "drive_1Crqle9RS3rSm-7VnOXWIdPbN-HUntD2h",
+        "name": "IMG_CAM_01_20260417_143002.jpg",
+        "reference_date": "2026-04-17",
+        "reference_datetime": "2026-04-17T14:30:02",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "3708be90a5fd66b7f5a12b26b98008f3abc92ffd7836ed43e7bf635189edad11",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [
+            "probable_blur"
+          ],
+          "metrics": {
+            "mean_luminance": 120.62561510416667,
+            "luminance_std": 54.99251892314328,
+            "laplacian_variance": 36.499383727623425,
+            "fraction_0_to_5": 0.0,
+            "fraction_250_to_255": 0.029419270833333334,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1Crqle9RS3rSm-7VnOXWIdPbN-HUntD2h",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1lTpMamq62DAe4SrTPaXvP3TsaBqW2KCD": {
+        "imagen_id": "drive_1lTpMamq62DAe4SrTPaXvP3TsaBqW2KCD",
+        "name": "IMG_CAM_01_20260421_133303.jpg",
+        "reference_date": "2026-04-21",
+        "reference_datetime": "2026-04-21T13:33:03",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "7874fa0775ca6e3c09385ba3a7e823587550a66efa9fd2d5a6baa661c7cc594c",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 132.76431302083333,
+            "luminance_std": 51.68792305431399,
+            "laplacian_variance": 61.04458229055555,
+            "fraction_0_to_5": 0.0,
+            "fraction_250_to_255": 0.017677604166666666,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1lTpMamq62DAe4SrTPaXvP3TsaBqW2KCD",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1oQkSdFtZl-WfG8xUsOFdaXQ4qS7cqw6x": {
+        "imagen_id": "drive_1oQkSdFtZl-WfG8xUsOFdaXQ4qS7cqw6x",
+        "name": "IMG_CAM_01_20260426_134740.jpg",
+        "reference_date": "2026-04-26",
+        "reference_datetime": "2026-04-26T13:47:40",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "c815bad44800adf866d1dddbe5a6a36189c0d7efeffc5a508a589b7e0de6b72b",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [
+            "probable_blur"
+          ],
+          "metrics": {
+            "mean_luminance": 133.58414114583334,
+            "luminance_std": 60.475612418155066,
+            "laplacian_variance": 58.28770307390517,
+            "fraction_0_to_5": 0.0,
+            "fraction_250_to_255": 0.04175416666666667,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1oQkSdFtZl-WfG8xUsOFdaXQ4qS7cqw6x",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
+      },
+      "drive_1GKEQpXBkrU8ao9rl-9d_iSoTEtu9nxkB": {
+        "imagen_id": "drive_1GKEQpXBkrU8ao9rl-9d_iSoTEtu9nxkB",
+        "name": "IMG_CAM_01_20260430_133653.jpg",
+        "reference_date": "2026-04-30",
+        "reference_datetime": "2026-04-30T13:36:53",
+        "reference_source": "filename",
+        "camera_id": "CAM_01",
+        "source_version": "c2d7fae96680b3788d9f0f2f29c31ca3b109fa3bf2598387dbb4f2fb0d1eb7a9",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [
+            "probable_blur"
+          ],
+          "metrics": {
+            "mean_luminance": 110.4227859375,
+            "luminance_std": 69.5412620804264,
+            "laplacian_variance": 23.160629641230198,
+            "fraction_0_to_5": 5.208333333333334e-07,
+            "fraction_250_to_255": 0.032502604166666664,
+            "width": 1600,
+            "height": 1200
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "selected": true,
+        "privacy_status": "not_reviewed",
+        "media_url": "/media/drive_1GKEQpXBkrU8ao9rl-9d_iSoTEtu9nxkB",
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null
       }
     }
   }

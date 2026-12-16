@@ -11,6 +11,7 @@
   "photos_per_day": 4,
   "camera": "CAM_01",
   "timezone": null,
+  "scene_quality": {"puente-maria-aguilar": {"contrast": 25, "edges": 15}},
   "quality": {
     "blur_variance": 60,
     "min_width": 640,
@@ -43,6 +44,13 @@
     }
   },
   "sampling_hours": null,
+  "period_sampling": {
+    "limoncito": {
+      "CAM_01": {
+        "2026-05": {"day": 6, "month": 8}
+      }
+    }
+  },
   "ingestion": {
     "months": [],
     "photos_per_day": 4,

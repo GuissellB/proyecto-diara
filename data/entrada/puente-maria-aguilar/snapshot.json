@@ -1,0 +1,784 @@
+{
+  "snapshot": {
+    "preview": false,
+    "project": {
+      "proyecto_id": "puente-maria-aguilar",
+      "nombre": "Puente María Aguilar",
+      "source_label": "Muestra revisada: 4 fotografías y 2 comparaciones guardadas. No es una sincronización nueva de Drive.",
+      "generado_en": "2026-12-15T16:29:55.587163+00:00"
+    },
+    "images": {
+      "drive_186YslvnhEwsr_Ki8J7K0UkMGKoTPdfp5": {
+        "imagen_id": "drive_186YslvnhEwsr_Ki8J7K0UkMGKoTPdfp5",
+        "name": "20251022-100306.jpg",
+        "reference_datetime": "2025-10-22T10:03:06",
+        "reference_date": "2025-10-22",
+        "reference_source": "filename",
+        "camera_id": null,
+        "source_version": "fccbfeb27eae04a1cbe2c5a6757fa37e4dc61a79b676b39affe8cfb0dec49699",
+        "source_status": "present",
+        "prepared_sha256": "e36d3a0dcdb01d86900f0e895792ebd81401d2cbaf819a5f35a1ca1adf525cd8",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 112.23329391479493,
+            "luminance_std": 72.71470684586463,
+            "laplacian_variance": 260.4700691221462,
+            "fraction_0_to_5": 0.031104278564453126,
+            "fraction_250_to_255": 0.10430450439453125,
+            "width": 1280,
+            "height": 1024
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "processing": {
+          "status": "prepared"
+        },
+        "duplicate_of": null,
+        "selected": true,
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null,
+        "source_kind": "drive"
+      },
+      "drive_19hDbWFHGfsEzy-NMALyrXzLRMtrK_Kv7": {
+        "imagen_id": "drive_19hDbWFHGfsEzy-NMALyrXzLRMtrK_Kv7",
+        "name": "20251125-100345.jpg",
+        "reference_datetime": "2025-11-25T10:03:45",
+        "reference_date": "2025-11-25",
+        "reference_source": "filename",
+        "camera_id": null,
+        "source_version": "125b8f70d2fccdad2ff173e4b288bb4fc192793c229c95adc7de950b0212b791",
+        "source_status": "present",
+        "prepared_sha256": "cebe86a5498cdbd696dedd8ef751cf0ad68344ad4953d0ce61e8fb0995325cdd",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 102.81426696777343,
+            "luminance_std": 77.44261255960537,
+            "laplacian_variance": 412.81682879365053,
+            "fraction_0_to_5": 0.03799514770507813,
+            "fraction_250_to_255": 0.08278350830078125,
+            "width": 1280,
+            "height": 1024
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "processing": {
+          "status": "prepared"
+        },
+        "duplicate_of": null,
+        "selected": true,
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null,
+        "source_kind": "drive"
+      },
+      "drive_1j8CP-rhuwqOY-Dgcaq37AwW67TpawXBW": {
+        "imagen_id": "drive_1j8CP-rhuwqOY-Dgcaq37AwW67TpawXBW",
+        "name": "20251116-062108.jpg",
+        "reference_datetime": "2025-11-16T06:21:08",
+        "reference_date": "2025-11-16",
+        "reference_source": "filename",
+        "camera_id": null,
+        "source_version": "f5573434afbba029c7a51555a5c035d57e3e72d62cb9921fecadc7dcf199f4d8",
+        "source_status": "present",
+        "prepared_sha256": "8c3a93aa52f59d5c643d465e943f1fb44bb89d8155a64c41353b1cda7d6ba710",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 98.0565071105957,
+            "luminance_std": 81.7216080655762,
+            "laplacian_variance": 244.28191951213176,
+            "fraction_0_to_5": 0.056060791015625,
+            "fraction_250_to_255": 0.12024459838867188,
+            "width": 1280,
+            "height": 1024
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "processing": {
+          "status": "prepared"
+        },
+        "duplicate_of": null,
+        "selected": true,
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null,
+        "source_kind": "drive"
+      },
+      "drive_1dLNKTcF8FQQciS1BX5wcUsS-K39Kgu2v": {
+        "imagen_id": "drive_1dLNKTcF8FQQciS1BX5wcUsS-K39Kgu2v",
+        "name": "20251116-063720.jpg",
+        "reference_datetime": "2025-11-16T06:37:20",
+        "reference_date": "2025-11-16",
+        "reference_source": "filename",
+        "camera_id": null,
+        "source_version": "b63480bab501ba33268118543d2572e2d727abe5161be403c65c0aa8d4509aae",
+        "source_status": "present",
+        "prepared_sha256": "d2699f03bd389cce6aec780648160a6909ba4f0695fdcfea7c6c63b48d5ba43f",
+        "quality": {
+          "status": "approved",
+          "flags": [],
+          "informational_flags": [],
+          "metrics": {
+            "mean_luminance": 100.32471389770508,
+            "luminance_std": 83.13196436037798,
+            "laplacian_variance": 301.4056332514971,
+            "fraction_0_to_5": 0.06311111450195313,
+            "fraction_250_to_255": 0.12098846435546876,
+            "width": 1280,
+            "height": 1024
+          },
+          "version": "calidad-imagen-v1",
+          "measurement_scope": "original_full_before_transform",
+          "darkness_rule_version": "alerta-oscuridad-v1",
+          "exif_datetime_raw": null,
+          "exif_orientation": null,
+          "orientation": {
+            "mode": "fixed",
+            "degrees": 180
+          },
+          "roi": null,
+          "roi_metrics": null,
+          "reasons": [
+            "Sin alertas técnicas bloqueantes; no certifica contenido, privacidad ni utilidad por tarea."
+          ]
+        },
+        "processing": {
+          "status": "prepared"
+        },
+        "duplicate_of": null,
+        "selected": true,
+        "observations": null,
+        "analysis_review": null,
+        "analysis_provenance": null,
+        "source_kind": "drive"
+      }
+    },
+    "comparisons": [
+      {
+        "id": "B1_v4",
+        "project_id": "puente-maria-aguilar",
+        "before": {
+          "imagen_id": "drive_186YslvnhEwsr_Ki8J7K0UkMGKoTPdfp5",
+          "source_version": "fccbfeb27eae04a1cbe2c5a6757fa37e4dc61a79b676b39affe8cfb0dec49699",
+          "prepared_sha256": "e36d3a0dcdb01d86900f0e895792ebd81401d2cbaf819a5f35a1ca1adf525cd8",
+          "date": "2025-10-22T10:03:06"
+        },
+        "after": {
+          "imagen_id": "drive_19hDbWFHGfsEzy-NMALyrXzLRMtrK_Kv7",
+          "source_version": "125b8f70d2fccdad2ff173e4b288bb4fc192793c229c95adc7de950b0212b791",
+          "prepared_sha256": "cebe86a5498cdbd696dedd8ef751cf0ad68344ad4953d0ce61e8fb0995325cdd",
+          "date": "2025-11-25T10:03:45"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "comparacion-v4-fechas-naturales",
+        "prompt_sha256": "976320c6fe976ef652fd5cd0ea8c64e115fd7e6711bef3a6a9c1abc2424e828d",
+        "input_fingerprint": "cbaa1d15723644bfc7370935959694aabe05369909f4e3324713e70eb8decb27",
+        "generation_config": {
+          "temperature": 0,
+          "maxOutputTokens": 3072,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "comparison_status": {
+                "type": "string",
+                "enum": [
+                  "visible_construction_change",
+                  "no_identifiable_construction_change",
+                  "insufficient_comparison"
+                ]
+              },
+              "comparability": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "sufficient",
+                      "limited",
+                      "insufficient"
+                    ]
+                  },
+                  "reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "status",
+                  "reasons"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "changes": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "element": {
+                      "type": "string"
+                    },
+                    "location": {
+                      "type": "string"
+                    },
+                    "before_evidence": {
+                      "type": "string"
+                    },
+                    "after_evidence": {
+                      "type": "string"
+                    },
+                    "interpretation": {
+                      "type": "string",
+                      "enum": [
+                        "compatible_with_construction_progress",
+                        "visual_change_without_confirmed_progress"
+                      ]
+                    },
+                    "certainty": {
+                      "type": "string",
+                      "enum": [
+                        "visible",
+                        "possible"
+                      ]
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "element",
+                    "location",
+                    "before_evidence",
+                    "after_evidence",
+                    "interpretation",
+                    "certainty",
+                    "limitations"
+                  ]
+                }
+              },
+              "unchanged_visible_elements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "non_construction_differences": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "comparison_status",
+              "comparability",
+              "summary",
+              "changes",
+              "unchanged_visible_elements",
+              "non_construction_differences",
+              "limitations"
+            ]
+          },
+          "thinkingConfig": {
+            "thinkingLevel": "minimal"
+          }
+        },
+        "comparison": {
+          "comparison_status": "visible_construction_change",
+          "comparability": {
+            "status": "sufficient",
+            "reasons": [
+              "Ambas imágenes muestran la misma estructura de puente desde un ángulo similar."
+            ]
+          },
+          "summary": "Entre el 22 de octubre de 2025 y el 25 de noviembre de 2025, pasamos de una losa de puente con armadura de acero expuesta y encofrados a una superficie de rodamiento pavimentada con asfalto y barandas metálicas azules instaladas a los costados.",
+          "changes": [
+            {
+              "element": "Losa del puente y superficie",
+              "location": "Tablero principal del puente",
+              "before_evidence": "Se observa la estructura con armadura de acero expuesta sobre la losa y operarios trabajando.",
+              "after_evidence": "Se observa la superficie pavimentada con asfalto liso y señalización vial horizontal.",
+              "interpretation": "compatible_with_construction_progress",
+              "certainty": "visible",
+              "limitations": []
+            },
+            {
+              "element": "Barandas de seguridad",
+              "location": "Bordes laterales del tablero del puente",
+              "before_evidence": "No se aprecian barandas definitivas instaladas, sino bordes abiertos con armadura.",
+              "after_evidence": "Se aprecian barandas metálicas de color azul instaladas a lo largo de ambos bordes del puente.",
+              "interpretation": "compatible_with_construction_progress",
+              "certainty": "visible",
+              "limitations": []
+            }
+          ],
+          "unchanged_visible_elements": [
+            "Estructura principal de los soportes de concreto del puente",
+            "Taludes y vegetación circundante"
+          ],
+          "non_construction_differences": [
+            "Presencia de vehículos y camiones diferentes en la carretera superior",
+            "Cantidad y posición de los operarios y equipos de trabajo",
+            "Iluminación y sombras proyectadas en la escena"
+          ],
+          "limitations": [
+            "Diferencias en la vegetación en primer plano que obstruyen parcialmente la vista inferior en la imagen B"
+          ]
+        },
+        "raw_response": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "{\n  \"comparison_status\": \"visible_construction_change\",\n  \"comparability\": {\n    \"status\": \"sufficient\",\n    \"reasons\": [\n      \"Ambas imágenes muestran la misma estructura de puente desde un ángulo similar.\"\n    ]\n  },\n  \"summary\": \"Entre el 22 de octubre de 2025 y el 25 de noviembre de 2025, pasamos de una losa de puente con armadura de acero expuesta y encofrados a una superficie de rodamiento pavimentada con asfalto y barandas metálicas azules instaladas a los costados.\",\n  \"changes\": [\n    {\n      \"element\": \"Losa del puente y superficie\",\n      \"location\": \"Tablero principal del puente\",\n      \"before_evidence\": \"Se observa la estructura con armadura de acero expuesta sobre la losa y operarios trabajando.\",\n      \"after_evidence\": \"Se observa la superficie pavimentada con asfalto liso y señalización vial horizontal.\",\n      \"interpretation\": \"compatible_with_construction_progress\",\n      \"certainty\": \"visible\",\n      \"limitations\": []\n    },\n    {\n      \"element\": \"Barandas de seguridad\",\n      \"location\": \"Bordes laterales del tablero del puente\",\n      \"before_evidence\": \"No se aprecian barandas definitivas instaladas, sino bordes abiertos con armadura.\",\n      \"after_evidence\": \"Se aprecian barandas metálicas de color azul instaladas a lo largo de ambos bordes del puente.\",\n      \"interpretation\": \"compatible_with_construction_progress\",\n      \"certainty\": \"visible\",\n      \"limitations\": []\n    }\n  ],\n  \"unchanged_visible_elements\": [\n    \"Estructura principal de los soportes de concreto del puente\",\n    \"Taludes y vegetación circundante\"\n  ],\n  \"non_construction_differences\": [\n    \"Presencia de vehículos y camiones diferentes en la carretera superior\",\n    \"Cantidad y posición de los operarios y equipos de trabajo\",\n    \"Iluminación y sombras proyectadas en la escena\"\n  ],\n  \"limitations\": [\n    \"Diferencias en la vegetación en primer plano que obstruyen parcialmente la vista inferior en la imagen B\"\n  ]\n}",
+                    "thoughtSignature": "EqMBCqABAVjVB3txCP7xHNWKqnHGR3H8RiIKoRVuRbpBuZb1zlQIn6zvphJ2vUuEXPRRb/y1AfgIYOX0Woi8OF3q5gKDyacYOlaoff9LRdnfSpTVkkoYjzCDmhnWIeqgfm5OzrPjJbs4sF25rpP4nNYRnjZA+VVXR+u782Gdl+HPu43iEjUfkFRjIhh2CYvQjCQ51SKagzceYr9CcQ72NaSjjhDdjQ=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 3135,
+            "candidatesTokenCount": 522,
+            "totalTokenCount": 3657,
+            "promptTokensDetails": [
+              {
+                "modality": "IMAGE",
+                "tokenCount": 2146
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 989
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "53kha6L5AYujo_UPiJ2J4Ak"
+        },
+        "response_text": "{\n  \"comparison_status\": \"visible_construction_change\",\n  \"comparability\": {\n    \"status\": \"sufficient\",\n    \"reasons\": [\n      \"Ambas imágenes muestran la misma estructura de puente desde un ángulo similar.\"\n    ]\n  },\n  \"summary\": \"Entre el 22 de octubre de 2025 y el 25 de noviembre de 2025, pasamos de una losa de puente con armadura de acero expuesta y encofrados a una superficie de rodamiento pavimentada con asfalto y barandas metálicas azules instaladas a los costados.\",\n  \"changes\": [\n    {\n      \"element\": \"Losa del puente y superficie\",\n      \"location\": \"Tablero principal del puente\",\n      \"before_evidence\": \"Se observa la estructura con armadura de acero expuesta sobre la losa y operarios trabajando.\",\n      \"after_evidence\": \"Se observa la superficie pavimentada con asfalto liso y señalización vial horizontal.\",\n      \"interpretation\": \"compatible_with_construction_progress\",\n      \"certainty\": \"visible\",\n      \"limitations\": []\n    },\n    {\n      \"element\": \"Barandas de seguridad\",\n      \"location\": \"Bordes laterales del tablero del puente\",\n      \"before_evidence\": \"No se aprecian barandas definitivas instaladas, sino bordes abiertos con armadura.\",\n      \"after_evidence\": \"Se aprecian barandas metálicas de color azul instaladas a lo largo de ambos bordes del puente.\",\n      \"interpretation\": \"compatible_with_construction_progress\",\n      \"certainty\": \"visible\",\n      \"limitations\": []\n    }\n  ],\n  \"unchanged_visible_elements\": [\n    \"Estructura principal de los soportes de concreto del puente\",\n    \"Taludes y vegetación circundante\"\n  ],\n  \"non_construction_differences\": [\n    \"Presencia de vehículos y camiones diferentes en la carretera superior\",\n    \"Cantidad y posición de los operarios y equipos de trabajo\",\n    \"Iluminación y sombras proyectadas en la escena\"\n  ],\n  \"limitations\": [\n    \"Diferencias en la vegetación en primer plano que obstruyen parcialmente la vista inferior en la imagen B\"\n  ]\n}",
+        "usage_metadata": {
+          "promptTokenCount": 3135,
+          "candidatesTokenCount": 522,
+          "totalTokenCount": 3657,
+          "promptTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 2146
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 989
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "request_count": 13,
+        "previous_attempts": [
+          {
+            "number": 1,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:26:04.456669+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 2.218,
+            "usage_metadata": null
+          },
+          {
+            "number": 2,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:26:26.742057+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 3.234,
+            "usage_metadata": null
+          },
+          {
+            "number": 3,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:26:50.033468+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 2.031,
+            "usage_metadata": null
+          },
+          {
+            "number": 4,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:27:12.139408+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 1.906,
+            "usage_metadata": null
+          },
+          {
+            "number": 5,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:27:34.112784+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 2.281,
+            "usage_metadata": null
+          },
+          {
+            "number": 6,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:27:56.524037+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 2.359,
+            "usage_metadata": null
+          },
+          {
+            "number": 7,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:28:18.966025+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 2.625,
+            "usage_metadata": null
+          },
+          {
+            "number": 8,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:28:41.659248+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 3.375,
+            "usage_metadata": null
+          },
+          {
+            "number": 9,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:29:05.103750+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 3.078,
+            "usage_metadata": null
+          },
+          {
+            "number": 10,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:29:28.268306+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 2.75,
+            "usage_metadata": null
+          },
+          {
+            "number": 11,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:29:51.103559+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 1.781,
+            "usage_metadata": null
+          },
+          {
+            "number": 12,
+            "status": "http_error",
+            "started_at": "2026-12-15T17:30:12.964050+00:00",
+            "http_status": 503,
+            "error_message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+            "elapsed_seconds": 1.781,
+            "usage_metadata": null
+          }
+        ],
+        "elapsed_seconds": 8.812,
+        "review_status": "pending"
+      },
+      {
+        "id": "B3_v4",
+        "project_id": "puente-maria-aguilar",
+        "before": {
+          "imagen_id": "drive_1j8CP-rhuwqOY-Dgcaq37AwW67TpawXBW",
+          "source_version": "f5573434afbba029c7a51555a5c035d57e3e72d62cb9921fecadc7dcf199f4d8",
+          "prepared_sha256": "8c3a93aa52f59d5c643d465e943f1fb44bb89d8155a64c41353b1cda7d6ba710",
+          "date": "2025-11-16T06:21:08"
+        },
+        "after": {
+          "imagen_id": "drive_1dLNKTcF8FQQciS1BX5wcUsS-K39Kgu2v",
+          "source_version": "b63480bab501ba33268118543d2572e2d727abe5161be403c65c0aa8d4509aae",
+          "prepared_sha256": "d2699f03bd389cce6aec780648160a6909ba4f0695fdcfea7c6c63b48d5ba43f",
+          "date": "2025-11-16T06:37:20"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "comparacion-v4-fechas-naturales",
+        "prompt_sha256": "976320c6fe976ef652fd5cd0ea8c64e115fd7e6711bef3a6a9c1abc2424e828d",
+        "input_fingerprint": "b82c6eacb5832834a29804bb729d3beced216f47a09797f5cb38b3c2cfa181a8",
+        "generation_config": {
+          "temperature": 0,
+          "maxOutputTokens": 3072,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "comparison_status": {
+                "type": "string",
+                "enum": [
+                  "visible_construction_change",
+                  "no_identifiable_construction_change",
+                  "insufficient_comparison"
+                ]
+              },
+              "comparability": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "sufficient",
+                      "limited",
+                      "insufficient"
+                    ]
+                  },
+                  "reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "status",
+                  "reasons"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "changes": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "element": {
+                      "type": "string"
+                    },
+                    "location": {
+                      "type": "string"
+                    },
+                    "before_evidence": {
+                      "type": "string"
+                    },
+                    "after_evidence": {
+                      "type": "string"
+                    },
+                    "interpretation": {
+                      "type": "string",
+                      "enum": [
+                        "compatible_with_construction_progress",
+                        "visual_change_without_confirmed_progress"
+                      ]
+                    },
+                    "certainty": {
+                      "type": "string",
+                      "enum": [
+                        "visible",
+                        "possible"
+                      ]
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "element",
+                    "location",
+                    "before_evidence",
+                    "after_evidence",
+                    "interpretation",
+                    "certainty",
+                    "limitations"
+                  ]
+                }
+              },
+              "unchanged_visible_elements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "non_construction_differences": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "comparison_status",
+              "comparability",
+              "summary",
+              "changes",
+              "unchanged_visible_elements",
+              "non_construction_differences",
+              "limitations"
+            ]
+          },
+          "thinkingConfig": {
+            "thinkingLevel": "minimal"
+          }
+        },
+        "comparison": {
+          "comparison_status": "no_identifiable_construction_change",
+          "comparability": {
+            "status": "sufficient",
+            "reasons": []
+          },
+          "summary": "El 16 de noviembre de 2025, entre las 6:21 a. m. y las 6:37 a. m., los elementos estructurales del puente, la baranda azul, las lonas negras y la señalización horizontal mantienen una apariencia similar, sin identificarse cambios constructivos claros.",
+          "changes": [],
+          "unchanged_visible_elements": [
+            "Tablero y estructura del puente",
+            "Baranda metálica de color azul",
+            "Lonas protectoras negras en los laterales y estribos",
+            "Señalización horizontal sobre el pavimento"
+          ],
+          "non_construction_differences": [
+            "Presencia de un vehículo en circulación sobre la vía superior al fondo en la imagen B que no aparece en la A",
+            "Ligeras variaciones en la iluminación y las sombras debidas al avance del tiempo entre capturas"
+          ],
+          "limitations": []
+        },
+        "raw_response": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "{\n  \"comparison_status\": \"no_identifiable_construction_change\",\n  \"comparability\": {\n    \"status\": \"sufficient\",\n    \"reasons\": []\n  },\n  \"summary\": \"El 16 de noviembre de 2025, entre las 6:21 a. m. y las 6:37 a. m., los elementos estructurales del puente, la baranda azul, las lonas negras y la señalización horizontal mantienen una apariencia similar, sin identificarse cambios constructivos claros.\",\n  \"changes\": [],\n  \"unchanged_visible_elements\": [\n    \"Tablero y estructura del puente\",\n    \"Baranda metálica de color azul\",\n    \"Lonas protectoras negras en los laterales y estribos\",\n    \"Señalización horizontal sobre el pavimento\"\n  ],\n  \"non_construction_differences\": [\n    \"Presencia de un vehículo en circulación sobre la vía superior al fondo en la imagen B que no aparece en la A\",\n    \"Ligeras variaciones en la iluminación y las sombras debidas al avance del tiempo entre capturas\"\n  ],\n  \"limitations\": []\n}",
+                    "thoughtSignature": "EqMBCqABAVjVB3vEtyMJhf7uaAfucrOoqfx+m78x+ooA5tZ+Gs83x2zNPnm8tYAQW3LStLB7Y5nafY1gy4NcyubWW5tQ11vqM/d3DWVjKoEC0XViuplBM5Qn3bFVVwxDYaqC/fLOGnBIKSi4Gw7xOsVDm9vX9GCkPaqW/Y4cNlImX8/eKKFj8vt3Z+VyW468n/YBq4Y884hef791O8h/V68DEUnXpQ=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 3135,
+            "candidatesTokenCount": 260,
+            "totalTokenCount": 3395,
+            "promptTokensDetails": [
+              {
+                "modality": "IMAGE",
+                "tokenCount": 2146
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 989
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "L3gha6qTCNO_uMYPhNnskQY"
+        },
+        "response_text": "{\n  \"comparison_status\": \"no_identifiable_construction_change\",\n  \"comparability\": {\n    \"status\": \"sufficient\",\n    \"reasons\": []\n  },\n  \"summary\": \"El 16 de noviembre de 2025, entre las 6:21 a. m. y las 6:37 a. m., los elementos estructurales del puente, la baranda azul, las lonas negras y la señalización horizontal mantienen una apariencia similar, sin identificarse cambios constructivos claros.\",\n  \"changes\": [],\n  \"unchanged_visible_elements\": [\n    \"Tablero y estructura del puente\",\n    \"Baranda metálica de color azul\",\n    \"Lonas protectoras negras en los laterales y estribos\",\n    \"Señalización horizontal sobre el pavimento\"\n  ],\n  \"non_construction_differences\": [\n    \"Presencia de un vehículo en circulación sobre la vía superior al fondo en la imagen B que no aparece en la A\",\n    \"Ligeras variaciones en la iluminación y las sombras debidas al avance del tiempo entre capturas\"\n  ],\n  \"limitations\": []\n}",
+        "usage_metadata": {
+          "promptTokenCount": 3135,
+          "candidatesTokenCount": 260,
+          "totalTokenCount": 3395,
+          "promptTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 2146
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 989
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "request_count": 1,
+        "previous_attempts": [],
+        "elapsed_seconds": 2.719,
+        "review_status": "pending"
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ from backend.dataset import load_prepared, prepared_media, prepared_paths
 from backend.storage import ROOT, now, read, validate, write
 from pipeline.preparation import prepare, review
 from pipeline.process import run
-from pipeline.quality_core import evaluate, orientation
+from pipeline.quality_core import evaluate
 
 
 def image_bytes(color, exif_orientation=None):
@@ -230,8 +230,11 @@ class QualityFlowTests(unittest.TestCase):
             serve.assert_called_once_with(18765,False)
         self.assertTrue((self.root/'data/reporte_limpieza.html').is_file())
         report=(self.root/'data/reporte_limpieza.html').read_text(encoding='utf-8')
-        self.assertIn('E02 · continúa',report)
-        self.assertIn('E11 · revisar',report)
+        self.assertNotIn('Referencia histórica', report)
+        self.assertNotIn('María Aguilar', report)
+        self.assertIn('Prueba de encuadre con OpenCV', report)
+        self.assertIn('Calidad de la imagen original', report)
+        self.assertIn('Ejemplos del proyecto', report)
         self.assertEqual(prepare(self.root)[1]['reused'],3)
 
     def test_photos_without_observations_enter_gallery_and_alerts_stay_out(self):

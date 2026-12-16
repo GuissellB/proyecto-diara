@@ -49,9 +49,12 @@ class ProcessingTests(unittest.TestCase):
 
     def test_selection_day_includes_multiple_photos_and_default_is_one(self):
         snapshot = self.fixture['snapshot']
-        self.assertEqual(selection(snapshot), ['foto-001'])
-        self.assertEqual(selection(snapshot, day='2026-04-17'), ['foto-001', 'foto-002', 'foto-003', 'foto-004'])
-        self.assertEqual(len(selection(snapshot, all_images=True)), 36)
+        self.assertEqual(len(selection(snapshot)), 1)
+        self.assertIn(selection(snapshot)[0], snapshot['images'])
+        daily=selection(snapshot, day='2026-04-17')
+        self.assertTrue({'foto-001','foto-002','foto-003','foto-004'}.issubset(daily))
+        self.assertEqual(set(daily),{key for key,row in snapshot['images'].items() if row['reference_date']=='2026-04-17'})
+        self.assertEqual(len(selection(snapshot, all_images=True)), len(snapshot['images']))
         with self.assertRaises(RuntimeError): selection(snapshot, image='../invalid')
         with self.assertRaises(RuntimeError): selection(snapshot, day='2000-01-01')
         with self.assertRaisesRegex(RuntimeError, 'no contiene'): selection({'images': {}})

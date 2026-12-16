@@ -1,177 +1,272 @@
-let snapshot;
-const unreadable = (i) =>
-  i.quality.flags.includes("read_or_decode_error") ||
-  i.processing?.status === "invalid_file";
-const emptyFile = (i) => unreadable(i) && i.source_file?.size_bytes === 0;
-const initialFilter = new URLSearchParams(location.search).get("filter");
-if (["selected", "alerts", "blur", "unflagged", "all"].includes(initialFilter))
-  document.getElementById("filter").value = initialFilter;
-async function load() {
-  if (location.protocol === "file:") {
-    document.getElementById("review-status").textContent =
-      "Abre INICIAR_DIARA.cmd y visita http://127.0.0.1:8765/review para consultar las fotografías.";
-    return;
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const query = new URLSearchParams();
+for (const key of ["project", "source"]) if (params.has(key)) query.set(key, params.get(key));
+const drive = query.get("source") === "drive";
+const url = "/api/review?" + query;
+$("report").href = $("full-report").href = "/calidad?" + query;
+$("back").href = "./index.html?" + query;
+const groups = {
+  change: "Cambio de encuadre", ceiling: "Cielo raso", outside: "Fuera de obra",
+  detail: "Poco detalle", light: "Poca luz", odd: "Vista sin reconocer",
+  jpeg: "JPEG incompleto", empty: "Archivo vacío", missing: "Sin vista previa", other: "Otras alertas",
+  valid: "Válidas", invalid: "No válidas", selected: "Candidatas seleccionadas",
+  blur: "Señal de baja nitidez", unflagged: "Sin señal de desenfoque", ready: "En galería",
+};
+let data, rows, filtered, selectable, current, action, batch;
+const selected = new Set();
+const chunkSize = 24;
+let rendered = 0;
+const initial = params.get("filter");
+let tab = params.get("tab")==="done" ? "done" : ["selected","blur","unflagged","all"].includes(initial) ? "all" : "alerts";
+const text = (id,value) => { $(id).textContent = value; };
+const format = (r,full=false) => {
+  if (!r.date) return "Fecha pendiente";
+  const d = new Date(r.date.slice(0,19));
+  if (isNaN(d)) return r.date;
+  return d.toLocaleDateString("es-CR",{day:"numeric",month:"short",...(full?{year:"numeric"}:{})})+
+    (r.date.includes("T") ? " · "+r.date.slice(11,16) : "");
+};
+function category(r) {
+  const flags = r.quality.flags || [];
+  if (flags.includes("scene_out_of_scope")) {
+    return /cielo raso|techo (interior|de interior)|paneles (blancos|de techo)/i.test(r.quality.scene_review?.reason || "") ? "ceiling":"outside";
   }
-  try {
-    const drive =
-      new URLSearchParams(location.search).get("source") === "drive";
-    const response = await fetch(
-      "/api/snapshot?preview=1" + (drive ? "&source=drive" : ""),
-    );
-    if (!response.ok) throw Error("Error de carga");
-    snapshot = await response.json();
-    render();
-  } catch (e) {
-    document.getElementById("review-status").textContent = e.message;
-  }
+  if (r.hint.group) return r.hint.group;
+  if (flags.includes("scene_low_detail")) return "detail";
+  if (flags.includes("probable_severe_darkness")) return "light";
+  if (r.quality.status==="review") return r.url ? "other":"missing";
+  return "";
 }
-function render() {
-  const all = Object.values(snapshot.images),
-    filter = document.getElementById("filter").value;
-  const hasBlur = (i) =>
-    [...i.quality.flags, ...(i.quality.informational_flags || [])].includes(
-      "probable_blur",
-    );
-  const needsReview = (i) =>
-    snapshot.quality_queues
-      ? snapshot.quality_queues.images.includes(i.imagen_id)
-      : i.quality.status === "review" &&
-        (!i.source_status || i.source_status === "present") &&
-        (i.processing
-          ? ["quality_review", "invalid_file"].includes(i.processing.status)
-          : !i.quality.flags.some((f) =>
-              ["not_evaluated", "preparation_required"].includes(f),
-            ));
-  const images = all.filter(
-    (i) =>
-      filter === "all" ||
-      (filter === "alerts" && needsReview(i)) ||
-      (i.selected &&
-        (filter === "selected" ||
-          (filter === "blur" && hasBlur(i)) ||
-          (filter === "unflagged" && !hasBlur(i)))),
-  );
-  const alerts = all.filter(needsReview),
-    recovery = alerts.filter(unreadable).length;
-  document.getElementById("review-status").textContent =
-    `${all.length} registros · ${alerts.length - recovery} fotos para revisión visual · ${recovery} archivos para recuperar o reenviar · ${images.length} registros mostrados. Los originales se conservan.`;
-  const host = document.getElementById("review-grid");
-  host.replaceChildren();
-  images.forEach((i) => {
-    const card = document.createElement("article");
-    card.className = "review-item";
-    const h = document.createElement("h2");
-    h.textContent = i.name;
-    const info = document.createElement("p");
-    info.textContent =
-      (i.reference_datetime || i.reference_date || "Fecha pendiente").replace(
-        "T",
-        " · ",
-      ) + " · Fecha de referencia";
-    card.append(h, info);
-    if (i.media_url) {
-      const img = document.createElement("img");
-      img.src = i.media_url;
-      img.alt = "Fotografía para revisión: " + i.name;
-      img.loading = "lazy";
-      card.append(img);
+function scope(t) {
+  return rows.filter(r=>t==="all" || (t==="done" ? r.done : !r.done && r.group));
+}
+function matches(r,key) {
+  const blur=[...(r.quality.flags||[]),...(r.quality.informational_flags||[])].includes("probable_blur");
+  if (key==="blur"||key==="unflagged") return r.selected && blur===(key==="blur");
+  if (key==="ready"||key==="selected") return r[key];
+  return !key || r.group===key || r.category===key;
+}
+function options(prefer="",keep=false) {
+  for (const b of document.querySelectorAll("[data-tab]")) {
+    b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
+    b.querySelector("span").textContent=scope(b.dataset.tab).length.toLocaleString("es-CR");
+  }
+  const list=scope(tab);
+  const menu=$("filter");
+  menu.replaceChildren(new Option(tab==="alerts"?"Todas las alertas":tab==="done"?"Todas las decisiones":"Todas las fotos",""));
+  for(const [key,name] of Object.entries(groups)){
+    if(tab!=="all" && ["selected","blur","unflagged","ready"].includes(key)) continue;
+    const n=list.filter(r=>matches(r,key)).length;
+    if(n) menu.add(new Option(name+" ("+n+")",key));
+  }
+  if (prefer && groups[prefer] && ![...menu.options].some(o=>o.value===prefer)) {
+    menu.add(new Option(groups[prefer]+" (0)",prefer));
+  }
+  menu.value=prefer;
+  if(menu.selectedIndex<0) menu.selectedIndex=0;
+  const previous=$("month").value;
+  $("month").replaceChildren(new Option("Todos los meses",""));
+  const dates=list.filter(r=>matches(r,menu.value)).map(r=>r.date?.slice(0,7)).filter(Boolean);
+  if(keep && previous) dates.push(previous);
+  for(const value of [...new Set(dates)].sort()){
+    const d=new Date(value+"-01T12:00");
+    $("month").add(new Option(d.toLocaleDateString("es-CR",{month:"long",year:"numeric"}),value));
+  }
+  $("month").value=dates.includes(previous)?previous:"";
+}
+function showList(){
+  selected.clear();
+  filtered=scope(tab).filter(r=>matches(r,$("filter").value)&&(!r.date? !$("month").value:r.date.startsWith($("month").value)));
+  if(tab==="alerts") {
+    const order=Object.keys(groups);
+    filtered.sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group) || Number(!a.url)-Number(!b.url));
+  }
+  selectable=filtered.filter(r=>r.token);
+  rendered=0;
+  $("review-grid").replaceChildren();
+  observer?.disconnect();
+  text("list-title",groups[$("filter").value]||({alerts:"Fotos por revisar",done:"Decisiones guardadas",all:"Todas las fotografías"})[tab]);
+  text("count",filtered.length+" fotos");
+  $("empty").hidden=!!filtered.length;
+  document.querySelector(".q-panels").hidden=!filtered.length;
+  text("empty",tab==="done"?"Todavía no hay decisiones guardadas.":"No hay fotos para este filtro.");
+  focusPhoto(0);
+  if (filtered.length) observer?.observe($("more"));
+}
+const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)) appendPhotos();
+},{rootMargin:"0px 0px 480px"}) : null;
+function appendPhotos(){
+  if(rendered>=filtered.length) return;
+  const part=document.createDocumentFragment();
+  const end=Math.min(rendered+chunkSize,filtered.length);
+  for(let index=rendered;index<end;index++){
+    const r=filtered[index];
+    const tile=document.createElement("div");
+    tile.className="q-tile";
+    const b=document.createElement("button");
+    b.setAttribute("aria-current",String(r===current));
+    b.setAttribute("aria-label",format(r,true)+" · "+(groups[r.group]||"Fotografía"));
+    b.onclick=()=>{
+      focusPhoto(index);
+      if(matchMedia("(max-width:810px)").matches) $("preview").scrollIntoView({block:"start"});
+    };
+    if(r.url){
+      const img=new Image(); img.src=r.url;img.alt="";img.loading="lazy";b.append(img);
     } else {
-      const p = document.createElement("p");
-      p.textContent = emptyFile(i)
-        ? "Sin fotografía disponible: el archivo tiene 0 bytes. No hay contenido para generar una vista previa aquí ni en Drive."
-        : unreadable(i)
-          ? "El archivo se recibió, pero no contiene una imagen que el programa pueda abrir. No hay una vista previa disponible."
-          : "Contenido pendiente de preparación.";
-      card.append(p);
+      const note=document.createElement("em");note.textContent=r.group==="empty"?"Archivo vacío":"Sin vista previa";b.append(note);
     }
-    const label = document.createElement("p");
-    label.className = "badge";
-    label.textContent =
-      i.source_status && i.source_status !== "present"
-        ? "Fuente no confirmada en el último inventario"
-        : i.processing?.status === "source_error"
-          ? "Error técnico de preparación; no es un rechazo de la foto"
-          : i.quality.status === "approved"
-            ? "Sin bloqueos de calidad; no certifica contenido ni privacidad"
-            : i.quality.status === "rejected"
-              ? "Excluida del análisis por revisión"
-              : emptyFile(i)
-                ? "Archivo vacío (0 bytes) · requiere recuperación o reenvío"
-                : unreadable(i)
-                  ? "Archivo ilegible · requiere recuperación"
-                  : i.quality.flags.includes("probable_severe_darkness")
-                    ? "Alerta de oscuridad: revisar utilidad"
-                    : i.quality.flags.includes("not_evaluated") ||
-                        i.quality.flags.includes("preparation_required")
-                      ? "Preparación pendiente"
-                      : "Revisión de calidad pendiente";
-    card.append(label);
-    if (unreadable(i)) {
-      const action = document.createElement("p");
-      action.textContent =
-        "Recupera una copia válida de la cámara o de un respaldo y reemplaza este archivo en la carpeta de origen. La siguiente actualización detectará su nueva versión. No se puede resolver aprobándolo como una foto útil.";
-      card.append(action);
+    const cap=document.createElement("span");cap.textContent=format(r);b.append(cap);
+    tile.append(b);
+    if(r.token){
+      const pick=document.createElement("input");
+      pick.type="checkbox";pick.checked=selected.has(r);pick.setAttribute("aria-label","Seleccionar "+format(r,true));
+      pick.onchange=()=>toggle(r,pick.checked);tile.append(pick);
     }
-    const origin = unreadable(i) ? i.source_file?.folder_url : i.source_uri;
-    if (origin?.startsWith("https://drive.google.com/")) {
-      const original = document.createElement("a");
-      original.href = origin;
-      original.target = "_blank";
-      original.rel = "noopener noreferrer";
-      original.textContent = unreadable(i)
-        ? "Abrir carpeta de origen en Drive"
-        : "Abrir original en Drive";
-      card.append(original);
-    }
-    if (hasBlur(i)) {
-      const note = document.createElement("p");
-      note.className = "muted";
-      note.textContent =
-        "Señal automática de nitidez sin calibrar. No confirma que la foto sea borrosa ni la descarta.";
-      card.append(note);
-    }
-    if (i.quality.metrics) {
-      const metric = document.createElement("p");
-      metric.className = "muted";
-      metric.textContent = `Medida de nitidez: ${i.quality.metrics.laplacian_variance}. Un valor menor puede indicar menos detalle; no es un porcentaje ni determina por sí solo si sirve.`;
-      card.append(metric);
-    }
-    if (i.observations) {
-      const title = document.createElement("h3");
-      title.textContent =
-        "Resumen de IA · " +
-        (i.analysis_review?.status === "approved"
-          ? "aprobado"
-          : "pendiente de revisión");
-      const paragraph = document.createElement("p");
-      paragraph.textContent = i.observations.description;
-      card.append(title, paragraph);
-    } else if (i.selected) {
-      const pending = document.createElement("p");
-      pending.textContent = "Sin resultado válido disponible para esta foto.";
-      card.append(pending);
-    }
-    const details = document.createElement("details"),
-      summary = document.createElement("summary"),
-      pre = document.createElement("pre");
-    summary.textContent = "Ver datos técnicos";
-    pre.textContent = JSON.stringify(
-      {
-        imagen_id: i.imagen_id,
-        source_status: i.source_status,
-        processing: i.processing,
-        quality: i.quality,
-        duplicate_of: i.duplicate_of,
-        selection_reason: i.selection_reason,
-        observations: i.observations,
-      },
-      null,
-      2,
-    );
-    details.append(summary, pre);
-    card.append(details);
-    host.append(card);
-  });
+    part.append(tile);
+  }
+  $("review-grid").append(part);
+  rendered=end;
+  text("progress",rendered+" de "+filtered.length+" fotos");
+  $("load-more").hidden=rendered===filtered.length;
+  if(rendered===filtered.length) observer?.disconnect();
+  else if(observer && $("more").getBoundingClientRect().top<innerHeight+480) {
+    requestAnimationFrame(appendPhotos);
+  }
 }
-document.getElementById("filter").onchange = render;
-load();
+$("load-more").onclick=appendPhotos;
+function focusPhoto(index,follow=false){
+  current=filtered[index];
+  if(!current) return;
+  const host=$("review-grid");
+  host.querySelector('[aria-current="true"]')?.setAttribute("aria-current","false");
+  if(index>=rendered) appendPhotos();
+  const tile=host.children[index];
+  tile.querySelector("button").setAttribute("aria-current","true");
+  if(follow && !matchMedia("(max-width:810px)").matches) tile.scrollIntoView({block:"nearest"});
+  $("prev").disabled=index===0;
+  $("next").disabled=index===filtered.length-1;
+  const r=current;
+  text("date",format(r,true));
+  text("state",r.done?groups[r.group]:r.ready?"En galería":"Fuera de galería");
+  $("photo").hidden=$("zoom").hidden=!r.url;
+  $("unavailable").hidden=!!r.url;
+  if(r.url) $("photo").src=r.url;
+  else $("photo").removeAttribute("src");
+  text("unavailable",r.group==="empty"?"Archivo vacío (0 bytes). Se necesita otra copia.":r.quality.flags?.includes("read_or_decode_error")?"Archivo vacío o ilegible. Se necesita una copia válida.":"No hay una copia local para revisar.");
+  text("reason",groups[r.group] || (r.duplicate?"Fotografía duplicada":"Sin alertas de encuadre"));
+  text("explain",r.done?"Decisión guardada el "+new Date(r.decision.at).toLocaleString("es-CR")+".":(
+    r.quality.scene_review?.reason || r.hint.note || ({
+      light:"Revisa si se distingue el área de trabajo a pesar de la oscuridad.",
+      detail:"Comprueba si el contraste permite identificar la obra.",
+      missing:"Recupera la imagen en su fuente antes de evaluarla."
+    })[r.group] || r.quality.reasons?.[0] || "Comprueba si se distingue el frente de trabajo."));
+  const m=r.quality.metrics || {};
+  $("metrics").replaceChildren();
+  for(const [label,value] of Object.entries({"Resolución":m.width?m.width+" × "+m.height:null,"Luz media":m.mean_luminance,"Contraste":m.luminance_std,"Nitidez":m.laplacian_variance,"Cámara":r.camera})){
+    const item=document.createElement("div"),k=document.createElement("dt"),v=document.createElement("dd");
+    k.textContent=label;v.textContent=typeof value==="number"?value.toFixed(1):value||"—";item.append(k,v);$("metrics").append(item);
+  }
+  text("obs",r.observation||"La nitidez es una medida orientativa, no un porcentaje.");
+  $("origin").hidden=!r.origin?.startsWith("https://drive.google.com/");
+  if(!$("origin").hidden) $("origin").href=r.origin;
+  text("raw",JSON.stringify({archivo:r.name,calidad:r.quality,alerta:r.hint,decisión:r.decision},null,2));
+  buttons();
+}
+function toggle(r,on){ if(on) selected.add(r);else selected.delete(r);buttons(); }
+function buttons(){
+  const total=selectable.length;
+  const n=selected.size;
+  $("pick-all").indeterminate=n>0 && n<total;
+  $("pick-all").checked=total>0 && n===total;
+  $("pick-all").disabled=!total;
+  text("pick-total","Seleccionar todas ("+total+")");
+  $("clear-selection").hidden=!n;
+  const box=$("review-grid").querySelector('[aria-current="true"] + input');
+  if(box) box.checked=selected.has(current);
+  $("pick-current").disabled=!current.token;
+  $("pick-current").checked=selected.has(current);
+  text("selected-count",selected.size?selected.size+" seleccionadas":"");
+  $("valid").disabled=$("invalid").disabled=!n&&!current.token;
+  $("reset").hidden=!(n?[...selected].every(r=>r.done):current.done);
+  text("valid",n>1?"✓ Válidas ("+n+")":"✓ Válida");
+  text("invalid",n>1?"✕ No válidas ("+n+")":"✕ No válida");
+  text("effect",n?"La decisión se aplicará a toda la selección cuando confirmes.":current.token?"La decisión se aplica a esta foto cuando confirmes.":"Sin copia verificable para decidir sobre esta foto.");
+}
+async function load(message="",prefer=initial){
+  const res=await fetch(url);
+  if(!res.ok)throw Error("No se pudo cargar la revisión. Abre la versión actual del servidor local.");
+  data=await res.json();
+  text("back",data.name);
+  rows=data.rows.sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  for(const r of rows){
+    r.category??=category(r);r.done=["valid","invalid"].includes(r.decision.action);
+    r.group=r.done?r.decision.action:r.category;
+  }
+  $("totals").replaceChildren();
+  for(const [key,label] of Object.entries({received:"Registradas",ready:"En galería",review:"En revisión técnica",rejected:"Excluidas",duplicates:"Duplicadas",pending:"Pendientes"})){
+    const div=document.createElement("div"),num=document.createElement("b");
+    num.textContent=data.counts[key]??0;div.append(num,label);$("totals").append(div);
+  }
+  $("loaded").hidden=false;
+  if(!scope(tab).length&&tab==="alerts"&&!message)tab="all";
+  const defaultFilter=!prefer && tab==="alerts" && scope(tab).some(r=>r.group==="change")?"change":"";
+  options(prefer||defaultFilter,!!message);showList();text("review-status",message);
+}
+function ask(which){
+  action=which;batch=selected.size?[...selected]:[current];
+  const n=batch.length,subject=n===1?"esta foto":"estas "+n+" fotos";
+  text("decision-title",({valid:"¿Marcar como válida"+(n>1?"s":""),invalid:"¿Marcar como no válida"+(n>1?"s":""),reset:"¿Deshacer la revisión de"})[action]+" "+subject+"?");
+  const effect=n===1
+    ? {valid:"La foto podrá mostrarse en la galería y usarse en futuras muestras.",invalid:"La foto quedará fuera de la galería y de futuras muestras.",reset:"La foto volverá al estado indicado por los controles automáticos."}
+    : {valid:"Las fotos podrán mostrarse en la galería y usarse en futuras muestras.",invalid:"Las fotos quedarán fuera de la galería y de futuras muestras.",reset:"Las fotos volverán al estado indicado por los controles automáticos."};
+  text("decision-text",data.name+" · "+effect[which]+" Si cambia la muestra, el resumen puede quedar pendiente. Se conservan los originales.");
+  const counts=new Map();
+  for(const r of batch){
+    const label=groups[r.category] || "Sin alerta de encuadre";
+    counts.set(label,1+(counts.get(label)||0));
+  }
+  text("breakdown",n===1?format(batch[0],true):[...counts].map(([name,count])=>name+" ("+count+")").join(" · "));
+  $("sample").replaceChildren(...batch.map(r=>{const img=new Image();img.loading=n===1?"eager":"lazy";img.src=r.url;img.title=img.alt=format(r,true);return img;}));
+  text("save-error","");$("sample").scrollTop=0;$("confirm").showModal();$("cancel").focus();
+}
+$("save").onclick=async()=>{
+  $("cancel").disabled=$("save").disabled=true;
+  try{
+    const result=await fetch(url.split("?")[0],{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({project:data.project,drive,action,items:batch.map(r=>({id:r.id,token:r.token}))})});
+    const response=await result.json();
+    if(!result.ok) throw Error(response.error||"No se guardó la selección.");
+    if(response.saved!==batch.length) throw Error("El total guardado no coincide. Recarga para comprobar las decisiones.");
+    $("confirm").close();
+    const msg=response.saved+(response.saved===1?" foto actualizada.":" fotos actualizadas.");
+    text("review-status",msg+" Actualizando la lista…");
+    await load(msg,$("filter").value);
+  }catch(e){text($("confirm").open?"save-error":"review-status",e.message)}
+  finally{$("cancel").disabled=$("save").disabled=false}
+};
+$("confirm").oncancel=e=>{if($("save").disabled)e.preventDefault()};
+$("cancel").onclick=()=>$("confirm").close();
+for(const key of ["valid","invalid","reset"]) $(key).onclick=()=>ask(key);
+$("pick-current").onchange=e=>toggle(current,e.target.checked);
+function selectAll(on){
+  selected.clear();
+  if(on) for(const r of selectable) selected.add(r);
+  for(const box of $("review-grid").querySelectorAll("input")) box.checked=on;
+  buttons();
+}
+$("pick-all").onchange=e=>selectAll(e.target.checked);
+$("clear-selection").onclick=()=>selectAll(false);
+$("prev").onclick=()=>focusPhoto(filtered.indexOf(current)-1,true);
+$("next").onclick=()=>focusPhoto(filtered.indexOf(current)+1,true);
+$("zoom").onclick=$("photo").onclick=()=>{
+  text("large-date",format(current,true));$("large").querySelector("img").src=current.url;$("large").showModal();
+};
+$("close").onclick=()=>$("large").close();
+$("filter").onchange=()=>{options($("filter").value);showList()};
+$("month").onchange=showList;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  tab=b.dataset.tab;$("month").value="";options();showList();
+});
+load().catch(e=>text("review-status",location.protocol==="file:"?"Abre dIAra desde el servidor local para revisar las fotos.":e.message));

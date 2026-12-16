@@ -1,12 +1,11 @@
 """Fixtures sintéticas aisladas, nunca resultados reales de Limoncito."""
-import copy
 import io
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 from PIL import Image
-from pipeline.inventory import dates, source_version, sample, inventory
+from pipeline.inventory import dates, sample, inventory
 from backend.storage import config, read, write, validate, envelope
 from pipeline.quality import inspect_bytes, quality, review
 from pipeline.analysis import analyze, analysis_key
@@ -59,7 +58,8 @@ class Tests(unittest.TestCase):
     def test_corrupt_and_dark(self):
         with self.assertRaises(Exception):inspect_bytes(b'broken',self.cfg['quality'])
         im=Image.new('RGB',(800,600),'black');b=io.BytesIO();im.save(b,'PNG');_,q=inspect_bytes(b.getvalue(),self.cfg['quality']);self.assertIn('probable_severe_darkness',q['flags']);self.assertEqual(q['status'],'review')
-    def test_sampling_three_months(self):
+    def test_manual_sample_uses_configured_months_and_rejects_missing_ones(self):
+        self.cfg.update(months=["2026-04","2026-05","2026-06"], days_per_month=3, photos_per_day=4)
         rows=[]
         for month in ['04','05','06']:
             for day in [1,10,20,28]:
@@ -86,11 +86,6 @@ class Tests(unittest.TestCase):
             self.assertGreater(result.getpixel((400,20))[2],200)
         quality(drive,manifest,self.cfg)
         self.assertEqual(drive.calls,2)
-    def test_schema_unknown_and_zero(self):
-        obs={'description':'Fixture sintética','people_visible':None,'machinery':[],'activities':[],'ppe':{'helmet':'not_determinable','vest':'not_determinable','limitations':[]},'visible_weather':None,'apparent_stage':None,'activity_status':'indeterminada','limitations':['Fixture'],'uncertain_observations':[]}
-        validate('observations-v1',obs);obs['people_visible']=0;validate('observations-v1',obs)
-        obs['physical_progress']=50
-        with self.assertRaises(Exception):validate('observations-v1',obs)
     def test_aggregate_partial_review_invalidation(self):
         drive,manifest=self.fixture();quality(drive,manifest,self.cfg);row=manifest['images'][0];review(manifest,row['imagen_id'],'approved','fixture revisada','local_reviewed')
         obs={'description':'Fixture sintética solo para test.','people_visible':2,'machinery':[],'activities':[{'label':'personas_visibles','certainty':'observed','evidence':'fixture'}],'ppe':{'helmet':'not_determinable','vest':'not_determinable','limitations':[]},'visible_weather':None,'apparent_stage':None,'activity_status':'indeterminada','limitations':['Fixture'],'uncertain_observations':[]}

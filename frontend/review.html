@@ -1,38 +1,106 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Alertas y calidad · dIAra</title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="./review.js" defer></script>
-  </head>
-  <body>
-    <main>
-      <header class="brand">
-        <h1>Alertas y calidad de fotografías</h1>
-        <a href="./index.html">Volver a dIAra</a
-        ><a href="/calidad" target="_blank" rel="noopener"
-          >Reporte de limpieza</a
-        >
-      </header>
-      <p>
-        Las fotos con alertas visuales permiten revisar si todavía son útiles.
-        Un archivo vacío o ilegible necesita recuperarse o reenviarse: no
-        contiene una fotografía que pueda revisarse. Los originales se
-        conservan. Esta pantalla permite consultar las alertas; aún no guarda
-        decisiones.
-      </p>
-      <p id="review-status" role="status">Cargando…</p>
-      <label for="filter">Mostrar</label
-      ><select id="filter">
-        <option value="selected">Candidatas seleccionadas</option>
-        <option value="alerts">Alertas pendientes</option>
-        <option value="blur">Señal de nitidez informativa</option>
-        <option value="unflagged">Sin señal de desenfoque</option>
-        <option value="all">Todo el inventario</option>
-      </select>
-      <div id="review-grid" class="review-grid"></div>
-    </main>
-  </body>
-</html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calidad de fotografías · dIAra</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./review.css">
+  <script src="./theme.js" defer></script>
+  <script src="./review.js" defer></script>
+</head>
+<body class="qc">
+<header id="diara-project-header">
+      <div class="bar">
+        <div>
+          <span class="brand">d<span>IA</span>ra</span
+          ><small>Información ciudadana sobre obras públicas</small>
+        </div>
+        <div class="header-tools">
+          <span class="pill">Prototipo local</span>
+          <div class="theme-control">
+            <button
+              id="theme-toggle"
+              aria-label="Cambiar paleta de colores"
+              aria-expanded="false"
+              aria-controls="theme-options"
+              title="Colores"
+            >
+              ◐
+            </button>
+            <div id="theme-options" class="theme-options" hidden>
+              <p>Paleta de colores</p>
+              <div
+                id="theme-list"
+                role="group"
+                aria-label="Paletas disponibles"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+<main id="quality">
+  <div class="q-title">
+    <div><a id="back" href="./index.html">Volver al proyecto</a> <span aria-hidden="true">›</span> <h1>Calidad de fotografías</h1></div>
+    <a class="q-report" id="report" href="/calidad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h10l4 4v16H5zM14 2v6h5M8 12h8M8 16h6"/></svg> Informe técnico ↗</a>
+  </div>
+  <p id="review-status" role="status">Cargando las fotos del proyecto…</p>
+  <div id="loaded" hidden>
+    <div class="q-toolbar">
+      <div class="q-tabs" role="group" aria-label="Estado de revisión">
+        <button data-tab="alerts">Alertas <span></span></button>
+        <button data-tab="done">Revisadas <span></span></button>
+        <button data-tab="all">Inventario <span></span></button>
+      </div>
+      <div class="q-selects">
+        <select id="filter" aria-label="Filtrar fotografías"></select>
+        <select id="month" aria-label="Filtrar por mes"></select>
+      </div>
+    </div>
+    <div class="q-panels">
+      <section class="q-panel q-queue" aria-label="Fotografías del proyecto">
+        <div class="q-row"><h2 id="list-title">Fotografías</h2><span id="count"></span></div>
+        <div class="q-row q-selectrow">
+          <label><input type="checkbox" id="pick-all"> <span id="pick-total">Seleccionar todas</span></label>
+          <button id="clear-selection" hidden>Limpiar</button>
+          <span id="selected-count" aria-live="polite"></span>
+        </div>
+        <div id="review-grid"></div>
+        <div id="more"><span id="progress"></span><button id="load-more">Ver más fotos</button></div>
+      </section>
+      <section class="q-panel q-preview" id="preview" aria-label="Vista previa">
+        <div class="q-row"><h2 id="date"></h2><span id="state"></span></div>
+        <div class="q-photo">
+          <img id="photo" alt="Vista de la obra">
+          <p id="unavailable" hidden></p>
+          <button id="prev" aria-label="Foto anterior">←</button>
+          <button id="next" aria-label="Foto siguiente">→</button>
+          <button id="zoom" aria-label="Ampliar foto">⛶</button>
+        </div>
+        <div class="q-row q-reason"><strong id="reason"></strong><label><input type="checkbox" id="pick-current"> Seleccionar foto</label></div>
+        <p id="explain"></p>
+        <div id="actions">
+          <button id="valid">✓ Válida</button><button id="invalid">✕ No válida</button>
+          <button id="reset" hidden>Deshacer revisión</button>
+        </div>
+        <small id="effect"></small>
+        <details id="technical"><summary>Control técnico de la foto</summary>
+          <dl id="metrics"></dl><p id="obs"></p>
+          <a id="origin" target="_blank" rel="noopener" hidden>Abrir en Drive ↗</a>
+          <details><summary>Datos del registro</summary><pre id="raw"></pre></details>
+        </details>
+      </section>
+    </div>
+    <div class="q-panel" id="empty" hidden></div>
+    <details class="q-panel" id="stats"><summary>Calidad del proyecto</summary><div id="totals"></div>
+      <p>Las alertas señalan fotos para revisar. Una vista distinta puede mostrar la obra y, aun así, dificultar la comparación con otras fechas.</p>
+      <a id="full-report" target="_blank" rel="noopener">Ver el informe completo ↗</a>
+    </details>
+  </div>
+</main>
+<dialog id="confirm" aria-labelledby="decision-title"><h2 id="decision-title"></h2><p id="decision-text"></p><p id="breakdown"></p><div id="sample"></div>
+  <p id="save-error" role="alert"></p><div class="q-row"><button id="cancel">Cancelar</button><button id="save">Confirmar selección</button></div>
+</dialog>
+<dialog id="large" aria-label="Fotografía ampliada"><div class="q-row"><strong id="large-date"></strong><button id="close">Cerrar ✕</button></div><img alt="Fotografía ampliada"></dialog>
+</body></html>

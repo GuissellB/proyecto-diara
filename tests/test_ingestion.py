@@ -89,6 +89,20 @@ class IngestionTests(unittest.TestCase):
     def row(self,image_id):
         return next(r for r in self.manifest()['images'] if r['drive_file_id']==image_id)
 
+    def test_four_photos_by_position_after_quality_even_when_intervals_vary(self):
+        self.cfg['ingestion']['photos_per_day'] = 4
+        hours = [6, 7, 8, 9, 10, 11, 18, 21]
+        for i, hour in enumerate(hours):
+            self.drive.add(str(i), hour, (140, 100, 10 * i))
+        self.drive.add('duplicate', 22, (140, 100, 0))
+        self.drive.add('dark', 23, 'black')
+        stats = sync_drive(self.drive, self.cfg)['counts']
+        self.assertEqual(stats['quality_current'], 10)
+        self.assertEqual(stats['duplicates'], 1)
+        self.assertEqual(stats['quality_review'], 1)
+        selected = read(self.data/'temporal-selection.json')['days'][0]['selected_ids']
+        self.assertEqual(selected, ['drive_0', 'drive_2', 'drive_5', 'drive_7'])
+
     def test_new_images_are_prepared_before_sampling_and_repeated_run_reuses(self):
         for i,color in enumerate(['red','green','blue','yellow','purple'],1):
             self.drive.add(str(i),i*4,color)
@@ -261,7 +275,7 @@ class IngestionTests(unittest.TestCase):
             try:
                 base=f'http://127.0.0.1:{server.server_port}'
                 with urllib.request.urlopen(base+'/api/snapshot') as response:prepared=json.load(response)
-                self.assertEqual(len(prepared['images']),36)
+                self.assertEqual(len(prepared['images']),len(read(self.data/'entrada/snapshot.json')['snapshot']['images']))
                 with urllib.request.urlopen(base+'/api/snapshot?source=drive&preview=1') as response:drive=json.load(response)
                 self.assertEqual(set(drive['images']),{'drive_1','drive_2'})
                 url=drive['images']['drive_1']['media_url']

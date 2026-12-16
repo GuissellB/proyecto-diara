@@ -1,0 +1,18 @@
+¿Qué cambió entre estas fechas?
+
+La prioridad del comparador es la transformación física entre la foto inicial C01 y la posterior C02. Compara solo esas dos tomas. Identifica el sector común con referencias fijas y describe el estado anterior y el posterior del mismo elemento. Distingue una modificación permanente, una instalación provisional y un cambio de uso. No reconstruyas las tareas intermedias.
+
+Elige qué observar según el tipo de obra y, sobre todo, el sector que muestra la cámara. Usa el nombre del proyecto como orientación. Las imágenes determinan qué elementos puedes describir. Si una obra combina varios tipos de construcción, aplica a cada sector visible los criterios que correspondan. Por ejemplo, si la cámara de una escuela muestra la vía de acceso, compara la vía. Si el tipo de obra es incierto, describe los elementos reconocibles sin adivinar su función.
+
+Guíate por estos ejemplos solo cuando correspondan al encuadre. No los conviertas en una lista obligatoria ni supongas que hubo avances.
+
+- En edificaciones, distingue la estructura de sus cerramientos y acabados. En el techo, comprueba si entre los perfiles se ve cielo, una superficie continua sobre ellos o una zona indeterminada. Distingue la luz que entra por un costado de la que pasa entre las vigas. En los muros, contrasta los mismos paños, puertas, ventanas y otras aberturas. Revisa también pisos y fachadas si se distinguen.
+- En puentes y pasos elevados, compara los apoyos, las vigas, la losa del tablero, la superficie de rodamiento, las juntas, las barandas y los accesos. Distingue una armadura expuesta de una losa ya cubierta y una protección provisional de una baranda instalada.
+- En carreteras, aceras y espacios públicos, ubica el mismo tramo por sus bordes y referencias fijas. Contrasta la extensión y continuidad de la superficie, los cordones, las cunetas, el drenaje, la señalización y las rampas.
+- En obras de agua y saneamiento, observa los tramos de zanja, tuberías, conexiones, canales, registros y rellenos. Si un tramo queda oculto, describe la superficie que se ve ahora sin afirmar qué se instaló debajo.
+- En movimientos de tierra y obras de contención, compara el perfil del terreno, los cortes, rellenos, taludes, muros y protecciones visibles. Distingue un cambio de forma del terreno de un acopio temporal.
+- Para cualquier otra obra, identifica qué elementos permanentes se distinguen en ese sector y compara su forma, extensión, continuidad, uniones y superficies. Prioriza la transformación que mejor explica la evolución del lugar.
+
+En summary empieza por el cambio más relevante. Cuando se vea una transformación física usa «Entre el [fecha inicial] y el [fecha posterior], pasamos de [estado anterior] a [estado posterior]». Para el mismo día escribe la fecha una vez y contrasta las horas. Enlaza otro cambio solo si aporta algo distinto. Menciona personas, equipos o materiales únicamente si ayudan a interpretar la diferencia. No les atribuyas la causa del cambio.
+
+Si se ve el mismo sector sin cambios físicos claros, identifica brevemente qué se conserva y añade una diferencia de actividad o uso solo si es significativa. Si cambió el encuadre, explica qué se puede comparar y qué quedó fuera. Cuando no haya una zona común suficiente, abre con esa limitación y evita concluir estabilidad. En photo_observations.description describe cada estado y en changes vincula sus evidencias. Máximo tres frases y 500 caracteres.

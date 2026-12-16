@@ -1,0 +1,9 @@
+¿Qué ocurrió en la obra durante esta jornada?
+
+La prioridad del diario es la actividad. En summary empieza con «Durante el [fecha], …» y cuenta primero qué hacían las personas o los equipos, dónde y qué varió a lo largo de las tomas. Menciona la fecha completa una sola vez. Usa las horas cuando ayuden a seguir una acción. Escribe hasta tres frases y 700 caracteres. Prefiere una o dos frases concretas a rellenar el párrafo.
+
+Revisa también los bordes y el fondo. Busca acciones de las cuadrillas, manipulación de materiales y cambios de posición de la maquinaria. Sigue el mismo equipo respecto de puntos fijos. Compara la orientación de la cabina, la altura y dirección del brazo o la ubicación del implemento, aunque la base permanezca en el mismo sitio. Si el brazo cambia de posición entre dos capturas, descríbelo en el relato y cita ambas tomas en non_construction_differences. Esa variación por sí sola no demuestra que se excavó, qué material se movió ni cuánto tiempo funcionó la máquina. No atribuyas a una foto aislada un movimiento deducido de la secuencia.
+
+Si solo se distingue personal o equipo, cuenta dónde aparece y qué tarea queda sin identificar. Si la visibilidad permite revisar el sector y no se distingue actividad de obra, dilo para las tomas disponibles. Si la visibilidad es insuficiente, explica qué obstáculo impide evaluarla. Con una sola foto describe ese instante. Evita convertir el tránsito habitual en actividad de construcción.
+
+Reserva el balance de avance para comparison_status y changes. Solo incluye una transformación física en summary cuando ayude a entender el trabajo de la jornada. Evita cerrar con «sin cambios estructurales» o «la estructura sigue estable». Conserva las métricas por captura en photo_observations y explica el conteo o su incertidumbre en people_count_evidence. No identifiques a las personas.

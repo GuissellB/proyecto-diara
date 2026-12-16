@@ -1,7 +1,98 @@
 """Ubicación de los datos preparados que consume la aplicación y su análisis."""
 from pathlib import Path
+from functools import lru_cache
+from backend.scene_quality import apply_filters
+from backend.frame_review import apply_decisions
 
 from backend.storage import ROOT, digest, read
+
+
+def project_input(project,root=ROOT):
+    """Entrada local independiente del proyecto de Drive; sin rutas arbitrarias."""
+    import re
+    if not isinstance(project,str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}',project):
+        raise ValueError('Proyecto no disponible.')
+    # Una carga local completa tiene prioridad sobre la muestra distribuida.
+    for base in (root/'data/proyectos',root/'data/entrada'):
+        base=base.resolve()
+        directory=(base/project).resolve()
+        if directory.parent==base and (directory/'snapshot.json').is_file():
+            return directory
+    raise ValueError('Proyecto no disponible.')
+
+
+@lru_cache(maxsize=4)
+def _project_index(path, modified_ns, size):
+    # Se comparte solo el índice. Cada petición comprueba los bytes de la foto.
+    document=read(path,{}).get('snapshot',{})
+    return document.get('project',{}).get('proyecto_id'),document.get('images',{})
+
+
+@lru_cache(maxsize=4)
+def _review_index(path, modified_ns, size):
+    return read(path, {}).get('projects', {})
+
+
+def project_media(project,image_id,root=ROOT,*,for_review=False):
+    import hashlib
+    import re
+    directory=project_input(project,root)
+    if not isinstance(image_id,str) or not re.fullmatch(r'[A-Za-z0-9_-]+',image_id):return None
+    snapshot=directory/'snapshot.json'
+    stat=snapshot.stat()
+    owner,images=_project_index(snapshot,stat.st_mtime_ns,stat.st_size)
+    row=images.get(image_id)
+    if owner!=project or not row:return None
+    if row.get('duplicate_of'):return None
+    status=row.get('quality',{}).get('status')
+    decisions=root/'data/analysis/frame-decisions.json'
+    if not for_review and decisions.is_file():
+        from backend.frame_review import eligible, version
+        stat=decisions.stat()
+        choice=_review_index(decisions,stat.st_mtime_ns,stat.st_size).get(project,{}).get(image_id)
+        if choice and choice['version']==version(row) and eligible(row):
+            if choice['action']=='invalid':return None
+            if choice['action']=='valid':status='approved'
+    if status!='approved' and not (for_review and status=='review'):return None
+    path=(directory/'media'/(image_id+'.jpg')).resolve()
+    if path.parent!=(directory/'media').resolve() or not path.is_file():return None
+    return path if hashlib.sha256(path.read_bytes()).hexdigest()==row.get('prepared_sha256') else None
+
+
+def load_project(project,root=ROOT):
+    """Expone solo fotos revisadas y verificadas; no mezcla inventarios ni prepara datos."""
+    from collections import defaultdict
+    import calendar
+    from urllib.parse import quote
+    directory=project_input(project,root)
+    value=read(directory/'snapshot.json',{}).get('snapshot')
+    if not isinstance(value,dict) or value.get('project',{}).get('proyecto_id')!=project:
+        raise ValueError('El conjunto no corresponde al proyecto solicitado.')
+    value['gallery']={'project_input':project}
+    apply_filters(value,root)
+    apply_decisions(value,root)
+    images=value.get('images',{});days=defaultdict(list);months=defaultdict(list)
+    counts={'received':len(images),'ready':0,'review':0,'pending':0,'rejected':0,'duplicates':0}
+    for key,row in sorted(images.items(),key=lambda item:(item[1].get('reference_datetime') or '',item[0])):
+        row.pop('media_url',None)
+        if row.get('duplicate_of'):counts['duplicates']+=1;continue
+        status=row.get('quality',{}).get('status')
+        if status in ('review','rejected'):counts[status]+=1;continue
+        date=row.get('reference_date')
+        if not date or project_media(project,key,root) is None:counts['pending']+=1;continue
+        row['media_url']='/media/project/'+quote(project,safe='')+'/'+quote(key,safe='')
+        counts['ready']+=1;days[date].append(key);months[date[:7]].append(key)
+    value['gallery']={'days':dict(days),'months':dict(months),'latest_day':max(days,default=None),
+        'counts':counts,'image_ids':list(images),'inventory_count':len(images),'period_months':[],
+        'source':value['project'].get('source_label') or 'Muestra revisada de '+value['project']['nombre'],'project_input':project}
+    value['days']={date:{'date':date,'counts':{'inventoried':sum(r.get('reference_date')==date for r in images.values()),'analyzed':0,'selected':sum(bool(images[key].get('selected')) for key in ids)},
+        'imagenes_visualizador':[],'analysis_ids':[],'summary':'Análisis diario pendiente.','status':'analysis_pending'} for date,ids in days.items()}
+    value['months']={month:{'month':month,'coverage':{'analyzed_days':0,'selected_days':len([d for d in days if d.startswith(month)]),'inventoried_days':len([d for d in days if d.startswith(month)]),'calendar_days':calendar.monthrange(*map(int,month.split('-')))[1]},
+        'imagenes_visualizador':[],'summary':'Análisis mensual pendiente.'} for month in months}
+    value['project'].update(months=[{'month':m} for m in sorted(months)],latest_analyzed_day=None)
+    value['quality_queues']={'images':[key for key,row in images.items()
+        if not row.get('duplicate_of') and row.get('quality',{}).get('status')=='review']}
+    return value
 
 
 def prepare_on_open(root=ROOT):
@@ -46,6 +137,8 @@ def add_gallery(snapshot,root=ROOT,drive=False,manifest=None,data=None):
     manifest={r['imagen_id']:r for r in records['images']} if drive else {}
     from pipeline.ingestion import in_scope
     scope_ids=[key for key,row in snapshot['images'].items() if not drive or in_scope(row,cfg)]
+    apply_filters(snapshot,root)
+    apply_decisions(snapshot,root)
     scope_set=set(scope_ids)
     counts['received']=len(scope_ids)
     if not drive:

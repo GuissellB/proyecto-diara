@@ -15,9 +15,13 @@ PATTERNS=[
     re.compile(rb'["\x27](?:client_secret|refresh_token|access_token|private_key)["\x27]\s*:\s*["\x27](?!null|CHANGE_ME|YOUR_|EXAMPLE|PLACEHOLDER)[^"\x27\r\n]{12,}',re.I),
 ]
 
+def public_sample(path):
+    value=Path(path).as_posix()
+    return bool(re.fullmatch(r'data/entrada/(?:[a-z0-9-]+/)?(?:snapshot\.json|periods\.json|media/[A-Za-z0-9_-]+\.jpg)',value))
+
 def private_path(path):
     p=Path(path)
-    return any(part in {'.secrets','data','.venv'} for part in p.parts) or (p.name!='.env.example' and bool(PRIVATE_NAMES.match(p.name))) or p.suffix.lower() in {'.pem','.key','.p12','.pfx','.log','.zip'}
+    return (any(part in {'.secrets','.venv'} for part in p.parts) or 'data' in p.parts and not public_sample(path)) or (p.name!='.env.example' and bool(PRIVATE_NAMES.match(p.name))) or p.suffix.lower() in {'.pem','.key','.p12','.pfx','.log','.zip'}
 
 def findings(path,content):
     reasons=[]
@@ -27,7 +31,7 @@ def findings(path,content):
 
 def source_files():
     for p in ROOT.rglob('*'):
-        if p.is_file() and not any(part in EXCLUDED for part in p.relative_to(ROOT).parts) and p.suffix!='.pyc':
+        if p.is_file() and (not any(part in EXCLUDED for part in p.relative_to(ROOT).parts) or public_sample(p.relative_to(ROOT))) and p.suffix!='.pyc':
             yield p.relative_to(ROOT).as_posix(),p.read_bytes()
 
 def git_files(staged):

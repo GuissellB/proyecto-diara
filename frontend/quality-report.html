@@ -1,558 +1,159 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Limpieza de fotografías · dIAra</title>
-    <style>
-      :root {
-        font-family:
-          system-ui,
-          -apple-system,
-          Segoe UI,
-          sans-serif;
-        color: #253542;
-        background: #f3f5f4;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-      }
-      main {
-        max-width: 1100px;
-        margin: auto;
-        padding: 44px 28px 64px;
-      }
-      .brand {
-        font-weight: 800;
-        letter-spacing: -1px;
-        font-size: 27px;
-        color: #315b55;
-      }
-      .eyebrow {
-        font-size: 12px;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: #657b75;
-        font-weight: 650;
-      }
-      h1 {
-        font-size: clamp(30px, 4vw, 48px);
-        letter-spacing: -1.7px;
-        line-height: 1.08;
-        max-width: 800px;
-        margin: 14px 0;
-      }
-      h2 {
-        font-size: 25px;
-        letter-spacing: -0.6px;
-        margin: 0 0 12px;
-      }
-      h3 {
-        font-size: 17px;
-        margin: 0 0 8px;
-      }
-      p {
-        line-height: 1.65;
-      }
-      .lead {
-        font-size: 18px;
-        max-width: 820px;
-        color: #546570;
-      }
-      .context {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        font-size: 13px;
-        color: #526660;
-        margin: 20px 0;
-      }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin: 28px 0;
-      }
-      .stat {
-        background: white;
-        padding: 20px;
-        border: 1px solid #dce5e1;
-        border-radius: 14px;
-      }
-      .stat strong {
-        display: block;
-        font-size: 38px;
-        font-weight: 700;
-        color: #285d51;
-      }
-      .stat span {
-        font-size: 13px;
-        color: #5b6b70;
-      }
-      .section {
-        background: white;
-        border: 1px solid #dce5e1;
-        border-radius: 16px;
-        padding: 26px;
-        margin: 18px 0;
-      }
-      .flow {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-      }
-      .step {
-        padding: 16px;
-        background: #f4f7f5;
-        border-radius: 12px;
-      }
-      .step small {
-        display: block;
-        color: #6c857a;
-        font-weight: 700;
-        margin-bottom: 8px;
-      }
-      .step p {
-        font-size: 14px;
-        margin: 0;
-      }
-      .branches {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-top: 14px;
-      }
-      .branch {
-        padding: 15px;
-        border-radius: 10px;
-        background: #edf6ef;
-        color: #285947;
-      }
-      .branch.alert {
-        background: #fff3df;
-        color: #855515;
-      }
-      .muted {
-        font-size: 13px;
-        color: #62747b;
-      }
-      .rule {
-        background: #f7f2e7;
-        border-left: 4px solid #c18b34;
-        padding: 15px 18px;
-        border-radius: 5px;
-        line-height: 1.6;
-      }
-      .criteria {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-      }
-      .criterion {
-        border-top: 1px solid #e3e9e5;
-        padding-top: 14px;
-      }
-      .criterion p {
-        font-size: 14px;
-        margin: 5px 0;
-      }
-      .bar-row {
-        display: grid;
-        grid-template-columns: 110px 1fr 30px;
-        align-items: center;
-        gap: 14px;
-        margin: 12px 0;
-        font-size: 13px;
-      }
-      .track {
-        background: #edf1ee;
-        height: 17px;
-        border-radius: 5px;
-        overflow: hidden;
-      }
-      .track i {
-        display: block;
-        background: #467969;
-        height: 100%;
-        min-width: 0;
-      }
-      .examples {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-      }
-      .example {
-        border: 1px solid #dce5e1;
-        border-radius: 12px;
-        overflow: hidden;
-        padding: 17px;
-      }
-      .example.wide {
-        grid-column: 1/-1;
-      }
-      .example img {
-        width: 100%;
-        display: block;
-        border-radius: 7px;
-        background: #141d25;
-      }
-      .pair {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 13px;
-      }
-      .pair figure {
-        margin: 0;
-      }
-      .pair figcaption {
-        font-size: 13px;
-        margin-top: 8px;
-        color: #52626b;
-      }
-      .example p {
-        font-size: 14px;
-      }
-      .tag {
-        display: inline-block;
-        font-size: 12px;
-        padding: 5px 9px;
-        border-radius: 20px;
-        white-space: nowrap;
-      }
-      .ok {
-        background: #e6f3e9;
-        color: #2b6549;
-      }
-      .warn {
-        background: #fff0d7;
-        color: #8b5b17;
-      }
-      .neutral {
-        background: #edf0f2;
-        color: #586975;
-      }
-      .results {
-        padding: 18px;
-        background: #edf5f1;
-        border-radius: 12px;
-      }
-      .results strong {
-        font-size: 21px;
-      }
-      .scroll {
-        overflow-x: auto;
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 12px;
-      }
-      th,
-      td {
-        text-align: left;
-        border-bottom: 1px solid #e4e9e6;
-        padding: 11px 9px;
-      }
-      th {
-        color: #526b60;
-        background: #f6f8f6;
-      }
-      td:first-child {
-        max-width: 250px;
-        overflow-wrap: anywhere;
-      }
-      details summary {
-        cursor: pointer;
-        font-weight: 650;
-        margin: 6px 0 15px;
-      }
-      .footer {
-        font-size: 12px;
-        line-height: 1.65;
-        color: #63747b;
-        margin-top: 28px;
-      }
-      .back {
-        color: #315b55;
-        font-weight: 650;
-        font-size: 13px;
-        text-decoration: none;
-      }
-      .callout {
-        font-size: 14px;
-        background: #f3f6f5;
-        border-radius: 10px;
-        padding: 12px 16px;
-      }
-      @media (max-width: 700px) {
-        main {
-          padding: 24px 15px;
-        }
-        .stats {
-          grid-template-columns: 1fr 1fr;
-        }
-        .flow,
-        .criteria,
-        .examples,
-        .branches {
-          grid-template-columns: 1fr;
-        }
-        .example.wide {
-          grid-column: auto;
-        }
-        .section {
-          padding: 19px;
-        }
-        .pair {
-          gap: 8px;
-        }
-        .stat {
-          padding: 16px;
-        }
-        .stat strong {
-          font-size: 31px;
-        }
-      }
-      @media print {
-        body {
-          background: white;
-        }
-        main {
-          padding: 0;
-          max-width: none;
-        }
-        .section,
-        .stat {
-          box-shadow: none;
-          break-inside: avoid;
-        }
-        .back {
-          display: none;
-        }
-        details:not([open]) > .scroll {
-          display: block;
-        }
-        .example {
-          break-inside: avoid;
-        }
-        .section {
-          margin: 12px 0;
-        }
-        .footer {
-          margin-top: 15px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <a class="back" href="/">← Volver a dIAra</a>
-      <div class="context">
-        <span class="brand">dIAra</span
-        ><span>Calidad de los datos · Fotografías de obra</span>
-      </div>
-      <p class="eyebrow">Reporte de limpieza</p>
-      <h1>Conservar la evidencia útil.<br />Revisar lo que genera dudas.</h1>
-      <p class="lead">
-        Las fotografías se preparan antes de mostrarlas. Los originales se
-        conservan y cada decisión queda registrada. Gemini no interviene en esta
-        limpieza.
-      </p>
-      <div class="context">
-        <strong>$project</strong
-        ><span>Fuente del conjunto actual: $source</span>
-      </div>
-      <p class="muted">$notice<br />$execution</p>
-      <div class="stats">$stats</div>
-      <p class="muted">
-        Los totales describen el conjunto disponible. Las alertas incluyen las
-        que siguen pendientes de ejecuciones anteriores; no desaparecen al
-        volver a abrir.
-      </p>
-      <section class="section">
-        <p class="eyebrow">Cobertura de esta preparación</p>
-        <h2>Fotografías y fechas disponibles</h2>
-        <p class="muted">$scope</p>
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Mes</th>
-                <th>Fotografías registradas</th>
-                <th>Días con fotos</th>
-                <th>Listas para mostrar</th>
-                <th>Requieren revisión</th>
-              </tr>
-            </thead>
-            <tbody>
-              $coverage
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">
-          Las fechas provienen del nombre o carpeta; no se presupone un horario
-          de captura. La cantidad disponible no equivale a la cantidad esperada.
-        </p>
-      </section>
-      $current_examples
-      <section class="section">
-        <p class="eyebrow">El recorrido de una fotografía</p>
-        <h2>Abres dIAra y el programa prepara las imágenes.</h2>
-        <div class="flow">
-          <div class="step">
-            <small>01 · REGISTRAR</small>
-            <h3>Reconocer el archivo</h3>
-            <p>
-              Identifica fotos nuevas y conserva la relación con su origen.
-              Reutiliza el trabajo vigente.
-            </p>
-          </div>
-          <div class="step">
-            <small>02 · PREPARAR</small>
-            <h3>Orientar una copia</h3>
-            <p>
-              Comprueba la lectura y aplica el giro configurado. Mantiene el
-              original intacto.
-            </p>
-          </div>
-          <div class="step">
-            <small>03 · EVALUAR</small>
-            <h3>Medir visibilidad técnica</h3>
-            <p>
-              Calcula oscuridad, brillo, contraste y nitidez sobre los píxeles
-              de la fotografía.
-            </p>
-          </div>
-          <div class="step">
-            <small>04 · SEPARAR</small>
-            <h3>Continuar o revisar</h3>
-            <p>
-              Las fotos sin bloqueos aparecen en el visor. Las alertas esperan
-              una decisión.
-            </p>
-          </div>
-        </div>
-        <div class="branches">
-          <div class="branch">
-            <strong>Lista → aparece en la aplicación</strong><br />No necesita
-            un análisis de Gemini para mostrarse.
-          </div>
-          <div class="branch alert">
-            <strong>Alerta → acción según el problema</strong><br />Una foto
-            oscura necesita revisión visual. Un archivo vacío o ilegible
-            necesita recuperación o reenvío.
-          </div>
-        </div>
-      </section>
-      <section class="section">
-        <p class="eyebrow">Criterios aplicados</p>
-        <h2>
-          La oscuridad activa una alerta; las demás medidas aportan contexto.
-        </h2>
-        <div class="criteria">
-          <div class="criterion">
-            <h3>Oscuridad intensa</h3>
-            <p>
-              Se consideran juntas la luminosidad media y la proporción de
-              píxeles casi negros.
-            </p>
-            <span class="tag warn">Puede requerir revisión</span>
-          </div>
-          <div class="criterion">
-            <h3>Archivo y orientación</h3>
-            <p>
-              Un archivo ilegible se retiene. Un giro conocido se corrige en la
-              copia sin acumular giros en ejecuciones posteriores.
-            </p>
-            <span class="tag neutral">Original protegido</span>
-          </div>
-          <div class="criterion">
-            <h3>Nitidez y contraste</h3>
-            <p>
-              Son indicadores descriptivos. Un valor bajo no basta para excluir
-              una fotografía que todavía muestra evidencia útil.
-            </p>
-            <span class="tag neutral">Informativos</span>
-          </div>
-          <div class="criterion">
-            <h3>Contenido y horario</h3>
-            <p>
-              La noche, la lluvia aparente o la ausencia de personas y cascos no
-              son motivos automáticos de rechazo.
-            </p>
-            <span class="tag ok">Utilidad antes que estética</span>
-          </div>
-        </div>
-        <p class="rule">
-          <strong>Regla de oscuridad utilizada:</strong> luminosidad media menor
-          que 20 sobre 255 <strong>y</strong> al menos 25% de píxeles con
-          luminosidad entre 0 y 5. Ambas condiciones deben cumplirse. Es una
-          señal para revisar, no una eliminación automática.
-        </p>
-        <p class="muted">
-          Las medidas globales se calculan antes de redimensionar. Una región de
-          interés, si se configura, se mide por separado; estos umbrales no se
-          trasladan automáticamente a ella. La orientación es una configuración
-          confirmada, no una detección automática de imágenes invertidas.
-        </p>
-      </section>
-      <section class="section">
-        <p class="eyebrow">El conjunto que está cargado</p>
-        <h2>Distribución de luminosidad</h2>
-        <p class="muted">
-          Cantidad de fotografías por intervalo de brillo medio. El brillo no es
-          un porcentaje de calidad.
-        </p>
-        $bars
-        <details>
-          <summary>
-            Consultar las mediciones y el estado de cada fotografía
-          </summary>
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Archivo</th>
-                  <th>Fecha de referencia</th>
-                  <th>Brillo medio</th>
-                  <th>Casi negros</th>
-                  <th>Nitidez</th>
-                  <th>Estado</th>
-                </tr>
-              </thead>
-              <tbody>
-                $rows
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </section>
-      $reference
-      <section class="section">
-        <h2>Qué significa que una foto esté lista</h2>
-        <p>
-          Pasó los controles técnicos definidos o su alerta fue resuelta por una
-          persona. Puede mostrarse y formar parte de una selección posterior
-          para analizar la obra. Eso no certifica que todos los objetos sean
-          distinguibles, que la foto represente toda la construcción ni que una
-          respuesta de IA sea correcta.
-        </p>
-        <p class="callout">
-          <strong>Revisión manual:</strong> se utiliza ante las alertas. Una
-          foto puede aprobarse con limitaciones; no se elimina el original. Si
-          cambian la imagen o su preparación, se vuelve a comprobar la decisión.
-        </p>
-      </section>
-      <p class="footer">
-        Reporte generado desde el registro de calidad. Los ejemplos históricos
-        del puente se identifican por separado del conjunto actual. La recepción
-        nueva desde Drive requiere una autorización de lectura vigente. La
-        limpieza no calcula porcentajes de avance físico ni publica conclusiones
-        oficiales.
-      </p>
-    </main>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe técnico de calidad · $project · dIAra</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19283a;--quiet:#536479;--line:#dfe4ea;--accent:#33526a;--soft:#edf1f4}
+body{margin:0;background:#f2f2f0;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--line)}
+main,header>div{max-width:1470px;margin:auto;padding:0 clamp(14px,4.4vw,66px)}
+main{padding-bottom:40px}
+.row,header>div,.states div,.crumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.states div{justify-content:space-between}
+.brand{font-size:27px;letter-spacing:-1.3px;font-weight:750}
+.brand span,a{color:var(--accent)}
+header small, .muted, .meta,footer{color:var(--quiet);font-size:13px}
+header small{margin-right:auto}
+header>div{min-height:46px}
+.pill,.tag{font-size:12px;border-radius:7px;padding:5px 10px;background:var(--soft);color:var(--accent)}
+a{font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:3px solid #dca045;outline-offset:3px}
+.back{background:white;border:1px solid var(--accent);border-radius:8px;padding:8px 13px;font-size:14px}
+.title{margin:17px 0 6px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.02em}
+h3{font-size:15px;margin:10px 0 5px}
+.meta{margin-bottom:14px}
+.stats,.panel,details,#encuadre{background:white;border:1px solid #e5dfda;border-radius:15px;box-shadow:0 3px 14px #18293b05}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0;color:var(--quiet);font-size:14px}
+.stats div{padding:0 8%;border-left:1px solid var(--line)}
+.stats div:first-child{border:none}
+.stats strong{display:block;color:var(--accent);font-size:30px;line-height:1.15;margin-bottom:5px}
+.stats div:nth-child(3) strong,.warn{color:#9e492d}
+.grid,.examples,.pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}
+.grid,#encuadre{margin:16px 0}
+.panel,#encuadre{padding:20px 22px;min-width:0}
+.states div{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.states h2{margin-bottom:7px}
+p,footer{margin-top:10px}
+.note{background:var(--soft);color:var(--accent);border-radius:8px;padding:10px 13px;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin-top:12px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:#f4f6f8;color:var(--quiet);font-size:13px}
+td:first-child{font-weight:600}
+.alerts td:first-child{width:28%}
+.alerts td:nth-child(2){text-align:center}
+.scroll{overflow:auto;max-height:450px}
+thead th{position:sticky;top:0}
+.files{white-space:nowrap;font-size:13px}
+.files td:first-child,.files td:last-child{white-space:normal;min-width:200px;max-width:310px;overflow-wrap:anywhere}
+details{margin-top:10px;padding:0 22px;min-width:0}
+summary{padding:15px 0;font-size:16px;font-weight:650;cursor:pointer;color:var(--ink)}
+summary::marker{color:var(--accent)}
+details[open]{padding-bottom:20px}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.bar{display:grid;grid-template-columns:68px 1fr 50px;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+.bar i,.bar em{display:block;border-radius:10px;background:var(--soft);height:9px}
+.bar em{background:var(--accent)}
+.bar b{text-align:right}
+.examples{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:15px}
+.pair{grid-template-columns:1fr 1fr}
+figure{margin:0}
+.example{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.example img{width:100%;border-radius:9px;max-height:320px;object-fit:contain;background:#182431}
+.wide{grid-column:1/-1}
+.eyebrow{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.panel,details,#encuadre{padding-inline:14px}.stats{grid-template-columns:1fr 1fr;row-gap:16px}.stats div:nth-child(3){border:0}header small{display:none}.pill{margin-left:auto}.alerts :is(td,th){padding:8px 5px;font-size:13px}.alerts td{overflow-wrap:anywhere}.alerts td:first-child{width:32%}}
+@media print{body{background:white;font-size:10pt}main,header>div{max-width:none;padding:0}.back,.pill,details:not([open]){display:none}.scroll{max-height:none;overflow:visible}.stats,.panel,details{box-shadow:none}tr,.stats,.example,summary,h2{break-inside:avoid}.files,.files th{white-space:normal;overflow-wrap:anywhere;font-size:7pt;table-layout:fixed}.files td,.files th{min-width:0!important;padding:2px}thead th{position:static}}
+.rules{table-layout:fixed;margin:16px 0 24px}
+.rules caption{text-align:left;padding:6px 0 10px;font-size:17px;font-weight:650}
+.rules small{color:var(--quiet);font-size:13px;font-weight:400;margin-left:6px}
+.rules th:first-child{width:18%}
+.rules th:nth-child(3){width:30%}
+.rules tbody th{background:white;color:var(--ink);font-size:14px}
+.rules td b{color:var(--accent)}
+.rules thead th{background:var(--soft);color:var(--accent)}
+#encuadre h3{margin-top:16px}
+@media(max-width:720px){
+.rules,.rules caption,.rules tbody,.rules tr,.rules td,.rules tbody th:first-child,.rules small{display:block;width:100%;margin-left:0}
+.rules thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rules tbody th:first-child{background:var(--soft);border-radius:7px;border:0}
+.rules td{padding:5px 8px;border:0}
+.rules td::before{content:attr(data-label) " · ";color:var(--accent);font-weight:600}
+.rules tr{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header><div><span class="brand">d<span>IA</span>ra</span><small>Información ciudadana sobre obras públicas</small><span class="pill">Prototipo local</span></div></header>
+<main>
+<div class="row title"><div class="crumb"><a href="$review">$project</a><span>›</span><h1>Informe técnico de calidad</h1></div><a class="back" href="$review">← Volver a Calidad</a></div>
+<div class="row meta"><span>Fotografías · $period · $source</span><span>Informe generado el $stamp · Costa Rica</span></div>
+<section class="stats" aria-label="Indicadores del proyecto">$stats</section>
+<div class="grid">
+<section class="panel"><div class="row"><h2>Alertas por revisar</h2><a href="$review">Revisar fotos →</a></div>
+<table class="alerts"><thead><tr><th>Tipo de alerta</th><th>Fotos</th><th>Qué revisar</th></tr></thead><tbody>$alerts</tbody></table>
+<p class="note">De las fotos con alerta, <b>$overlap</b> están en la galería y <b>$outside</b> quedan fuera. Cada foto se cuenta una vez por su alerta principal.</p>
+</section>
+<section class="panel states"><h2>Fuera de la galería</h2>$states
+<h3>Decisiones de revisión</h3><p class="muted">$valid válidas · $invalid no válidas. Las decisiones confirmadas salen de las alertas abiertas. Se conservan los originales.</p></section>
+</div>
+$framing
+<details id="criterios"><summary>Controles y clasificación de alertas</summary>
+<p class="muted">$measured de $total archivos con mediciones · $inventory en el inventario registrado · $versions</p>
+<p class="note">Las cifras incluyen señales ya revisadas. Una foto puede tener varias señales y aparece una sola vez en la lista de alertas abiertas.</p>
+<table class="rules">
+<caption>Calidad de la imagen original</caption>
+<thead><tr><th>Control</th><th>Qué mide</th><th>Criterio de dIAra</th><th>Qué ocurre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Oscuridad intensa</th><td data-label="Medición">Brillo medio de 0 a 255 y proporción de píxeles casi negros.</td><td data-label="Criterio">Brillo inferior a 20 <b>y</b> al menos 25 % de píxeles entre 0 y 5.</td><td data-label="Efecto o revisión"><b>Revisión</b> · $dark señales. Se aparta la foto hasta revisar su utilidad.</td></tr>
+<tr><th scope="row">Nitidez</th><td data-label="Medición">Definición de los bordes. OpenCV calcula la varianza del Laplaciano.</td><td data-label="Criterio">Valor inferior a $threshold. Un valor bajo puede indicar desenfoque.</td><td data-label="Efecto o revisión"><b>Informativo</b> · $blur señales. Por sí solo no excluye la foto.</td></tr>
+<tr><th scope="row">Contraste y detalle</th><td data-label="Medición">Variación del brillo entre píxeles y definición de los bordes.</td><td data-label="Criterio">$detail</td><td data-label="Efecto o revisión"><b>Revisión</b> · Comprobar si se distingue la obra.</td></tr>
+<tr><th scope="row">Resolución</th><td data-label="Medición">Ancho y alto en píxeles.</td><td data-label="Criterio">Ancho inferior a $width píxeles.</td><td data-label="Efecto o revisión"><b>Informativo</b> · $low señales. Se conserva la foto.</td></tr>
+<tr><th scope="row">Zonas claras</th><td data-label="Medición">Proporción de píxeles casi blancos.</td><td data-label="Criterio">Valores entre 250 y 255.</td><td data-label="Efecto o revisión"><b>Informativo</b> · Ayuda a identificar zonas con exceso de luz.</td></tr>
+<tr><th scope="row">Zona de interés</th><td data-label="Medición">Las mismas medidas en un sector específico.</td><td data-label="Criterio">Se calcula si hay una región configurada para la cámara o la foto.</td><td data-label="Efecto o revisión"><b>Informativo</b> · $roi fotos con medición regional.</td></tr>
+</tbody></table>
+<table class="rules">
+<caption>Prueba de encuadre con OpenCV <small>Umbrales experimentales de dIAra</small></caption>
+<thead><tr><th>Control</th><th>Qué mide</th><th>Criterio de la prueba</th><th>Qué revisar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Poca luz</th><td data-label="Medición">Brillo medio en una copia de 320 × 240 píxeles.</td><td data-label="Criterio">Menos de 40 sobre 255. Puede activarse aunque el original supere el control de oscuridad intensa.</td><td data-label="Efecto o revisión">¿Se ve el frente de trabajo?</td></tr>
+<tr><th scope="row">Imagen uniforme</th><td data-label="Medición">Variación del brillo en la copia.</td><td data-label="Criterio">Desviación estándar inferior a 1.</td><td data-label="Efecto o revisión">¿La cámara está tapada o apunta a una superficie lisa?</td></tr>
+<tr><th scope="row">Poco detalle</th><td data-label="Medición">Cuánta superficie presenta bordes definidos.</td><td data-label="Criterio">Menos del 1 % de los píxeles con intensidad de borde superior a 45.</td><td data-label="Efecto o revisión">¿Se distinguen elementos de la obra?</td></tr>
+<tr><th scope="row">Vista sin reconocer</th><td data-label="Medición">Coincidencia de los bordes con las vistas conocidas del proyecto.</td><td data-label="Criterio">La mejor coincidencia es inferior a 0,60. El valor expresa similitud, no probabilidad.</td><td data-label="Efecto o revisión">¿Es otro sector válido o una vista ajena a la obra?</td></tr>
+<tr><th scope="row">Cambio de encuadre</th><td data-label="Medición">Desplazamiento de puntos comunes entre tomas en una vista de 640 × 480 píxeles.</td><td data-label="Criterio">Al menos 15 píxeles. Debe repetirse en las dos tomas siguientes con menos de 6 píxeles de diferencia.</td><td data-label="Efecto o revisión">¿Qué parte sigue visible? Sin puntos comunes suficientes, el resultado queda indeterminado.</td></tr>
+</tbody></table>
+<table class="rules">
+<caption>Archivo y datos de captura</caption>
+<thead><tr><th>Control</th><th>Qué verifica</th><th>Criterio de dIAra</th><th>Qué ocurre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Archivo vacío o ilegible</th><td data-label="Medición">Tamaño y lectura de la imagen.</td><td data-label="Criterio">El archivo tiene 0 bytes o no se puede decodificar.</td><td data-label="Efecto o revisión"><b>Recuperar</b> · Se necesita otra copia.</td></tr>
+<tr><th scope="row">JPEG incompleto</th><td data-label="Medición">Integridad de los datos de la foto.</td><td data-label="Criterio">El lector detectó un segmento incompleto, pero logró abrir una copia.</td><td data-label="Efecto o revisión"><b>Revisión visual</b> · Puede seguir en galería si la parte útil se ve.</td></tr>
+<tr><th scope="row">Duplicado</th><td data-label="Medición">Coincidencia exacta entre archivos.</td><td data-label="Criterio">Dos originales tienen la misma huella digital SHA-256.</td><td data-label="Efecto o revisión"><b>Copia repetida</b> · Solo una se considera para la galería.</td></tr>
+<tr><th scope="row">Fecha</th><td data-label="Medición">Coherencia de la fecha de referencia con los metadatos disponibles.</td><td data-label="Criterio">Fecha ausente o discrepancia registrada con los datos de captura EXIF.</td><td data-label="Efecto o revisión"><b>Revisión</b> · Verificar la fecha antes de ubicar la foto en la secuencia.</td></tr>
+<tr><th scope="row">Orientación</th><td data-label="Medición">Cómo presentar la imagen.</td><td data-label="Criterio">Se usa el giro configurado, la orientación EXIF o la copia ya preparada.</td><td data-label="Efecto o revisión"><b>Preparación</b> · Se conserva el original.</td></tr>
+</tbody></table>
+<table class="rules">
+<caption>Revisión de contenido con IA <small>Solo cuando existe un análisis guardado</small></caption>
+<thead><tr><th>Control</th><th>Qué verifica</th><th>Criterio</th><th>Qué ocurre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fuera de obra</th><td data-label="Medición">Si la imagen muestra alguna parte del proyecto.</td><td data-label="Criterio">La escena completa es ajena a la obra o está tapada. Un cielo raso puede ser pertinente en un edificio.</td><td data-label="Efecto o revisión"><b>Revisión</b> · Comprobar la toma antes de confirmar la exclusión.</td></tr>
+<tr><th scope="row">Comparación de dos fotos</th><td data-label="Medición">Qué elementos se ven en ambas fechas.</td><td data-label="Criterio">El análisis señala un cambio de ángulo que limita la comparación.</td><td data-label="Efecto o revisión"><b>Aviso sobre el par</b> · Las fotos mantienen su estado individual.</td></tr>
+</tbody></table>
+<p class="muted">Cuando coinciden varias alertas, se muestra primero la escena fuera de obra, luego el aviso complementario, el poco detalle, la oscuridad intensa y las demás incidencias. Las decisiones confirmadas se consultan en Revisadas.</p>
+</details>
+<details><summary>Cobertura por mes y distribución de luz</summary><div class="grid">
+<div class="scroll"><table><thead><tr><th>Mes</th><th>Días</th><th>Inventario</th><th>En galería</th><th>Alertas</th><th>Revisadas</th></tr></thead><tbody>$coverage</tbody></table></div>
+<div><h3>Brillo medio · escala de 0 a 255</h3>$bars<p class="muted">Fotos con medición por intervalo de brillo.</p></div></div></details>
+<details><summary>Registro técnico por fotografía · $total</summary>
+<p class="muted">Los porcentajes corresponden a píxeles oscuros (0–5) y claros (250–255). Un guion indica que no hay dato o señal registrada.</p>
+<div class="scroll" tabindex="0"><table class="files"><thead><tr><th>Archivo</th><th>Fecha de referencia</th><th>Estado</th><th>Alerta original</th><th>Decisión</th><th>Cámara</th><th>Resolución</th><th>Brillo</th><th>Oscuros</th><th>Claros</th><th>Contraste</th><th>Nitidez</th><th>Orientación</th><th>Señales técnicas</th></tr></thead><tbody>$rows</tbody></table></div></details>
+$examples
+$reference
+<footer>Reporte de limpieza y calidad fotográfica · $project. Los resultados describen las fotos disponibles y no certifican el avance físico de la obra. $execution</footer>
+</main></body></html>
